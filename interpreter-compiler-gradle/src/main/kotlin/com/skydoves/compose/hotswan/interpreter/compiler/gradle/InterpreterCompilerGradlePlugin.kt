@@ -211,14 +211,15 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
         recordKmpLibrary(target, if (instrumented) KMP_LIBRARIES_INSTRUMENTED_KEY else KMP_LIBRARIES_PLAIN_KEY, target.path)
       }
       if (shouldAddAndroidRuntime(needsRuntime, isAndroidModule, alreadyHasInterpreterRuntime(target))) {
-        // AGP-KMP modules (`com.android.kotlin.multiplatform.library`) have no top-level `implementation`
-        // configuration, only per-source-set ones such as `androidMainImplementation`, so the configuration
-        // is picked by probing a candidate list.
         val runtimeCoords = "$ARTIFACT_GROUP_ID:$ARTIFACT_ID_INTERPRETER_RUNTIME:$VERSION"
         // With `debugOnly` (default), the runtime and the `HotSwanV2Initializer` startup provider it ships
-        // link into debug builds only. Plain Android modules expose `debugImplementation`; AGP-KMP modules use
-        // `androidDebugImplementation`, or `androidMainImplementation` when only the build-type-agnostic one
-        // exists.
+        // link into debug builds only: a plain Android module gets it on `debugImplementation`.
+        //
+        // An AGP-KMP module (`com.android.kotlin.multiplatform.library`) has one Android compilation, which reads
+        // `androidMainImplementation`, so the runtime goes there in either mode. Not the first of a list of names
+        // that exists: another plugin can give such a module an `implementation` or `debugImplementation` that
+        // feeds none of its compilations, and the instrumented `compileAndroidMain` then failed with
+        // "Interpreter.dispatch not found" (#55).
         //
         // An AGP-KMP library is built once for every consumer variant, so its `androidMainImplementation` also
         // reaches the consumer's release build. It gets the runtime only when its `main` is instrumented, in a
@@ -235,14 +236,10 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
               "whose classes every variant shares, and this build was not asked for debug work only.",
           )
         } else {
-          val runtimeConfigCandidates = if (debugOnly) {
-            listOf(
-              "debugImplementation",
-              "androidDebugImplementation",
-              "androidMainImplementation",
-            )
-          } else {
-            listOf("implementation", "androidMainImplementation")
+          val runtimeConfigCandidates = when {
+            target.plugins.hasPlugin(ANDROID_KMP_LIBRARY_PLUGIN_ID) -> listOf("androidMainImplementation")
+            debugOnly -> listOf("debugImplementation", "androidDebugImplementation", "androidMainImplementation")
+            else -> listOf("implementation", "androidMainImplementation")
           }
           val runtimeConfig = runtimeConfigCandidates
             .firstOrNull { target.configurations.findByName(it) != null }
