@@ -40,6 +40,10 @@ follow the `hotswan-setup` skill first.
    - `outcome: NOT_RELOADABLE` (exit 4) with a warning that a module "does not apply HotSwan": run the command
      in `remedy` (`hotswan setup --apply --module <path>`), then `hotswan run`. For resource or build edits,
      use `hotswan reload --restart`.
+   - `outcome: NOT_RELOADABLE` (exit 4) with `notReloadable` (each a `declaration` and its `reason`): the edit
+     changed code HotSwan leaves out of a hot reload, such as a generic function, so the app still runs the
+     installed version. Run `hotswan reload --restart` (or `hotswan run`) to see it. Until then, later reloads
+     apply and warn "still running the installed code of ..."; that is the same edit, not a new failure.
    - `outcome: NOTHING_APPLIED` or `NOT_RENDERED` (exit 5): the edit did not reach the screen; read `message`.
    - Anything else: read `message` and `remedy`; `report` points to an issue-ready `report.md`.
 

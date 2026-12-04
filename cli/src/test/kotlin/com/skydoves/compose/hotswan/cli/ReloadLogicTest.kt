@@ -37,6 +37,20 @@ class ReloadLogicTest {
   private fun receipt(vararg legs: ReceiptLeg) = Receipt(1, "id", 0, 1_000, 3_000, legs.toList())
 
   @Test
+  fun anEditInsideARefusedDeclarationIsNotReloadableEvenWhenTheRestApplied() {
+    val edited = leg("APPLIED").copy(notReloadable = listOf("demo.HomeScreenKt.sectionItems" to "it is generic"))
+    val v = ReloadVerdict.of(receipt(edited), gradle())
+    assertEquals(ReloadOutcome.NOT_RELOADABLE, v.outcome)
+    assertEquals(ExitCode.RESTART_REQUIRED, v.outcome.exit)
+    assertTrue(v.message, v.message.contains("demo.HomeScreenKt.sectionItems (it is generic)"))
+    assertTrue(v.remedy!!, v.remedy!!.contains("hotswan run"))
+    // An edit that only touched such a declaration pushes nothing new, and still is not "no code change".
+    assertEquals(ReloadOutcome.NOT_RELOADABLE, ReloadVerdict.of(receipt(leg("NO_CLASSES").copy(notReloadable = edited.notReloadable)), gradle()).outcome)
+    // Checked and clean, or not checked: the verdict is what it was.
+    assertEquals(ReloadOutcome.APPLIED, ReloadVerdict.of(receipt(leg("APPLIED")), gradle()).outcome)
+  }
+
+  @Test
   fun compileErrorsWinOverEverythingElse() {
     val g = gradle(1, "e: file:///p/app/src/A.kt:12:5 Unresolved reference 'colr'.", "BUILD FAILED in 2s")
     val v = ReloadVerdict.of(null, g)

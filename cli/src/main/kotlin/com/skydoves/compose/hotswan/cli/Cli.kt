@@ -168,7 +168,8 @@ internal class Cli(private val stdout: PrintStream, private val stderr: PrintStr
         |  --variant <name>    pick a build variant (remembered per module)
         |  --no-verify         skip the screenshot check (fastest)
         |  --max-width <px>    width of after.png (default 720; 0 = device size); compare.png panels are half of it
-        |  --restart           if the change needs a restart (or crashed the app, or touched resources), rebuild,
+        |  --restart           if the change needs a restart (or crashed the app, touched resources, or changed code
+        |                      HotSwan does not hot reload, such as a generic function), rebuild,
         |                      relaunch, walk the recorded path back, and compare with the screen before once
         |                      it is back on it (`restart.returned` / `restart.compared` in --json)
         |  --report            write report.md even when the reload succeeds

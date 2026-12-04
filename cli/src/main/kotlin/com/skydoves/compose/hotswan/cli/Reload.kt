@@ -108,6 +108,19 @@ internal object ReloadVerdict {
         emptyList(),
       )
     }
+    // The edit changed code HotSwan leaves out of a reload (a generic function, say): the rest may have applied, but the
+    // app still runs the installed version of these, so the edit as a whole needs a rebuild.
+    val notReloadable = legs.flatMap { it.notReloadable }.distinctBy { it.first }
+    if (notReloadable.isNotEmpty()) {
+      return ReloadResult(
+        ReloadOutcome.NOT_RELOADABLE,
+        "this edit changed code HotSwan does not hot reload: " + notReloadable.joinToString("; ") { (name, why) -> "$name ($why)" },
+        "The app still runs the installed version of ${if (notReloadable.size == 1) "it" else "them"}; " +
+          "`hotswan run` rebuilds and reinstalls to run the edit.",
+        legs,
+        emptyList(),
+      )
+    }
     val stale = legs.filter { isStale(it) }
     val applied = legs.filter { it.outcome in APPLIED_OUTCOMES && !isStale(it) }
     if (applied.isEmpty()) {
@@ -499,7 +512,7 @@ internal class ReloadCommand(private val s: Session) {
         )
       }
 
-      if (args.has("restart") && (verdict.outcome == ReloadOutcome.RESTART_REQUIRED || verdict.outcome == ReloadOutcome.APP_CRASHED)) {
+      if (args.has("restart") && verdict.outcome in setOf(ReloadOutcome.RESTART_REQUIRED, ReloadOutcome.APP_CRASHED, ReloadOutcome.NOT_RELOADABLE)) {
         val shots = runCatching { beforeShots?.get(60, TimeUnit.SECONDS) }.getOrNull().orEmpty()
         val treeBefore = runCatching { beforeTree?.get(30, TimeUnit.SECONDS) }.getOrNull()
         return selfHeal(root, ws, model, changes, t, shots, treeBefore, why = verdict.message.lines().first().take(160))
@@ -910,7 +923,11 @@ internal class ReloadCommand(private val s: Session) {
     val legs = receipt?.legs.orEmpty()
     val stages = legs.firstOrNull()?.stages.orEmpty()
     val timing = Timing.of(elapsedMs, gradle, stages, tasks, screen?.elapsedMs)
-    val warnings = changes.warnings + changes.skipped.map { "skipped $it" } + listOfNotNull(screen?.warning, extraWarning)
+    // An earlier edit to code HotSwan does not hot reload is still not in the app: said on every reload until a rebuild.
+    val pending = legs.flatMap { it.pendingRebuild }.distinct().takeIf { it.isNotEmpty() }?.let {
+      "still running the installed code of ${it.joinToString()} (edited earlier, not hot reloadable); `hotswan run` rebuilds"
+    }
+    val warnings = changes.warnings + changes.skipped.map { "skipped $it" } + listOfNotNull(screen?.warning, extraWarning, pending)
 
     // A compile error is the user's own code: no issue report unless asked for.
     val wantsReport = args.has("report") || (!outcome.ok && outcome != ReloadOutcome.COMPILE_ERROR)
@@ -948,6 +965,19 @@ internal class ReloadCommand(private val s: Session) {
       put("changedFiles", JsonArray(changes.files.map { JsonPrimitive(rel(it)) }))
       changes.note?.let { put("note", it) }
       if (warnings.isNotEmpty()) put("warnings", JsonArray(warnings.map { JsonPrimitive(it) }))
+      legs.flatMap { it.notReloadable }.distinctBy { it.first }.takeIf { it.isNotEmpty() }?.let { edited ->
+        put(
+          "notReloadable",
+          JsonArray(
+            edited.map { (name, why) ->
+              buildJsonObject {
+                put("declaration", name)
+                put("reason", why)
+              }
+            },
+          ),
+        )
+      }
       if (legs.isNotEmpty()) {
         put(
           "legs",
