@@ -348,6 +348,15 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
         target.tasks
           .withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask::class.java)
           .configureEach { task ->
+            // kapt's stub task mirrors its compile task: KGP clears its `freeCompilerArgs` (`value(null)`) and
+            // sets the compile task's as the convention, which carries these flags. An `addAll` after that clear
+            // leaves the property with no value, and Gradle fails the build ("doesn't have a configured value").
+            // `-Dhotswan.test.kaptStubFlags=true` adds them anyway: a test-only A/B switch (#38).
+            if (task is org.jetbrains.kotlin.gradle.tasks.KaptGenerateStubs &&
+              System.getProperty("hotswan.test.kaptStubFlags") != "true"
+            ) {
+              return@configureEach
+            }
             task.compilerOptions.freeCompilerArgs.addAll(
               "-Xcompiler-plugin-order=$PRE_COMPILER_PLUGIN_ID>$COMPOSE_COMPILER_PLUGIN_INTERNAL_ID",
               "-Xcompiler-plugin-order=$COMPOSE_COMPILER_PLUGIN_INTERNAL_ID>$COMPILER_PLUGIN_ID",
