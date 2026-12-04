@@ -147,6 +147,15 @@ public abstract class PackageInterpAssetsTask : DefaultTask() {
       library.resolve(INSTALLED_DIGESTS_DIR).listFiles { f -> f.isFile }?.forEach { digest ->
         digest.copyTo(out.resolve("$INSTALLED_DIGESTS_DIR/${digest.name}"), overwrite = true)
       }
+      library.resolve(RefusedDeclarations.ASSET_DIR).listFiles { f -> f.isFile }?.forEach { refused ->
+        refused.copyTo(out.resolve("${RefusedDeclarations.ASSET_DIR}/${refused.name}"), overwrite = true)
+      }
+    }
+    // The install-time copy of the module's refused declarations, which a reload compares with its own (#41).
+    val refused = interpClassDir.orNull?.asFile?.resolve(RefusedDeclarations.FILE_NAME)
+    val refusedName = digestIndexName.orNull?.takeIf { it.isNotBlank() }
+    if (refused != null && refused.isFile && refusedName != null) {
+      refused.copyTo(out.resolve("${RefusedDeclarations.ASSET_DIR}/$refusedName.txt"), overwrite = true)
     }
     // The classpath-source index (one baseline internal name per line), the same sidecar the JVM desktop
     // packaging writes. Android's AssetManager ignores it, but it makes this directory a valid classpath

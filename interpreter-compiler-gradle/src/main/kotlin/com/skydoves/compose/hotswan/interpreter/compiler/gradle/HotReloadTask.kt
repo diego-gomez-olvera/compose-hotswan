@@ -1832,6 +1832,27 @@ internal object HotReloadMarkers {
   }
 
   /**
+   * The refused declarations a reload's edit changed ([HotReloadTask.reportRefusedEdits]), each with why it is not
+   * reloaded, and over how many of the reload's modules the install could be compared. Printed with `0` as well, so a
+   * reader can tell this check from an older plugin that never made it. Not a `hotReload:` head, which the outcome
+   * parsers key on. Names are separated by `; `: a JVM name holds no `;` and no `]`.
+   */
+  fun refusedEdits(edited: List<Pair<String, String>>, comparedModules: Int, modules: Int): String =
+    "$REFUSED_EDITS_HEAD${edited.size} modules=$comparedModules/$modules" + if (edited.isEmpty()) {
+      ""
+    } else {
+      " [${edited.joinToString("; ") { it.first }}]: " + edited.joinToString("; ") { (name, why) -> "$name ($why)" } +
+        ". The app keeps running their installed code; rebuild and reinstall to run the edit."
+    }
+
+  /** Refused declarations an earlier reload's edit changed, still running their installed code. */
+  fun refusedPending(names: List<String>): String =
+    "hotswan: refused-pending=${names.size} [${names.joinToString("; ")}]: edited earlier, still running their installed " +
+      "code until a rebuild and reinstall."
+
+  const val REFUSED_EDITS_HEAD: String = "hotswan: refused-edits="
+
+  /**
    * The "your edit did not apply" signal: the server registered zero classes. Neither a generic success nor
    * a hard failure; the IDE maps it to its own `nothingApplied` health, so it must survive `-q`.
    */
@@ -2540,6 +2561,21 @@ public abstract class HotReloadTask : DefaultTask() {
   public abstract val restartMarkerFile: RegularFileProperty
 
   /**
+   * The application's merged assets from its last build, which hold each module's install-time refused declarations
+   * ([RefusedDeclarations.ASSET_DIR]). Read, never built (`@Internal`): a reload must not merge assets, and what the app
+   * runs is what that build packaged. Unset (a library, a desktop leg, an AGP without the artifact) skips the check.
+   */
+  @get:Internal
+  public abstract val installedAssetsDir: DirectoryProperty
+
+  /**
+   * What the last reload saw of the refused declarations, with the install it was measured against
+   * ([RefusedDeclarations.renderSeen]). Read and rewritten by every reload, so `@Internal`.
+   */
+  @get:Internal
+  public abstract val refusedSeenFile: RegularFileProperty
+
+  /**
    * The propagated modules' `interp-crossmodule/<comp>/` mirror dirs this push aggregates (the same dirs
    * contributing to [classDirs], captured at configuration time). Each may contain a
    * `.emitted-fingerprint.pending` sidecar staged by that module's `extract<V>InterpClasses`. Only after
@@ -2805,6 +2841,52 @@ public abstract class HotReloadTask : DefaultTask() {
   }
 
   /**
+   * Names the refused declarations ([RefusedDeclarations]) this reload's edit changed: the push reloads everything else,
+   * but not those, so the edit needs a rebuild (#41). The line is the IDE's channel, the receipt fields
+   * the CLI's.
+   *
+   * "Changed by this edit" is measured against what the previous reload saw ([refusedSeenFile]), or against the
+   * install when none has run since it, so a later edit elsewhere does not repeat the verdict; a declaration edited
+   * earlier and still running its installed code is reported apart, as pending. `refused-edits=` is printed whenever
+   * the comparison ran, `0` included, with how many modules it covered; `unchecked` says why it did not. A diagnostic:
+   * it never fails the reload.
+   */
+  private fun reportRefusedEdits(receipt: ReloadReceiptLegDraft) {
+    runCatching { compareRefused(receipt) }.onFailure {
+      logger.quiet("${HotReloadMarkers.REFUSED_EDITS_HEAD}unchecked (${it.javaClass.simpleName}: ${it.message})")
+    }
+  }
+
+  private fun compareRefused(receipt: ReloadReceiptLegDraft) {
+    val assets = installedAssetsDir.orNull?.asFile?.resolve(RefusedDeclarations.ASSET_DIR) ?: return
+    val installedFiles = assets.listFiles { f -> f.isFile }.orEmpty().sortedBy { it.name }
+    if (installedFiles.isEmpty()) {
+      logger.quiet("${HotReloadMarkers.REFUSED_EDITS_HEAD}unchecked (the last build packaged no HotSwan refusal data; rebuild and reinstall once)")
+      return
+    }
+    val installed = installedFiles.mapNotNull { RefusedDeclarations.parse(it.readText()) }
+    val installedDigest = EmittedClassFingerprint.hash(installedFiles.joinToString("\n") { it.name + "\n" + it.readText() }.toByteArray())
+    // A module can arrive twice (its extraction output and its cross-module mirror); its key says which it is.
+    val current = classDirs.files.mapNotNull { dir ->
+      dir.resolve(RefusedDeclarations.FILE_NAME).takeIf { it.isFile }?.let { RefusedDeclarations.parse(it.readText()) }
+    }.distinctBy { it.key }
+    val store = refusedSeenFile.orNull?.asFile
+    val seen = store?.takeIf { it.isFile }?.let { RefusedDeclarations.parseSeen(it.readText()) }
+    val baseline = seen?.takeIf { it.first == installedDigest }?.second ?: installed
+    val sinceInstall = RefusedDeclarations.compare(current, installed)
+    val edited = RefusedDeclarations.compare(current, baseline).changed
+    val pending = sinceInstall.changed.filter { e -> edited.none { it.fqName == e.fqName } }
+    store?.let {
+      it.parentFile?.mkdirs()
+      it.writeText(RefusedDeclarations.renderSeen(installedDigest, current))
+    }
+    receipt.notReloadable = edited.map { it.fqName to it.why }
+    receipt.pendingRebuild = pending.map { it.fqName }
+    logger.quiet(HotReloadMarkers.refusedEdits(edited.map { it.fqName to it.why }, sinceInstall.comparedModules, sinceInstall.currentModules))
+    if (pending.isNotEmpty()) logger.quiet(HotReloadMarkers.refusedPending(pending.map { it.fqName }))
+  }
+
+  /**
    * The reload itself. Split out of [push] so the receipt draft can be completed in a `finally`; [push]
    * stays the `@TaskAction` whose first statement is the capability handshake.
    */
@@ -2829,6 +2911,8 @@ public abstract class HotReloadTask : DefaultTask() {
           "incompatible class change was detected at build time). reason: $reason",
       )
     }
+
+    reportRefusedEdits(receipt)
 
     marks.enter(ReloadStage.COLLECT)
     val allClassFilesUnfiltered = classDirs.files

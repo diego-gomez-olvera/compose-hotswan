@@ -2209,6 +2209,9 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
             "hotswan-v2/shape-fingerprint/$dirKey.txt",
           ),
         )
+        // The compiler's refused-declaration manifests (`SkipManifest.RELATIVE_DIR`), one directory per module.
+        task.refusedManifestDir.convention(project.layout.buildDirectory.dir("generated/hotswan-v2/refused-classes"))
+        task.refusedModuleKey.convention(PackageInterpAssetsTask.digestIndexNameFor(project.path, dirKey))
         // Changed-only cross-module facade mirror. The application module's `hotReload<V>` aggregates every
         // propagated subproject's `interp-crossmodule/<compilation>/`, so a cross-module top-level `val` edit
         // reaches the device without shipping that module's unchanged R-referencing containers. Its fingerprint
@@ -2320,6 +2323,7 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
     if (hotReloadTaskName !in project.tasks.names) {
       project.tasks.register(hotReloadTaskName, HotReloadTask::class.java) { task ->
         task.lateAndroidModules.convention(emptyList())
+        task.refusedSeenFile.convention(project.layout.buildDirectory.file("hotswan-v2/refused-seen/$hotReloadTaskName.txt"))
         task.handOffNote.convention("")
         task.dependsOn(extractTask, shimRewriteTask)
         // Gate the push on the cheap `@Composable` sibling-shape check, which catches a dispatch-stub class

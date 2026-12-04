@@ -116,6 +116,21 @@ public abstract class BytecodeExtractorTask : DefaultTask() {
   public abstract val shapeFingerprintFile: org.gradle.api.file.RegularFileProperty
 
   /**
+   * The compiler's refused-declaration manifests for this module (`build/generated/hotswan-v2/refused-classes`), with
+   * their fingerprints. Gathered into [outputDir] as [RefusedDeclarations.FILE_NAME]: the packaging task ships the
+   * install-time copy in the APK, and [HotReloadTask] compares a reload's copy with it (#41).
+   */
+  @get:InputFiles
+  @get:Optional
+  @get:PathSensitive(PathSensitivity.RELATIVE)
+  public abstract val refusedManifestDir: DirectoryProperty
+
+  /** The module's key in the APK's assets, [PackageInterpAssetsTask.digestIndexNameFor]'s. */
+  @get:Input
+  @get:Optional
+  public abstract val refusedModuleKey: Property<String>
+
+  /**
    * Cross-module mirror (default `<projectDir>/build/hotswan-v2/interp-crossmodule/<compilation>/`):
    * this compilation's emitted user-form classes (the renamed siblings and `ComposableSingletons`
    * classes from [outputDir], plus the [extraUserClassesOutputDir] classes) and the
@@ -447,6 +462,17 @@ public abstract class BytecodeExtractorTask : DefaultTask() {
     mark(6) // cross-module mirror (see [reconcileMirror])
 
     detectIncompatibleShapeChange(currentShapes, outDir)
+    val refusedKey = refusedModuleKey.orNull
+    val refusedDir = refusedManifestDir.orNull?.asFile
+    if (refusedKey != null && refusedDir != null) {
+      val gathered = outDir.resolve(RefusedDeclarations.FILE_NAME)
+      RefusedDeclarations.gather(refusedDir, refusedKey, RefusedDeclarations.dottedNames(byInternalName.keys), gathered)
+      // The application's reload reads another module through its cross-module mirror, not this directory, and a
+      // refused declaration in a library (a generic composable in a design-system module) must be compared too.
+      crossModuleChangedOutputDir.orNull?.asFile?.takeIf { it.isDirectory }?.let { mirror ->
+        gathered.copyTo(mirror.resolve(RefusedDeclarations.FILE_NAME), overwrite = true)
+      }
+    }
     mark(4) // materialise the output
     // `quiet`, not `info`: the IDE runs Gradle with `-q` and no caller of a hot reload passes `-i`, so
     // `quiet` is the only level every caller sees. Purely diagnostic: no `hotReload:` head (no outcome
