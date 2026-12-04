@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "adapterRuntimeAvailable": true,
+  "mode": "blanket",
+  "candidates": 93,
+  "adapted": 89,
+  "count": 4,
+  "reasonHistogram": {
+    "EARLY_RETURN_GROUP_EXIT": 3,
+    "EXIT_THUNK_TARGET": 1
+  },
+  "excluded": [
+    {
+      "key": "com.example.app.hotswandemo.HotSwanDemoLabel(kotlin.String,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.unit.Dp)",
+      "fqName": "com.example.app.hotswandemo.HotSwanDemoLabel",
+      "reason": "EXIT_THUNK_TARGET",
+      "detail": "is a `@ComposableThunk` EXIT target (owned by the thunk injector, not a reload subject) — left native.",
+      "sourceFile": "app/shared/src/iosMain/kotlin/com/example/app/hotswandemo/HotSwanDemo.kt",
+      "callers": [
+        "com.example.app.hotswandemo.HotSwanDemoLabel(kotlin.String,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.unit.Dp)",
+        "com.example.app.hotswandemo.HotSwanDemoScreen(kotlin.String)"
+      ]
+    },
+    {
+      "key": "com.example.app.screens.PollOptionScreen(com.example.app.PollTopicId,com.example.app.PollOptionId,kotlin.Function0)",
+      "fqName": "com.example.app.screens.PollOptionScreen",
+      "reason": "EARLY_RETURN_GROUP_EXIT",
+      "detail": "`com.example.app.screens.PollOptionScreen` returns early from its `@Composable` body, so Compose emits a second `endRestartGroup()` cleanup INSIDE the region the adapter relocates; relocating it would close the restart group twice (slot-table corruption) and dropping it would delete the guard clause from the shipped build — left native, so this composable reloads via the full warm-restart path instead.",
+      "sourceFile": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollOptionScreen.kt",
+      "callers": [
+        "com.example.app.navigation.screens(^ext:androidx.navigation3.runtime.EntryProviderScope,com.example.app.navigation.Navigator,kotlin.Function0)",
+        "com.example.app.screens.PollOptionScreen(com.example.app.PollTopicId,com.example.app.PollOptionId,kotlin.Function0)"
+      ]
+    },
+    {
+      "key": "com.example.app.screens.StaticMap(androidx.compose.ui.Modifier,com.example.app.MapData,com.example.app.RoomData,kotlin.collections.Map)",
+      "fqName": "com.example.app.screens.StaticMap",
+      "reason": "EARLY_RETURN_GROUP_EXIT",
+      "detail": "`com.example.app.screens.StaticMap` returns early from its `@Composable` body, so Compose emits a second `endRestartGroup()` cleanup INSIDE the region the adapter relocates; relocating it would close the restart group twice (slot-table corruption) and dropping it would delete the guard clause from the shipped build — left native, so this composable reloads via the full warm-restart path instead.",
+      "sourceFile": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapScreen.kt",
+      "callers": [
+        "com.example.app.screens.RoomSection(kotlin.String,kotlin.Function1,androidx.compose.ui.Modifier)",
+        "com.example.app.screens.StaticMap(androidx.compose.ui.Modifier,com.example.app.MapData,com.example.app.RoomData,kotlin.collections.Map)"
+      ]
+    },
+    {
+      "key": "com.example.app.utils.ErrorLoadingContent(com.example.app.utils.ErrorLoadingState,kotlin.String,kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Function3)",
+      "fqName": "com.example.app.utils.ErrorLoadingContent",
+      "reason": "EARLY_RETURN_GROUP_EXIT",
+      "detail": "`com.example.app.utils.ErrorLoadingContent` returns early from its `@Composable` body, so Compose emits a second `endRestartGroup()` cleanup INSIDE the region the adapter relocates; relocating it would close the restart group twice (slot-table corruption) and dropping it would delete the guard clause from the shipped build — left native, so this composable reloads via the full warm-restart path instead.",
+      "sourceFile": "app/shared/src/commonMain/kotlin/com/example/app/utils/ErrorLoadingContent.kt",
+      "callers": [
+        "com.example.app.MarkdownScreenWithTitle(kotlin.String,kotlin.String,com.example.app.utils.ErrorLoadingState,kotlin.Function0,kotlin.Function0,kotlin.Function1,kotlin.Function3)",
+        "com.example.app.screens.AppPrivacyNoticePrompt(kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Boolean,com.example.app.screens.PrivacyNoticeViewModel)",
+        "com.example.app.screens.MapScreenImpl(kotlin.String,kotlin.Function0,com.example.app.screens.MapViewModel,kotlin.Function1,androidx.compose.ui.Modifier)",
+        "com.example.app.screens.PartnerDetailScreen(com.example.app.PartnerId,kotlin.Function0,com.example.app.screens.PartnerDetailViewModel)",
+        "com.example.app.screens.ScheduleScreenContent(kotlin.Function1,kotlin.Function0,com.example.app.screens.ScheduleViewModel)",
+        "com.example.app.screens.SessionScreen(com.example.app.SessionId,kotlin.Function0,kotlin.Function1,kotlin.Function0,kotlin.Function1,kotlin.Function1,com.example.app.screens.SessionViewModel)",
+        "com.example.app.screens.SpeakerDetailContent(kotlin.Function0,kotlin.Function1,com.example.app.screens.SpeakerDetailViewModel)",
+        "com.example.app.screens.SpeakersScreen(kotlin.Function1,com.example.app.screens.SpeakersViewModel)",
+        "com.example.app.utils.ErrorLoadingContent(com.example.app.utils.ErrorLoadingState,kotlin.String,kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Function3)"
+      ]
+    }
+  ]
+}

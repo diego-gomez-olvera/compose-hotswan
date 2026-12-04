@@ -1,0 +1,9 @@
+public final class com/skydoves/compose/hotswan/preview/HotSwanPreviewActivity : androidx/activity/ComponentActivity {
+	public fun <init> ()V
+}
+
+public abstract interface annotation class com/skydoves/compose/hotswan/preview/PreviewScreenshot : java/lang/annotation/Annotation {
+	public abstract fun renderDelay ()J
+	public abstract fun tags ()[Ljava/lang/String;
+}
+

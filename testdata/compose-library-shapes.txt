@@ -1,0 +1,40 @@
+# Which modules get HotSwan without applying it themselves.
+#
+# Two implementations decide this, and neither can load the other:
+#   interpreter-compiler-gradle   registerPropagationTarget  (the app module's hand-off, PropagationTargetShapeTest)
+#   interpreter-settings-gradle   ComposeLibraryShapes       (the settings plugin, ComposeLibraryShapesTest)
+# Both replay every row, so a rule changed in one and not the other goes red.
+#
+# One row per module: `<1|0> <plugin ids, in the order its build script applies them>`.
+#   1  the module is handed HotSwan
+#   0  it is not
+
+# A pure-KMP Compose library (an iOS or desktop UI module), in either order.
+1 org.jetbrains.kotlin.multiplatform org.jetbrains.kotlin.plugin.compose
+1 org.jetbrains.kotlin.plugin.compose org.jetbrains.kotlin.multiplatform
+1 org.jetbrains.kotlin.multiplatform org.jetbrains.kotlin.plugin.compose org.jetbrains.kotlin.multiplatform
+
+# Android Compose libraries, classic and AGP-KMP, alone and with the KMP plugin.
+1 com.android.library org.jetbrains.kotlin.plugin.compose
+1 org.jetbrains.kotlin.plugin.compose com.android.library
+1 com.android.library org.jetbrains.kotlin.multiplatform org.jetbrains.kotlin.plugin.compose
+1 com.android.kotlin.multiplatform.library org.jetbrains.kotlin.plugin.compose
+1 com.android.kotlin.multiplatform.library org.jetbrains.kotlin.multiplatform org.jetbrains.kotlin.plugin.compose
+1 org.jetbrains.kotlin.multiplatform org.jetbrains.kotlin.plugin.compose com.android.library
+
+# No Compose: nothing to rewrite, and the rewrite would call a runtime the module does not get.
+0 org.jetbrains.kotlin.multiplatform
+0 com.android.library
+0 com.android.kotlin.multiplatform.library
+0 org.jetbrains.kotlin.plugin.compose
+0
+
+# An application module is the user's to apply HotSwan to.
+0 com.android.application org.jetbrains.kotlin.plugin.compose
+0 com.android.application org.jetbrains.kotlin.multiplatform org.jetbrains.kotlin.plugin.compose
+0 org.jetbrains.kotlin.plugin.compose com.android.application org.jetbrains.kotlin.multiplatform
+# The known misjudgement: KMP and Compose applied before AGP's application plugin read as a KMP library.
+1 org.jetbrains.kotlin.multiplatform org.jetbrains.kotlin.plugin.compose com.android.application
+
+# A Kotlin/JVM (desktop) Compose module is not a library shape.
+0 org.jetbrains.kotlin.jvm org.jetbrains.kotlin.plugin.compose

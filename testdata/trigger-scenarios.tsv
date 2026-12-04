@@ -1,0 +1,31 @@
+# Trigger-truth scenarios over the real pure deciders.
+#
+# One row per scenario. Two test classes replay this table, one per module that owns deciders, because
+# :plugin and :interpreter-compiler-gradle cannot depend on each other:
+#   interpreter-compiler-gradle  TriggerTruthTest (baseline trust, the declaration gate)
+#   plugin                       TriggerTruthTest (the IDE's outcome parser and routing)
+# Each class runs exactly the rows whose `module` names it (set equality, both directions) and asserts
+# the observed invariant status equals `status_at_head`.
+#
+# status_at_head
+#   holds     TI-1 and TI-2 hold (a CONTROL, or a defect already fixed)
+#   violates  an invariant fails at HEAD; `clears` names the change that fixes it.
+# When that fix lands the scenario starts to hold, its test turns RED, and this cell must be flipped to
+# `holds` in the same commit. That is how an expected-fail mark cannot outlive its fix.
+#
+# TI-1 liveness: every save reaches exactly one terminal outcome. TI-2 truth: APPLIED only if the device
+# matches the source for every declaration the save touched and every one an earlier APPLIED claimed;
+# RED only when that does not hold.
+id	class	module	clears	status_at_head	summary
+relaunch-after-full	stale-launch	interpreter-compiler-gradle	-	holds	after a FULL and a relaunch without reinstall the device runs the installed build; the launch witness (on by default) drops the shard the FULL promoted, so the next covered edit is not pushed APPLIED over the reverted declarations
+body-edit-same-launch	control	interpreter-compiler-gradle	-	holds	a covered body edit against a baseline promoted in the SAME launch is pushed, and the device then matches the source
+phase2-cannot-run	missing-full-task	plugin	-	holds	phase 1 misses and no full task resolves; the IDE answers with a refusal that names why and the entry-module remedy, instead of phase 1's green "reloaded (0 class(es))"
+literal-after-instant	literal-in-interpreted	plugin	-	holds	a literal edit inside a composable the INSTANT path installed would be patched as a literal the interpreted body never reads; the literal gate knows the file was instant-installed in this launch and sends the edit through the structural reload
+comment-only-zero-update	noop-proof	plugin	-	holds	a comment-only save moves no iOS fingerprint and every shard the gate read proves the running launch, so the task prints route=noop and the IDE shows nothing to reload instead of the zero-update red
+zero-update-unproven	control	plugin	-	holds	a zero-update the task could not prove (the app may have relaunched since the baseline's promote) keeps the zero-update red, which is the truth when the screen does not show the source
+instant-with-updates	control	plugin	-	holds	an INSTANT reload that installed one update is a green APPLIED
+fast-miss-then-full	control	plugin	-	holds	phase 1 misses and phase 2 delivers the framework, so the merged outcome is a green APPLIED from phase 2
+render-not-rerun	render-unconfirmed	plugin	-	holds	the app installed the push and its composition re-ran none of it within the confirm window (the composable was on screen, the main thread stalled); the task prints it as a render check and the IDE folds it into an amber partial instead of a clean green
+render-reverted	render-unconfirmed	plugin	-	holds	the app re-ran the push and its safety gate took the body back, so the screen shows the old code; the IDE makes the outcome an amber partial that says so
+render-unanswered	render-unconfirmed	plugin	-	holds	the push was installed and the render confirm got no answer (the main thread stalled), so nothing confirms the edit is on screen; the IDE makes the outcome an amber partial instead of a clean green
+render-off-screen	control	plugin	-	holds	the push was installed for composables that have not been on screen in this app run; the registry holds the new bodies, so the green is true

@@ -1,0 +1,15 @@
+{
+  "name": "hotswan",
+  "description": "Compose HotSwan: hot reload for Jetpack Compose and Compose Multiplatform, driven by coding agents through the hotswan CLI.",
+  "owner": {
+    "name": "skydoves",
+    "url": "https://hotswan.dev"
+  },
+  "plugins": [
+    {
+      "name": "hotswan",
+      "source": "./agent-skills",
+      "description": "Skills that set up Compose HotSwan in a project and hot reload and verify edits with the hotswan CLI, no IDE needed."
+    }
+  ]
+}

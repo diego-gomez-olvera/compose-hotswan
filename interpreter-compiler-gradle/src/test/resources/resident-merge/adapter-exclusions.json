@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "adapterRuntimeAvailable": true,
+  "mode": "blanket",
+  "candidates": 93,
+  "adapted": 92,
+  "count": 1,
+  "reasonHistogram": {
+    "EXIT_THUNK_TARGET": 1
+  },
+  "excluded": [
+    {
+      "key": "com.example.app.hotswandemo.HotSwanDemoLabel(kotlin.String,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.unit.Dp)",
+      "fqName": "com.example.app.hotswandemo.HotSwanDemoLabel",
+      "reason": "EXIT_THUNK_TARGET",
+      "detail": "is a `@ComposableThunk` EXIT target (owned by the thunk injector, not a reload subject) — left native.",
+      "sourceFile": "/app/app/shared/src/iosMain/kotlin/com/example/app/hotswandemo/HotSwanDemo.kt",
+      "callers": ["com.example.app.hotswandemo.HotSwanDemoLabel(kotlin.String,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.unit.Dp)", "com.example.app.hotswandemo.HotSwanDemoScreen(kotlin.String)"]
+    }
+  ]
+}

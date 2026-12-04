@@ -1,0 +1,490 @@
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/BytecodeExtractorTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getCrossModuleChangedOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getEmittedFingerprintFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getExtraUserClassesOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getIncrementalMirror ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInterpClassSuffix ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMergeCacheDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getShapeFingerprintFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getSourceClassDirs ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getVersionName ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/CapturePreviewsTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun execute ()V
+	public final fun getApplicationId ()Ljava/lang/String;
+	public abstract fun getDemoMode ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/provider/Property;
+	public abstract fun getProjectRootDir ()Lorg/gradle/api/provider/Property;
+	public abstract fun getRenderDelayMs ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSdkMode ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTags ()Lorg/gradle/api/provider/ListProperty;
+	public final fun setApplicationId (Ljava/lang/String;)V
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotReloadIosStubTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getKlibFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getStubOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getTargetName ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotReloadIosTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getAddedPrivate ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBaseName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBaselineFingerprintFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getBuildEventsListenerRegistry ()Lorg/gradle/build/event/BuildEventsListenerRegistry;
+	public abstract fun getBundleId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChangedSourcePaths ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getDeltaBackendThreads ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDeltaCacheRoot ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getDeltaFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getDeltaFreshnessInputs ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getDeltaInstallDecls ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getDeltaKlibFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getDeltaStageKey ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDeltaStubFrameworkDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getDeltaTargetName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDeltaTopologyRegistry ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getDependencyManifestFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getFastPathOnly ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFrameworkParentDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getFullReloadInThisBuild ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFullReloadTaskPath ()Lorg/gradle/api/provider/Property;
+	public abstract fun getHandOffNote ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLiteralKeysScope ()Lorg/gradle/api/provider/Property;
+	public abstract fun getManifestByProjectPath ()Lorg/gradle/api/provider/MapProperty;
+	public abstract fun getManifestFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getProjectRootPath ()Lorg/gradle/api/provider/Property;
+	public abstract fun getReceiptRecorder ()Lorg/gradle/api/provider/Property;
+	public abstract fun getResidentInstant ()Lorg/gradle/api/provider/Property;
+	public abstract fun getResidentRecordFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getResolvedCompileGraphs ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getUdid ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotReloadReceiptRecorder : org/gradle/api/services/BuildService, org/gradle/tooling/events/OperationCompletionListener {
+	public fun <init> ()V
+	public fun onFinish (Lorg/gradle/tooling/events/FinishEvent;)V
+}
+
+public abstract interface class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotReloadReceiptRecorder$Params : org/gradle/api/services/BuildServiceParameters {
+	public abstract fun getRootDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotReloadSessionCache : org/gradle/api/services/BuildService {
+	public fun <init> ()V
+	public final fun cachedPort (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Integer;
+	public final fun invalidate (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)V
+	public final fun isForwarded (Ljava/lang/String;I)Z
+	public final fun markForwarded (Ljava/lang/String;I)V
+	public final fun putPort (Ljava/lang/String;Ljava/lang/String;I)V
+	public final fun recordPushOutcome (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Collection;)V
+	public final fun refusedFingerprints (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/Map;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotReloadTask : org/gradle/api/DefaultTask {
+	public static final field FRAME_TYPE_INTERPRETER_RELOAD_REQUEST B
+	public static final field FRAME_TYPE_INTERPRETER_RELOAD_RESPONSE B
+	public static final field FUNCTION_KEY_META_DESC Ljava/lang/String;
+	public static final field SESSION_CACHE_SERVICE_NAME Ljava/lang/String;
+	public fun <init> ()V
+	public abstract fun getAppOwnFingerprintDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getApplicationId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBuildEventsListenerRegistry ()Lorg/gradle/build/event/BuildEventsListenerRegistry;
+	public abstract fun getBuildId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getClassDirs ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getCompilerPluginVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCrossModuleFingerprintDirs ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getExpectedApplicationIds ()Lorg/gradle/api/provider/SetProperty;
+	public abstract fun getGroupKeys ()Lorg/gradle/api/provider/Property;
+	public abstract fun getHandOffNote ()Lorg/gradle/api/provider/Property;
+	public abstract fun getHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLateAndroidModules ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getPort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getReadTimeoutMs ()Lorg/gradle/api/provider/Property;
+	public abstract fun getReceiptRecorder ()Lorg/gradle/api/provider/Property;
+	public abstract fun getRestartMarkerFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getSessionCache ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUseAdbForwarding ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotSwanIosDeviceReloadTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun explain ()V
+	public abstract fun getBundleId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUdid ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWildcardBind ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotSwanIosDynamicCachePackageTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getAppBundle ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getAppDebugDylib ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getBuildEnvironment ()Lorg/gradle/api/provider/MapProperty;
+	public abstract fun getCacheRoot ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getCacheSubdirectory ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFrameworkDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getRequestedByName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSigningIdentity ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStubFrameworkDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun packageBundle ()V
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotSwanIosDynamicCacheTask : com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotSwanIosNativeCacheTask {
+	public static final field COLD_RUN_REBUILD_THRESHOLD I
+	public fun <init> ()V
+	public final fun buildCaches ()V
+	public abstract fun getLiteralKeysScope ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSidecarDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotSwanIosDynamicFrameworkTask : com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotSwanIosNativeCacheTask {
+	public fun <init> ()V
+	public abstract fun getExportedKlibs ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getExtraCompilerArguments ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getOutputFramework ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun linkFramework ()V
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotSwanIosNativeCacheTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	protected final fun appKlib ()Ljava/io/File;
+	public abstract fun getAppKlibFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getBackendThreads ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCacheRoot ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getKlibFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getKonanHome ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getStubFrameworkDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getTargetName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTopologyRegistry ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotSwanIosReloadDeltaTask : com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotSwanIosNativeCacheTask {
+	public fun <init> ()V
+	public final fun buildDelta ()V
+	public abstract fun getCacheSubdirectory ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInstallDecls ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getOutputDelta ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getSigningIdentity ()Lorg/gradle/api/provider/Property;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotSwanKonanWorkerMain {
+	public static final field READY Ljava/lang/String;
+	public static final field STATUS_COMPILER I
+	public static final field STATUS_WORKER_BROKEN I
+	public static final field UNAVAILABLE Ljava/lang/String;
+	public static fun main ([Ljava/lang/String;)V
+	public static fun readRequest (Ljava/io/InputStream;)Ljava/util/List;
+	public static fun readResponse (Ljava/io/InputStream;)[Ljava/lang/Object;
+	public static fun writeRequest (Ljava/io/OutputStream;Ljava/util/List;)V
+	public static fun writeResponse (Ljava/io/OutputStream;IILjava/lang/String;)V
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/HotswanClassTransformTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getCoroutineShimDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getDispatchRewriteEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInputDirs ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getInputJars ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getOutputJar ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/InterpreterExtension {
+	public static final field EXTENSION_NAME Ljava/lang/String;
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun exclude (Ljava/lang/String;)V
+	public final fun exclude ([Ljava/lang/String;)V
+	public abstract fun getDebugOnly ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDesktopEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDispatchRewriteEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEmitOpStreamManifest ()Lorg/gradle/api/provider/Property;
+	public abstract fun getExcludePatterns ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getInjectM0Prologue ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInjectReloadAdapter ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInstrumentObjects ()Lorg/gradle/api/provider/Property;
+	public abstract fun getIosBundleId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getIosPromoteRemember ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLiteralPatching ()Lorg/gradle/api/provider/Property;
+	public final fun getPreview ()Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/InterpreterExtension$PreviewExtension;
+	public abstract fun getReloadAdapterBlanket ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStrictManifestLint ()Lorg/gradle/api/provider/Property;
+	public final fun preview (Lorg/gradle/api/Action;)V
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/InterpreterExtension$PreviewExtension {
+	public fun <init> ()V
+	public abstract fun getDemoMode ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/provider/Property;
+	public abstract fun getRenderDelayMs ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSdkModeEnabled ()Lorg/gradle/api/provider/Property;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose : java/lang/Enum {
+	public static final field APP Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;
+	public static final field DEPS Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;
+	public static final field LINK Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;
+	public static final field RELOAD Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;
+	public static final field UNIT_RELOAD Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;
+	public static fun values ()[Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation {
+	public static final field DEFAULT_SUBDIR Ljava/lang/String;
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation;
+	public final fun relocate (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$MachOImage;Ljava/util/Set;Ljava/lang/String;Z)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$InstallNameToolCall;
+	public static synthetic fun relocate$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$MachOImage;Ljava/util/Set;Ljava/lang/String;ZILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$InstallNameToolCall;
+	public final fun relocateAll (Ljava/util/List;Ljava/util/Set;Ljava/lang/String;Ljava/util/Set;)Ljava/util/List;
+	public static synthetic fun relocateAll$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation;Ljava/util/List;Ljava/util/Set;Ljava/lang/String;Ljava/util/Set;ILjava/lang/Object;)Ljava/util/List;
+	public final fun residualBuildDirectoryReferences (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$MachOImage;Ljava/util/Set;)Ljava/util/List;
+	public final fun rpathReference (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun rpathReference$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$InstallNameToolCall {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public final fun commandLine (Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun commandLine$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$InstallNameToolCall;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Ljava/lang/String;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$InstallNameToolCall;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$InstallNameToolCall;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$InstallNameToolCall;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArguments ()Ljava/util/List;
+	public final fun getImage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$MachOImage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$MachOImage;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$MachOImage;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCacheRelocation$MachOImage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInstallName ()Ljava/lang/String;
+	public final fun getLoadCommands ()Ljava/util/List;
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout {
+	public static final field APP_DIR Ljava/lang/String;
+	public static final field CACHE_DIRECTORY_FLAG Ljava/lang/String;
+	public static final field CACHE_SUFFIX Ljava/lang/String;
+	public static final field Companion Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout$Companion;
+	public static final field DEPS_DIR Ljava/lang/String;
+	public static final field PER_FILE_SUFFIX Ljava/lang/String;
+	public static final field RELOAD_DIR Ljava/lang/String;
+	public fun <init> (Ljava/io/File;Ljava/io/File;Ljava/io/File;)V
+	public synthetic fun <init> (Ljava/io/File;Ljava/io/File;Ljava/io/File;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun cacheDirectoryArgs (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;)Ljava/util/List;
+	public final fun cacheDirectoryName (Ljava/lang/String;Z)Ljava/lang/String;
+	public final fun component1 ()Ljava/io/File;
+	public final fun component2 ()Ljava/io/File;
+	public final fun component3 ()Ljava/io/File;
+	public final fun copy (Ljava/io/File;Ljava/io/File;Ljava/io/File;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;Ljava/io/File;Ljava/io/File;Ljava/io/File;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;
+	public final fun directories (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;)Ljava/util/List;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun existingCacheFor (Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;Z)Ljava/io/File;
+	public static synthetic fun existingCacheFor$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;ZILjava/lang/Object;)Ljava/io/File;
+	public final fun getApp ()Ljava/io/File;
+	public final fun getDeps ()Ljava/io/File;
+	public final fun getDepsView ()Ljava/io/File;
+	public final fun getReload ()Ljava/io/File;
+	public final fun getReloadView ()Ljava/io/File;
+	public final fun getRoot ()Ljava/io/File;
+	public fun hashCode ()I
+	public final fun prepare (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;)Ljava/io/File;
+	public final fun requireAddCacheWillRun (Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;Z)V
+	public static synthetic fun requireAddCacheWillRun$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;ZILjava/lang/Object;)V
+	public fun toString ()Ljava/lang/String;
+	public final fun writeDirectory (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;)Ljava/io/File;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout$Companion {
+	public final fun addCacheArgs (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;Ljava/io/File;ZLjava/lang/String;)Ljava/util/List;
+	public static synthetic fun addCacheArgs$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout$Companion;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;Ljava/io/File;ZLjava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging;
+	public final fun cacheDir (Ljava/io/File;Ljava/lang/String;)Ljava/io/File;
+	public static synthetic fun cacheDir$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging;Ljava/io/File;Ljava/lang/String;ILjava/lang/Object;)Ljava/io/File;
+	public final fun cacheDylibsOf (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;)Ljava/util/List;
+	public final fun debugDylibOf (Ljava/io/File;)Ljava/io/File;
+	public final fun frameworksDir (Ljava/io/File;)Ljava/io/File;
+	public final fun getSTRIPPED_FROM_EMBEDDED_FRAMEWORK ()Ljava/util/List;
+	public final fun machOHeaderOf (Ljava/io/File;)[B
+	public final fun nonDynamicFrameworkRefusal ([BLjava/lang/String;)Ljava/lang/String;
+	public final fun packageTaskRequestedByName (Ljava/util/List;Ljava/lang/String;)Z
+	public final fun plan (Ljava/io/File;Ljava/io/File;Ljava/util/List;Ljava/io/File;Ljava/lang/String;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging$PackagingPlan;
+	public static synthetic fun plan$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging;Ljava/io/File;Ljava/io/File;Ljava/util/List;Ljava/io/File;Ljava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging$PackagingPlan;
+	public final fun staticallyLinkedBundleRefusal (Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
+	public final fun stubBinariesOf (Ljava/io/File;)Ljava/util/List;
+	public final fun unloadableCacheImageRefusal (Ljava/util/List;)Ljava/lang/String;
+	public final fun xcodeAppBundleOrNull (Ljava/util/Map;)Ljava/io/File;
+	public final fun xcodePackagingSkipReason (Ljava/util/Map;)Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging$Copy {
+	public fun <init> (Ljava/io/File;Ljava/io/File;)V
+	public final fun component1 ()Ljava/io/File;
+	public final fun component2 ()Ljava/io/File;
+	public final fun copy (Ljava/io/File;Ljava/io/File;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging$Copy;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging$Copy;Ljava/io/File;Ljava/io/File;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging$Copy;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrom ()Ljava/io/File;
+	public final fun getTo ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging$PackagingPlan {
+	public fun <init> (Ljava/util/List;Ljava/util/List;IJ)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()I
+	public final fun component4 ()J
+	public final fun copy (Ljava/util/List;Ljava/util/List;IJ)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging$PackagingPlan;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging$PackagingPlan;Ljava/util/List;Ljava/util/List;IJILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicFrameworkPackaging$PackagingPlan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCacheBytes ()J
+	public final fun getCacheImageCount ()I
+	public final fun getCopies ()Ljava/util/List;
+	public final fun getSignOrder ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibClosure {
+	public static final field Companion Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibClosure$Companion;
+	public static final field PLATFORM_UNIQUE_NAME_PREFIX Ljava/lang/String;
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun dependencyLevels (Ljava/util/Collection;)Ljava/util/List;
+	public static synthetic fun dependencyLevels$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibClosure;Ljava/util/Collection;ILjava/lang/Object;)Ljava/util/List;
+	public final fun get (Ljava/lang/String;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibNode;
+	public final fun getNodes ()Ljava/util/Map;
+	public final fun getSize ()I
+	public final fun getUnreadableRoots ()Ljava/util/List;
+	public final fun konanHome ()Ljava/io/File;
+	public final fun libraryArgumentsOf (Ljava/lang/String;)Ljava/util/List;
+	public final fun topologicalOrder ()Ljava/util/List;
+	public final fun transitiveDependenciesOf (Ljava/lang/String;)Ljava/util/List;
+	public final fun uniqueNameOf (Ljava/io/File;)Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibClosure$Companion {
+	public final fun distributionRootOf (Ljava/io/File;)Ljava/io/File;
+	public final fun includedArchives (Ljava/io/File;Ljava/io/File;)Ljava/util/List;
+	public final fun isPlatformLibrary (Ljava/lang/String;)Z
+	public final fun missingDependencies (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibClosure;)Ljava/util/Map;
+	public final fun nodeOf (Ljava/io/File;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibNode;
+	public final fun readManifest (Ljava/io/File;)Ljava/util/Properties;
+	public final fun resolve (Ljava/lang/Iterable;Ljava/lang/Iterable;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibClosure;
+	public static synthetic fun resolve$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibClosure$Companion;Ljava/lang/Iterable;Ljava/lang/Iterable;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibClosure;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibNode {
+	public fun <init> (Ljava/lang/String;Ljava/io/File;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/io/File;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/io/File;Ljava/util/List;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibNode;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibNode;Ljava/lang/String;Ljava/io/File;Ljava/util/List;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDependencies ()Ljava/util/List;
+	public final fun getFile ()Ljava/io/File;
+	public final fun getUniqueName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKonanInvocation {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKonanInvocation;
+	public static final field PLACEHOLDER_SOURCE_TEXT Ljava/lang/String;
+	public final fun archiveLinkerArguments (Ljava/util/List;)Ljava/util/List;
+	public final fun dynamicCacheArguments (Ljava/io/File;Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;Ljava/io/File;Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibClosure;Ljava/util/List;Ljava/io/File;ZLjava/lang/String;Ljava/lang/Integer;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun dynamicCacheArguments$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKonanInvocation;Ljava/io/File;Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosCachePurpose;Ljava/io/File;Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibClosure;Ljava/util/List;Ljava/io/File;ZLjava/lang/String;Ljava/lang/Integer;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public final fun frameworkLinkArguments (Ljava/io/File;Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;Ljava/io/File;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibClosure;Ljava/io/File;Ljava/util/List;Ljava/io/File;Ljava/io/File;Ljava/lang/Integer;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun frameworkLinkArguments$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKonanInvocation;Ljava/io/File;Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;Ljava/io/File;Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosKlibClosure;Ljava/io/File;Ljava/util/List;Ljava/io/File;Ljava/io/File;Ljava/lang/Integer;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+	public final fun konanCompiler (Ljava/io/File;)Ljava/io/File;
+	public final fun konanTargetName (Ljava/lang/String;)Ljava/lang/String;
+	public final fun reloadFrameworkExtraArguments (Lcom/skydoves/compose/hotswan/interpreter/compiler/gradle/IosDynamicCacheLayout;)Ljava/util/List;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/KeepRuleEmitterTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getInterpManifestFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getOutputFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/ManifestLintTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getManifestFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getStrict ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/PackageInterpAssetsTask : org/gradle/api/DefaultTask {
+	public static final field ASSET_CLASSES_DIR Ljava/lang/String;
+	public static final field BYTES_SUFFIX Ljava/lang/String;
+	public static final field INDEX_RESOURCE_PATH Ljava/lang/String;
+	public static final field INSTALLED_CODE_DIGESTS_SUFFIX Ljava/lang/String;
+	public static final field INSTALLED_DIGESTS_DIR Ljava/lang/String;
+	public static final field INSTALLED_DIGESTS_SUFFIX Ljava/lang/String;
+	public fun <init> ()V
+	public abstract fun getDigestIndexName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInterpClassDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getInterpCoroutineDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getLibraryBaselines ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getUserClassesDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/PackageInterpAssetsTaskJvm : org/gradle/api/DefaultTask {
+	public static final field CLASSES_DIR Ljava/lang/String;
+	public static final field INDEX_RESOURCE_PATH Ljava/lang/String;
+	public fun <init> ()V
+	public abstract fun getInterpClassDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getInterpCoroutineDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/RestoreNestedInterpClassesTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getCompiledClassDirs ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/SuspendLambdaShimRewriteTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getOriginalsOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getRewrittenOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getShimRewriteEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSourceClassDirs ()Lorg/gradle/api/file/ConfigurableFileCollection;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/VerifyComposableSiblingTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getCompiledClassDirs ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getExtractedInterpDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getReport ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/VerifySuspendShimRewriteTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getReport ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getRewrittenInputDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+

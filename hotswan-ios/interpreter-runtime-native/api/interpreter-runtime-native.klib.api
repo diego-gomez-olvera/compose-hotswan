@@ -1,0 +1,676 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, macosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <interpreter-runtime-ios:interpreter-runtime-native>
+final enum class com.skydoves.compose.hotswan.reload/ReloadConfirmChannel : kotlin/Enum<com.skydoves.compose.hotswan.reload/ReloadConfirmChannel> { // com.skydoves.compose.hotswan.reload/ReloadConfirmChannel|null[0]
+    enum entry LITERAL // com.skydoves.compose.hotswan.reload/ReloadConfirmChannel.LITERAL|null[0]
+    enum entry OPSTREAM // com.skydoves.compose.hotswan.reload/ReloadConfirmChannel.OPSTREAM|null[0]
+
+    final val entries // com.skydoves.compose.hotswan.reload/ReloadConfirmChannel.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.skydoves.compose.hotswan.reload/ReloadConfirmChannel> // com.skydoves.compose.hotswan.reload/ReloadConfirmChannel.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val token // com.skydoves.compose.hotswan.reload/ReloadConfirmChannel.token|{}token[0]
+        final fun <get-token>(): kotlin/String // com.skydoves.compose.hotswan.reload/ReloadConfirmChannel.token.<get-token>|<get-token>(){}[0]
+
+    final fun valueOf(kotlin/String): com.skydoves.compose.hotswan.reload/ReloadConfirmChannel // com.skydoves.compose.hotswan.reload/ReloadConfirmChannel.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.skydoves.compose.hotswan.reload/ReloadConfirmChannel> // com.skydoves.compose.hotswan.reload/ReloadConfirmChannel.values|values#static(){}[0]
+
+    final object Companion { // com.skydoves.compose.hotswan.reload/ReloadConfirmChannel.Companion|null[0]
+        final fun ofToken(kotlin/String?): com.skydoves.compose.hotswan.reload/ReloadConfirmChannel? // com.skydoves.compose.hotswan.reload/ReloadConfirmChannel.Companion.ofToken|ofToken(kotlin.String?){}[0]
+    }
+}
+
+abstract interface com.skydoves.compose.hotswan.reload/IosAccessibilityNode { // com.skydoves.compose.hotswan.reload/IosAccessibilityNode|null[0]
+    abstract val children // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.children|{}children[0]
+        abstract fun <get-children>(): kotlin.collections/List<com.skydoves.compose.hotswan.reload/IosAccessibilityNode> // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.children.<get-children>|<get-children>(){}[0]
+    abstract val frame // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.frame|{}frame[0]
+        abstract fun <get-frame>(): kotlin.collections/List<kotlin/Int> // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.frame.<get-frame>|<get-frame>(){}[0]
+    abstract val identifier // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.identifier|{}identifier[0]
+        abstract fun <get-identifier>(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.identifier.<get-identifier>|<get-identifier>(){}[0]
+    abstract val label // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.label|{}label[0]
+        abstract fun <get-label>(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.label.<get-label>|<get-label>(){}[0]
+    abstract val traits // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.traits|{}traits[0]
+        abstract fun <get-traits>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.traits.<get-traits>|<get-traits>(){}[0]
+    abstract val value // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.value|{}value[0]
+        abstract fun <get-value>(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.value.<get-value>|<get-value>(){}[0]
+
+    abstract fun activate(): kotlin/Boolean // com.skydoves.compose.hotswan.reload/IosAccessibilityNode.activate|activate(){}[0]
+}
+
+abstract interface com.skydoves.compose.hotswan.reload/IosSemanticsProvider { // com.skydoves.compose.hotswan.reload/IosSemanticsProvider|null[0]
+    abstract fun dumpSemantics(): kotlin.collections/List<com.skydoves.compose.hotswan.reload/IosSemanticsNode>? // com.skydoves.compose.hotswan.reload/IosSemanticsProvider.dumpSemantics|dumpSemantics(){}[0]
+    abstract fun performAction(kotlin/Int, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String>): com.skydoves.compose.hotswan.reload/IosInputActionResult // com.skydoves.compose.hotswan.reload/IosSemanticsProvider.performAction|performAction(kotlin.Int;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+}
+
+sealed interface com.skydoves.compose.hotswan.reload/HotSwanImageOwnership { // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership|null[0]
+    final class Superseded : com.skydoves.compose.hotswan.reload/HotSwanImageOwnership { // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Superseded|null[0]
+        constructor <init>(kotlin/String) // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Superseded.<init>|<init>(kotlin.String){}[0]
+
+        final val ownerToken // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Superseded.ownerToken|{}ownerToken[0]
+            final fun <get-ownerToken>(): kotlin/String // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Superseded.ownerToken.<get-ownerToken>|<get-ownerToken>(){}[0]
+
+        final fun component1(): kotlin/String // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Superseded.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Superseded // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Superseded.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Superseded.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Superseded.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Superseded.toString|toString(){}[0]
+    }
+
+    final object Owner : com.skydoves.compose.hotswan.reload/HotSwanImageOwnership { // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Owner|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Owner.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Owner.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Owner.toString|toString(){}[0]
+    }
+
+    final object Unknown : com.skydoves.compose.hotswan.reload/HotSwanImageOwnership { // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Unknown|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Unknown.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Unknown.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.skydoves.compose.hotswan.reload/HotSwanImageOwnership.Unknown.toString|toString(){}[0]
+    }
+}
+
+sealed interface com.skydoves.compose.hotswan.reload/OpStreamReloadResponse { // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse|null[0]
+    final class Failed : com.skydoves.compose.hotswan.reload/OpStreamReloadResponse { // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Failed|null[0]
+        constructor <init>(kotlin/String) // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Failed.<init>|<init>(kotlin.String){}[0]
+
+        final val message // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Failed.message|{}message[0]
+            final fun <get-message>(): kotlin/String // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Failed.message.<get-message>|<get-message>(){}[0]
+
+        final fun component1(): kotlin/String // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Failed.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Failed // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Failed.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Failed.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Failed.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Failed.toString|toString(){}[0]
+    }
+
+    final class Ok : com.skydoves.compose.hotswan.reload/OpStreamReloadResponse { // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok|null[0]
+        constructor <init>(kotlin/Int, kotlin.collections/List<kotlin/Int> = ..., kotlin/String? = ..., kotlin.collections/Map<kotlin/Int, kotlin/String> = ..., kotlin/Int? = ...) // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.<init>|<init>(kotlin.Int;kotlin.collections.List<kotlin.Int>;kotlin.String?;kotlin.collections.Map<kotlin.Int,kotlin.String>;kotlin.Int?){}[0]
+
+        final val imageId // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.imageId|{}imageId[0]
+            final fun <get-imageId>(): kotlin/String? // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.imageId.<get-imageId>|<get-imageId>(){}[0]
+        final val installedCount // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.installedCount|{}installedCount[0]
+            final fun <get-installedCount>(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.installedCount.<get-installedCount>|<get-installedCount>(){}[0]
+        final val rejectedFunKeys // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.rejectedFunKeys|{}rejectedFunKeys[0]
+            final fun <get-rejectedFunKeys>(): kotlin.collections/List<kotlin/Int> // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.rejectedFunKeys.<get-rejectedFunKeys>|<get-rejectedFunKeys>(){}[0]
+        final val rejectionReasons // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.rejectionReasons|{}rejectionReasons[0]
+            final fun <get-rejectionReasons>(): kotlin.collections/Map<kotlin/Int, kotlin/String> // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.rejectionReasons.<get-rejectionReasons>|<get-rejectionReasons>(){}[0]
+        final val wireProtocolVersion // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.wireProtocolVersion|{}wireProtocolVersion[0]
+            final fun <get-wireProtocolVersion>(): kotlin/Int? // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.wireProtocolVersion.<get-wireProtocolVersion>|<get-wireProtocolVersion>(){}[0]
+
+        final fun component1(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.component1|component1(){}[0]
+        final fun component2(): kotlin.collections/List<kotlin/Int> // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.component2|component2(){}[0]
+        final fun component3(): kotlin/String? // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.component3|component3(){}[0]
+        final fun component4(): kotlin.collections/Map<kotlin/Int, kotlin/String> // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.component4|component4(){}[0]
+        final fun component5(): kotlin/Int? // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.component5|component5(){}[0]
+        final fun copy(kotlin/Int = ..., kotlin.collections/List<kotlin/Int> = ..., kotlin/String? = ..., kotlin.collections/Map<kotlin/Int, kotlin/String> = ..., kotlin/Int? = ...): com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.copy|copy(kotlin.Int;kotlin.collections.List<kotlin.Int>;kotlin.String?;kotlin.collections.Map<kotlin.Int,kotlin.String>;kotlin.Int?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.Ok.toString|toString(){}[0]
+    }
+
+    final class RestartRequired : com.skydoves.compose.hotswan.reload/OpStreamReloadResponse { // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.RestartRequired|null[0]
+        constructor <init>(kotlin/String) // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.RestartRequired.<init>|<init>(kotlin.String){}[0]
+
+        final val reason // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.RestartRequired.reason|{}reason[0]
+            final fun <get-reason>(): kotlin/String // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.RestartRequired.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): kotlin/String // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.RestartRequired.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.RestartRequired // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.RestartRequired.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.RestartRequired.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.RestartRequired.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.skydoves.compose.hotswan.reload/OpStreamReloadResponse.RestartRequired.toString|toString(){}[0]
+    }
+}
+
+final class com.skydoves.compose.hotswan.reload/CrossImageContainments { // com.skydoves.compose.hotswan.reload/CrossImageContainments|null[0]
+    constructor <init>(kotlin/Long, kotlin/String, kotlin/Long) // com.skydoves.compose.hotswan.reload/CrossImageContainments.<init>|<init>(kotlin.Long;kotlin.String;kotlin.Long){}[0]
+
+    final val count // com.skydoves.compose.hotswan.reload/CrossImageContainments.count|{}count[0]
+        final fun <get-count>(): kotlin/Long // com.skydoves.compose.hotswan.reload/CrossImageContainments.count.<get-count>|<get-count>(){}[0]
+    final val lastAtUnixMs // com.skydoves.compose.hotswan.reload/CrossImageContainments.lastAtUnixMs|{}lastAtUnixMs[0]
+        final fun <get-lastAtUnixMs>(): kotlin/Long // com.skydoves.compose.hotswan.reload/CrossImageContainments.lastAtUnixMs.<get-lastAtUnixMs>|<get-lastAtUnixMs>(){}[0]
+    final val lastKey // com.skydoves.compose.hotswan.reload/CrossImageContainments.lastKey|{}lastKey[0]
+        final fun <get-lastKey>(): kotlin/String // com.skydoves.compose.hotswan.reload/CrossImageContainments.lastKey.<get-lastKey>|<get-lastKey>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/HotSwanIosSocketServer { // com.skydoves.compose.hotswan.reload/HotSwanIosSocketServer|null[0]
+    constructor <init>(kotlin/Function3<kotlin/Int, com.skydoves.compose.hotswan.reload/OpStream, kotlin/Int, kotlin/Boolean>, kotlin/Function1<kotlin/Function0<kotlin/Unit>, kotlin/Unit>, kotlin/Int = ..., kotlin/Int = ..., kotlin/Function1<kotlin/Int, kotlin/Unit> = ..., kotlin/Function1<com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest, kotlin/Int> = ..., kotlin/Function0<kotlin/Long> = ..., kotlin/Function0<com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord?> = ..., kotlin/Function1<kotlin/IntArray, com.skydoves.compose.hotswan.reload/IosUninstallResult>? = ..., kotlin/Function1<kotlin.collections/List<kotlin/String>, kotlin/Int>? = ...) // com.skydoves.compose.hotswan.reload/HotSwanIosSocketServer.<init>|<init>(kotlin.Function3<kotlin.Int,com.skydoves.compose.hotswan.reload.OpStream,kotlin.Int,kotlin.Boolean>;kotlin.Function1<kotlin.Function0<kotlin.Unit>,kotlin.Unit>;kotlin.Int;kotlin.Int;kotlin.Function1<kotlin.Int,kotlin.Unit>;kotlin.Function1<com.skydoves.compose.hotswan.reload.LiteralPatchReloadRequest,kotlin.Int>;kotlin.Function0<kotlin.Long>;kotlin.Function0<com.skydoves.compose.hotswan.reload.LiteralPatchConfirmRecord?>;kotlin.Function1<kotlin.IntArray,com.skydoves.compose.hotswan.reload.IosUninstallResult>?;kotlin.Function1<kotlin.collections.List<kotlin.String>,kotlin.Int>?){}[0]
+
+    final val boundPort // com.skydoves.compose.hotswan.reload/HotSwanIosSocketServer.boundPort|{}boundPort[0]
+        final fun <get-boundPort>(): kotlin/Int // com.skydoves.compose.hotswan.reload/HotSwanIosSocketServer.boundPort.<get-boundPort>|<get-boundPort>(){}[0]
+
+    final fun start(): kotlin/Int // com.skydoves.compose.hotswan.reload/HotSwanIosSocketServer.start|start(){}[0]
+    final fun stop() // com.skydoves.compose.hotswan.reload/HotSwanIosSocketServer.stop|stop(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/IosAccessibilitySemanticsProvider : com.skydoves.compose.hotswan.reload/IosSemanticsProvider { // com.skydoves.compose.hotswan.reload/IosAccessibilitySemanticsProvider|null[0]
+    constructor <init>(kotlin/Function0<kotlin.collections/List<com.skydoves.compose.hotswan.reload/IosAccessibilityNode>?>) // com.skydoves.compose.hotswan.reload/IosAccessibilitySemanticsProvider.<init>|<init>(kotlin.Function0<kotlin.collections.List<com.skydoves.compose.hotswan.reload.IosAccessibilityNode>?>){}[0]
+
+    final fun dumpSemantics(): kotlin.collections/List<com.skydoves.compose.hotswan.reload/IosSemanticsNode>? // com.skydoves.compose.hotswan.reload/IosAccessibilitySemanticsProvider.dumpSemantics|dumpSemantics(){}[0]
+    final fun performAction(kotlin/Int, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String>): com.skydoves.compose.hotswan.reload/IosInputActionResult // com.skydoves.compose.hotswan.reload/IosAccessibilitySemanticsProvider.performAction|performAction(kotlin.Int;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/IosInputActionRequest { // com.skydoves.compose.hotswan.reload/IosInputActionRequest|null[0]
+    constructor <init>(kotlin/Int, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String>) // com.skydoves.compose.hotswan.reload/IosInputActionRequest.<init>|<init>(kotlin.Int;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
+    final val action // com.skydoves.compose.hotswan.reload/IosInputActionRequest.action|{}action[0]
+        final fun <get-action>(): kotlin/String // com.skydoves.compose.hotswan.reload/IosInputActionRequest.action.<get-action>|<get-action>(){}[0]
+    final val args // com.skydoves.compose.hotswan.reload/IosInputActionRequest.args|{}args[0]
+        final fun <get-args>(): kotlin.collections/Map<kotlin/String, kotlin/String> // com.skydoves.compose.hotswan.reload/IosInputActionRequest.args.<get-args>|<get-args>(){}[0]
+    final val nodeId // com.skydoves.compose.hotswan.reload/IosInputActionRequest.nodeId|{}nodeId[0]
+        final fun <get-nodeId>(): kotlin/Int // com.skydoves.compose.hotswan.reload/IosInputActionRequest.nodeId.<get-nodeId>|<get-nodeId>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/IosInputActionResult { // com.skydoves.compose.hotswan.reload/IosInputActionResult|null[0]
+    constructor <init>(kotlin/Boolean, kotlin/String? = ...) // com.skydoves.compose.hotswan.reload/IosInputActionResult.<init>|<init>(kotlin.Boolean;kotlin.String?){}[0]
+
+    final val errorMessage // com.skydoves.compose.hotswan.reload/IosInputActionResult.errorMessage|{}errorMessage[0]
+        final fun <get-errorMessage>(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosInputActionResult.errorMessage.<get-errorMessage>|<get-errorMessage>(){}[0]
+    final val success // com.skydoves.compose.hotswan.reload/IosInputActionResult.success|{}success[0]
+        final fun <get-success>(): kotlin/Boolean // com.skydoves.compose.hotswan.reload/IosInputActionResult.success.<get-success>|<get-success>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/IosMainThreadStallWatchdog { // com.skydoves.compose.hotswan.reload/IosMainThreadStallWatchdog|null[0]
+    constructor <init>(kotlin/Long = ..., kotlin/Long = ...) // com.skydoves.compose.hotswan.reload/IosMainThreadStallWatchdog.<init>|<init>(kotlin.Long;kotlin.Long){}[0]
+
+    final fun start() // com.skydoves.compose.hotswan.reload/IosMainThreadStallWatchdog.start|start(){}[0]
+    final fun stop() // com.skydoves.compose.hotswan.reload/IosMainThreadStallWatchdog.stop|stop(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot { // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot|null[0]
+    constructor <init>(kotlin/Long, kotlin/Long?, kotlin/String?, kotlin/Long, kotlin/Long = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Long? = ..., kotlin/String? = ..., kotlin/Long = ..., kotlin/Long? = ..., kotlin/String? = ..., kotlin/Long = ..., kotlin/String? = ..., kotlin/Long = ..., kotlin/Long? = ..., kotlin/Long? = ..., kotlin/Long? = ..., kotlin/Long? = ..., kotlin/Int? = ...) // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.<init>|<init>(kotlin.Long;kotlin.Long?;kotlin.String?;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Long?;kotlin.String?;kotlin.Long;kotlin.Long?;kotlin.String?;kotlin.Long;kotlin.String?;kotlin.Long;kotlin.Long?;kotlin.Long?;kotlin.Long?;kotlin.Long?;kotlin.Int?){}[0]
+
+    final val containBudget // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.containBudget|{}containBudget[0]
+        final fun <get-containBudget>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.containBudget.<get-containBudget>|<get-containBudget>(){}[0]
+    final val containedCount // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.containedCount|{}containedCount[0]
+        final fun <get-containedCount>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.containedCount.<get-containedCount>|<get-containedCount>(){}[0]
+    final val containsThisEpoch // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.containsThisEpoch|{}containsThisEpoch[0]
+        final fun <get-containsThisEpoch>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.containsThisEpoch.<get-containsThisEpoch>|<get-containsThisEpoch>(){}[0]
+    final val imageId // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.imageId|{}imageId[0]
+        final fun <get-imageId>(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.imageId.<get-imageId>|<get-imageId>(){}[0]
+    final val lastContainedAtUnixMs // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastContainedAtUnixMs|{}lastContainedAtUnixMs[0]
+        final fun <get-lastContainedAtUnixMs>(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastContainedAtUnixMs.<get-lastContainedAtUnixMs>|<get-lastContainedAtUnixMs>(){}[0]
+    final val lastContainedKey // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastContainedKey|{}lastContainedKey[0]
+        final fun <get-lastContainedKey>(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastContainedKey.<get-lastContainedKey>|<get-lastContainedKey>(){}[0]
+    final val lastMainThreadStallAtUnixMs // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastMainThreadStallAtUnixMs|{}lastMainThreadStallAtUnixMs[0]
+        final fun <get-lastMainThreadStallAtUnixMs>(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastMainThreadStallAtUnixMs.<get-lastMainThreadStallAtUnixMs>|<get-lastMainThreadStallAtUnixMs>(){}[0]
+    final val lastMainThreadStallDeadlineMs // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastMainThreadStallDeadlineMs|{}lastMainThreadStallDeadlineMs[0]
+        final fun <get-lastMainThreadStallDeadlineMs>(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastMainThreadStallDeadlineMs.<get-lastMainThreadStallDeadlineMs>|<get-lastMainThreadStallDeadlineMs>(){}[0]
+    final val lastMainThreadStallGeneration // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastMainThreadStallGeneration|{}lastMainThreadStallGeneration[0]
+        final fun <get-lastMainThreadStallGeneration>(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastMainThreadStallGeneration.<get-lastMainThreadStallGeneration>|<get-lastMainThreadStallGeneration>(){}[0]
+    final val lastMainThreadStalledForMs // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastMainThreadStalledForMs|{}lastMainThreadStalledForMs[0]
+        final fun <get-lastMainThreadStalledForMs>(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastMainThreadStalledForMs.<get-lastMainThreadStalledForMs>|<get-lastMainThreadStalledForMs>(){}[0]
+    final val lastRevertedAtUnixMs // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastRevertedAtUnixMs|{}lastRevertedAtUnixMs[0]
+        final fun <get-lastRevertedAtUnixMs>(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastRevertedAtUnixMs.<get-lastRevertedAtUnixMs>|<get-lastRevertedAtUnixMs>(){}[0]
+    final val lastRevertedKey // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastRevertedKey|{}lastRevertedKey[0]
+        final fun <get-lastRevertedKey>(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastRevertedKey.<get-lastRevertedKey>|<get-lastRevertedKey>(){}[0]
+    final val lastStateResetAtUnixMs // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastStateResetAtUnixMs|{}lastStateResetAtUnixMs[0]
+        final fun <get-lastStateResetAtUnixMs>(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastStateResetAtUnixMs.<get-lastStateResetAtUnixMs>|<get-lastStateResetAtUnixMs>(){}[0]
+    final val lastStateResetKey // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastStateResetKey|{}lastStateResetKey[0]
+        final fun <get-lastStateResetKey>(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.lastStateResetKey.<get-lastStateResetKey>|<get-lastStateResetKey>(){}[0]
+    final val mainThreadStallCount // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.mainThreadStallCount|{}mainThreadStallCount[0]
+        final fun <get-mainThreadStallCount>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.mainThreadStallCount.<get-mainThreadStallCount>|<get-mainThreadStallCount>(){}[0]
+    final val reloadGeneration // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.reloadGeneration|{}reloadGeneration[0]
+        final fun <get-reloadGeneration>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.reloadGeneration.<get-reloadGeneration>|<get-reloadGeneration>(){}[0]
+    final val revertedCount // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.revertedCount|{}revertedCount[0]
+        final fun <get-revertedCount>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.revertedCount.<get-revertedCount>|<get-revertedCount>(){}[0]
+    final val runningRecomposers // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.runningRecomposers|{}runningRecomposers[0]
+        final fun <get-runningRecomposers>(): kotlin/Int? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.runningRecomposers.<get-runningRecomposers>|<get-runningRecomposers>(){}[0]
+    final val stateResetCount // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.stateResetCount|{}stateResetCount[0]
+        final fun <get-stateResetCount>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.stateResetCount.<get-stateResetCount>|<get-stateResetCount>(){}[0]
+    final val unsaveableStateKinds // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.unsaveableStateKinds|{}unsaveableStateKinds[0]
+        final fun <get-unsaveableStateKinds>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.unsaveableStateKinds.<get-unsaveableStateKinds>|<get-unsaveableStateKinds>(){}[0]
+
+    final fun component1(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component1|component1(){}[0]
+    final fun component10(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component10|component10(){}[0]
+    final fun component11(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component11|component11(){}[0]
+    final fun component12(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component12|component12(){}[0]
+    final fun component13(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component13|component13(){}[0]
+    final fun component14(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component14|component14(){}[0]
+    final fun component15(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component15|component15(){}[0]
+    final fun component16(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component16|component16(){}[0]
+    final fun component17(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component17|component17(){}[0]
+    final fun component18(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component18|component18(){}[0]
+    final fun component19(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component19|component19(){}[0]
+    final fun component2(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component2|component2(){}[0]
+    final fun component20(): kotlin/Int? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component20|component20(){}[0]
+    final fun component3(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component3|component3(){}[0]
+    final fun component4(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component4|component4(){}[0]
+    final fun component5(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component5|component5(){}[0]
+    final fun component6(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component6|component6(){}[0]
+    final fun component7(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component7|component7(){}[0]
+    final fun component8(): kotlin/Long? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component8|component8(){}[0]
+    final fun component9(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.component9|component9(){}[0]
+    final fun copy(kotlin/Long = ..., kotlin/Long? = ..., kotlin/String? = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Long = ..., kotlin/Long? = ..., kotlin/String? = ..., kotlin/Long = ..., kotlin/Long? = ..., kotlin/String? = ..., kotlin/Long = ..., kotlin/String? = ..., kotlin/Long = ..., kotlin/Long? = ..., kotlin/Long? = ..., kotlin/Long? = ..., kotlin/Long? = ..., kotlin/Int? = ...): com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.copy|copy(kotlin.Long;kotlin.Long?;kotlin.String?;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Long?;kotlin.String?;kotlin.Long;kotlin.Long?;kotlin.String?;kotlin.Long;kotlin.String?;kotlin.Long;kotlin.Long?;kotlin.Long?;kotlin.Long?;kotlin.Long?;kotlin.Int?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot.toString|toString(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot { // com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot|null[0]
+    constructor <init>(kotlin/Long, kotlin.collections/Map<kotlin/Int, kotlin/Long>, kotlin/String? = ..., kotlin/Int? = ...) // com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot.<init>|<init>(kotlin.Long;kotlin.collections.Map<kotlin.Int,kotlin.Long>;kotlin.String?;kotlin.Int?){}[0]
+
+    final val installedStreams // com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot.installedStreams|{}installedStreams[0]
+        final fun <get-installedStreams>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot.installedStreams.<get-installedStreams>|<get-installedStreams>(){}[0]
+    final val lastPushPluginVersion // com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot.lastPushPluginVersion|{}lastPushPluginVersion[0]
+        final fun <get-lastPushPluginVersion>(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot.lastPushPluginVersion.<get-lastPushPluginVersion>|<get-lastPushPluginVersion>(){}[0]
+    final val lastPushWireProtocolVersion // com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot.lastPushWireProtocolVersion|{}lastPushWireProtocolVersion[0]
+        final fun <get-lastPushWireProtocolVersion>(): kotlin/Int? // com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot.lastPushWireProtocolVersion.<get-lastPushWireProtocolVersion>|<get-lastPushWireProtocolVersion>(){}[0]
+    final val perKey // com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot.perKey|{}perKey[0]
+        final fun <get-perKey>(): kotlin.collections/Map<kotlin/Int, kotlin/Long> // com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot.perKey.<get-perKey>|<get-perKey>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/IosSemanticsNode { // com.skydoves.compose.hotswan.reload/IosSemanticsNode|null[0]
+    constructor <init>(kotlin/Int, kotlin/Int, kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin.collections/List<kotlin/Int> = ..., kotlin.collections/List<kotlin/String> = ...) // com.skydoves.compose.hotswan.reload/IosSemanticsNode.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.collections.List<kotlin.Int>;kotlin.collections.List<kotlin.String>){}[0]
+
+    final val actions // com.skydoves.compose.hotswan.reload/IosSemanticsNode.actions|{}actions[0]
+        final fun <get-actions>(): kotlin.collections/List<kotlin/String> // com.skydoves.compose.hotswan.reload/IosSemanticsNode.actions.<get-actions>|<get-actions>(){}[0]
+    final val bounds // com.skydoves.compose.hotswan.reload/IosSemanticsNode.bounds|{}bounds[0]
+        final fun <get-bounds>(): kotlin.collections/List<kotlin/Int> // com.skydoves.compose.hotswan.reload/IosSemanticsNode.bounds.<get-bounds>|<get-bounds>(){}[0]
+    final val contentDescription // com.skydoves.compose.hotswan.reload/IosSemanticsNode.contentDescription|{}contentDescription[0]
+        final fun <get-contentDescription>(): kotlin/String // com.skydoves.compose.hotswan.reload/IosSemanticsNode.contentDescription.<get-contentDescription>|<get-contentDescription>(){}[0]
+    final val id // com.skydoves.compose.hotswan.reload/IosSemanticsNode.id|{}id[0]
+        final fun <get-id>(): kotlin/Int // com.skydoves.compose.hotswan.reload/IosSemanticsNode.id.<get-id>|<get-id>(){}[0]
+    final val parentId // com.skydoves.compose.hotswan.reload/IosSemanticsNode.parentId|{}parentId[0]
+        final fun <get-parentId>(): kotlin/Int // com.skydoves.compose.hotswan.reload/IosSemanticsNode.parentId.<get-parentId>|<get-parentId>(){}[0]
+    final val role // com.skydoves.compose.hotswan.reload/IosSemanticsNode.role|{}role[0]
+        final fun <get-role>(): kotlin/String // com.skydoves.compose.hotswan.reload/IosSemanticsNode.role.<get-role>|<get-role>(){}[0]
+    final val testTag // com.skydoves.compose.hotswan.reload/IosSemanticsNode.testTag|{}testTag[0]
+        final fun <get-testTag>(): kotlin/String // com.skydoves.compose.hotswan.reload/IosSemanticsNode.testTag.<get-testTag>|<get-testTag>(){}[0]
+    final val text // com.skydoves.compose.hotswan.reload/IosSemanticsNode.text|{}text[0]
+        final fun <get-text>(): kotlin/String // com.skydoves.compose.hotswan.reload/IosSemanticsNode.text.<get-text>|<get-text>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/IosUninstallResult { // com.skydoves.compose.hotswan.reload/IosUninstallResult|null[0]
+    constructor <init>(kotlin.collections/List<kotlin/Int>, kotlin.collections/List<kotlin/Int>, kotlin.collections/List<kotlin/Int>) // com.skydoves.compose.hotswan.reload/IosUninstallResult.<init>|<init>(kotlin.collections.List<kotlin.Int>;kotlin.collections.List<kotlin.Int>;kotlin.collections.List<kotlin.Int>){}[0]
+
+    final val discarded // com.skydoves.compose.hotswan.reload/IosUninstallResult.discarded|{}discarded[0]
+        final fun <get-discarded>(): kotlin.collections/List<kotlin/Int> // com.skydoves.compose.hotswan.reload/IosUninstallResult.discarded.<get-discarded>|<get-discarded>(){}[0]
+    final val live // com.skydoves.compose.hotswan.reload/IosUninstallResult.live|{}live[0]
+        final fun <get-live>(): kotlin.collections/List<kotlin/Int> // com.skydoves.compose.hotswan.reload/IosUninstallResult.live.<get-live>|<get-live>(){}[0]
+    final val uninstalled // com.skydoves.compose.hotswan.reload/IosUninstallResult.uninstalled|{}uninstalled[0]
+        final fun <get-uninstalled>(): kotlin.collections/List<kotlin/Int> // com.skydoves.compose.hotswan.reload/IosUninstallResult.uninstalled.<get-uninstalled>|<get-uninstalled>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/LiteralPatchConfirmAsk { // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmAsk|null[0]
+    constructor <init>(kotlin/Long, kotlin/Long, com.skydoves.compose.hotswan.reload/ReloadConfirmChannel? = ...) // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmAsk.<init>|<init>(kotlin.Long;kotlin.Long;com.skydoves.compose.hotswan.reload.ReloadConfirmChannel?){}[0]
+
+    final val channel // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmAsk.channel|{}channel[0]
+        final fun <get-channel>(): com.skydoves.compose.hotswan.reload/ReloadConfirmChannel? // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmAsk.channel.<get-channel>|<get-channel>(){}[0]
+    final val generation // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmAsk.generation|{}generation[0]
+        final fun <get-generation>(): kotlin/Long // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmAsk.generation.<get-generation>|<get-generation>(){}[0]
+    final val waitMs // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmAsk.waitMs|{}waitMs[0]
+        final fun <get-waitMs>(): kotlin/Long // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmAsk.waitMs.<get-waitMs>|<get-waitMs>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord { // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord|null[0]
+    constructor <init>(kotlin/Long, kotlin/Int, kotlin/Int) // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord.<init>|<init>(kotlin.Long;kotlin.Int;kotlin.Int){}[0]
+
+    final val allKeysObserved // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord.allKeysObserved|{}allKeysObserved[0]
+        final fun <get-allKeysObserved>(): kotlin/Boolean // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord.allKeysObserved.<get-allKeysObserved>|<get-allKeysObserved>(){}[0]
+    final val generation // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord.generation|{}generation[0]
+        final fun <get-generation>(): kotlin/Long // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord.generation.<get-generation>|<get-generation>(){}[0]
+    final val keysObserved // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord.keysObserved|{}keysObserved[0]
+        final fun <get-keysObserved>(): kotlin/Int // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord.keysObserved.<get-keysObserved>|<get-keysObserved>(){}[0]
+    final val keysPatched // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord.keysPatched|{}keysPatched[0]
+        final fun <get-keysPatched>(): kotlin/Int // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord.keysPatched.<get-keysPatched>|<get-keysPatched>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest { // com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String>, kotlin.collections/Map<kotlin/String, kotlin/String>) // com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest.<init>|<init>(kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+
+    final val buildId // com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest.buildId|{}buildId[0]
+        final fun <get-buildId>(): kotlin/String // com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest.buildId.<get-buildId>|<get-buildId>(){}[0]
+    final val patches // com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest.patches|{}patches[0]
+        final fun <get-patches>(): kotlin.collections/Map<kotlin/String, kotlin/String> // com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest.patches.<get-patches>|<get-patches>(){}[0]
+    final val pluginVersion // com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest.pluginVersion|{}pluginVersion[0]
+        final fun <get-pluginVersion>(): kotlin/String // com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest.pluginVersion.<get-pluginVersion>|<get-pluginVersion>(){}[0]
+    final val types // com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest.types|{}types[0]
+        final fun <get-types>(): kotlin.collections/Map<kotlin/String, kotlin/String> // com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest.types.<get-types>|<get-types>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse { // com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse|null[0]
+    constructor <init>(kotlin/Boolean, kotlin/Int, kotlin/String, kotlin/Long = ...) // com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse.<init>|<init>(kotlin.Boolean;kotlin.Int;kotlin.String;kotlin.Long){}[0]
+
+    final val generation // com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse.generation|{}generation[0]
+        final fun <get-generation>(): kotlin/Long // com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse.generation.<get-generation>|<get-generation>(){}[0]
+    final val message // com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse.message|{}message[0]
+        final fun <get-message>(): kotlin/String // com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse.message.<get-message>|<get-message>(){}[0]
+    final val ok // com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse.ok|{}ok[0]
+        final fun <get-ok>(): kotlin/Boolean // com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse.ok.<get-ok>|<get-ok>(){}[0]
+    final val patched // com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse.patched|{}patched[0]
+        final fun <get-patched>(): kotlin/Int // com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse.patched.<get-patched>|<get-patched>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/MainThreadStallDetector { // com.skydoves.compose.hotswan.reload/MainThreadStallDetector|null[0]
+    constructor <init>(kotlin/Function0<kotlin/Long>, kotlin/Long = ..., kotlin/Long = ..., kotlin/Function0<kotlin/Long> = ...) // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.<init>|<init>(kotlin.Function0<kotlin.Long>;kotlin.Long;kotlin.Long;kotlin.Function0<kotlin.Long>){}[0]
+
+    final fun armProbe(): kotlin/Boolean // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.armProbe|armProbe(){}[0]
+    final fun onProbeRan(): com.skydoves.compose.hotswan.reload/MainThreadStallRecovery? // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.onProbeRan|onProbeRan(){}[0]
+    final fun poll(): com.skydoves.compose.hotswan.reload/MainThreadStallReport? // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.poll|poll(){}[0]
+
+    final object Companion { // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.Companion|null[0]
+        final const val DEFAULT_POLL_INTERVAL_MS // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.Companion.DEFAULT_POLL_INTERVAL_MS|{}DEFAULT_POLL_INTERVAL_MS[0]
+            final fun <get-DEFAULT_POLL_INTERVAL_MS>(): kotlin/Long // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.Companion.DEFAULT_POLL_INTERVAL_MS.<get-DEFAULT_POLL_INTERVAL_MS>|<get-DEFAULT_POLL_INTERVAL_MS>(){}[0]
+        final const val DEFAULT_STALL_DEADLINE_MS // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.Companion.DEFAULT_STALL_DEADLINE_MS|{}DEFAULT_STALL_DEADLINE_MS[0]
+            final fun <get-DEFAULT_STALL_DEADLINE_MS>(): kotlin/Long // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.Companion.DEFAULT_STALL_DEADLINE_MS.<get-DEFAULT_STALL_DEADLINE_MS>|<get-DEFAULT_STALL_DEADLINE_MS>(){}[0]
+        final const val PROCESS_FREEZE_POLL_GAP_FACTOR // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.Companion.PROCESS_FREEZE_POLL_GAP_FACTOR|{}PROCESS_FREEZE_POLL_GAP_FACTOR[0]
+            final fun <get-PROCESS_FREEZE_POLL_GAP_FACTOR>(): kotlin/Long // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.Companion.PROCESS_FREEZE_POLL_GAP_FACTOR.<get-PROCESS_FREEZE_POLL_GAP_FACTOR>|<get-PROCESS_FREEZE_POLL_GAP_FACTOR>(){}[0]
+
+        final fun recoveryNote(kotlin/Long): kotlin/String // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.Companion.recoveryNote|recoveryNote(kotlin.Long){}[0]
+        final fun stallNote(kotlin/Long, kotlin/Long, kotlin/Long, kotlin/Long?, kotlin/Long?): kotlin/String // com.skydoves.compose.hotswan.reload/MainThreadStallDetector.Companion.stallNote|stallNote(kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Long?;kotlin.Long?){}[0]
+    }
+}
+
+final class com.skydoves.compose.hotswan.reload/MainThreadStallRecovery { // com.skydoves.compose.hotswan.reload/MainThreadStallRecovery|null[0]
+    constructor <init>(kotlin/Long) // com.skydoves.compose.hotswan.reload/MainThreadStallRecovery.<init>|<init>(kotlin.Long){}[0]
+
+    final val note // com.skydoves.compose.hotswan.reload/MainThreadStallRecovery.note|{}note[0]
+        final fun <get-note>(): kotlin/String // com.skydoves.compose.hotswan.reload/MainThreadStallRecovery.note.<get-note>|<get-note>(){}[0]
+    final val stalledForMs // com.skydoves.compose.hotswan.reload/MainThreadStallRecovery.stalledForMs|{}stalledForMs[0]
+        final fun <get-stalledForMs>(): kotlin/Long // com.skydoves.compose.hotswan.reload/MainThreadStallRecovery.stalledForMs.<get-stalledForMs>|<get-stalledForMs>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/MainThreadStallReport { // com.skydoves.compose.hotswan.reload/MainThreadStallReport|null[0]
+    constructor <init>(kotlin/Long, kotlin/Long, kotlin/Long, kotlin/Long?, kotlin/Long?) // com.skydoves.compose.hotswan.reload/MainThreadStallReport.<init>|<init>(kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Long?;kotlin.Long?){}[0]
+
+    final val deadlineMs // com.skydoves.compose.hotswan.reload/MainThreadStallReport.deadlineMs|{}deadlineMs[0]
+        final fun <get-deadlineMs>(): kotlin/Long // com.skydoves.compose.hotswan.reload/MainThreadStallReport.deadlineMs.<get-deadlineMs>|<get-deadlineMs>(){}[0]
+    final val msSinceReloadObserved // com.skydoves.compose.hotswan.reload/MainThreadStallReport.msSinceReloadObserved|{}msSinceReloadObserved[0]
+        final fun <get-msSinceReloadObserved>(): kotlin/Long? // com.skydoves.compose.hotswan.reload/MainThreadStallReport.msSinceReloadObserved.<get-msSinceReloadObserved>|<get-msSinceReloadObserved>(){}[0]
+    final val note // com.skydoves.compose.hotswan.reload/MainThreadStallReport.note|{}note[0]
+        final fun <get-note>(): kotlin/String // com.skydoves.compose.hotswan.reload/MainThreadStallReport.note.<get-note>|<get-note>(){}[0]
+    final val pollIntervalMs // com.skydoves.compose.hotswan.reload/MainThreadStallReport.pollIntervalMs|{}pollIntervalMs[0]
+        final fun <get-pollIntervalMs>(): kotlin/Long // com.skydoves.compose.hotswan.reload/MainThreadStallReport.pollIntervalMs.<get-pollIntervalMs>|<get-pollIntervalMs>(){}[0]
+    final val reloadGeneration // com.skydoves.compose.hotswan.reload/MainThreadStallReport.reloadGeneration|{}reloadGeneration[0]
+        final fun <get-reloadGeneration>(): kotlin/Long? // com.skydoves.compose.hotswan.reload/MainThreadStallReport.reloadGeneration.<get-reloadGeneration>|<get-reloadGeneration>(){}[0]
+    final val stalledForMs // com.skydoves.compose.hotswan.reload/MainThreadStallReport.stalledForMs|{}stalledForMs[0]
+        final fun <get-stalledForMs>(): kotlin/Long // com.skydoves.compose.hotswan.reload/MainThreadStallReport.stalledForMs.<get-stalledForMs>|<get-stalledForMs>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/OpStream { // com.skydoves.compose.hotswan.reload/OpStream|null[0]
+    constructor <init>(kotlin/IntArray, kotlin/Array<kotlin/Any?>) // com.skydoves.compose.hotswan.reload/OpStream.<init>|<init>(kotlin.IntArray;kotlin.Array<kotlin.Any?>){}[0]
+
+    final val consts // com.skydoves.compose.hotswan.reload/OpStream.consts|{}consts[0]
+        final fun <get-consts>(): kotlin/Array<kotlin/Any?> // com.skydoves.compose.hotswan.reload/OpStream.consts.<get-consts>|<get-consts>(){}[0]
+    final val ops // com.skydoves.compose.hotswan.reload/OpStream.ops|{}ops[0]
+        final fun <get-ops>(): kotlin/IntArray // com.skydoves.compose.hotswan.reload/OpStream.ops.<get-ops>|<get-ops>(){}[0]
+
+    final var reinitCheckedConsts // com.skydoves.compose.hotswan.reload/OpStream.reinitCheckedConsts|{}reinitCheckedConsts[0]
+        final fun <get-reinitCheckedConsts>(): kotlin/IntArray? // com.skydoves.compose.hotswan.reload/OpStream.reinitCheckedConsts.<get-reinitCheckedConsts>|<get-reinitCheckedConsts>(){}[0]
+        final fun <set-reinitCheckedConsts>(kotlin/IntArray?) // com.skydoves.compose.hotswan.reload/OpStream.reinitCheckedConsts.<set-reinitCheckedConsts>|<set-reinitCheckedConsts>(kotlin.IntArray?){}[0]
+    final var reinitConsts // com.skydoves.compose.hotswan.reload/OpStream.reinitConsts|{}reinitConsts[0]
+        final fun <get-reinitConsts>(): kotlin/IntArray? // com.skydoves.compose.hotswan.reload/OpStream.reinitConsts.<get-reinitConsts>|<get-reinitConsts>(){}[0]
+        final fun <set-reinitConsts>(kotlin/IntArray?) // com.skydoves.compose.hotswan.reload/OpStream.reinitConsts.<set-reinitConsts>|<set-reinitConsts>(kotlin.IntArray?){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/OpStreamReloadRequest { // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin.collections/Map<kotlin/Int, com.skydoves.compose.hotswan.reload/OpStream>, kotlin.collections/Map<kotlin/Int, kotlin/Int>, kotlin/String? = ..., kotlin/Int? = ...) // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.<init>|<init>(kotlin.String;kotlin.String;kotlin.collections.Map<kotlin.Int,com.skydoves.compose.hotswan.reload.OpStream>;kotlin.collections.Map<kotlin.Int,kotlin.Int>;kotlin.String?;kotlin.Int?){}[0]
+
+    final val buildId // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.buildId|{}buildId[0]
+        final fun <get-buildId>(): kotlin/String // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.buildId.<get-buildId>|<get-buildId>(){}[0]
+    final val expectedImageId // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.expectedImageId|{}expectedImageId[0]
+        final fun <get-expectedImageId>(): kotlin/String? // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.expectedImageId.<get-expectedImageId>|<get-expectedImageId>(){}[0]
+    final val pluginVersion // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.pluginVersion|{}pluginVersion[0]
+        final fun <get-pluginVersion>(): kotlin/String // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.pluginVersion.<get-pluginVersion>|<get-pluginVersion>(){}[0]
+    final val streams // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.streams|{}streams[0]
+        final fun <get-streams>(): kotlin.collections/Map<kotlin/Int, com.skydoves.compose.hotswan.reload/OpStream> // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.streams.<get-streams>|<get-streams>(){}[0]
+    final val valueParamCounts // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.valueParamCounts|{}valueParamCounts[0]
+        final fun <get-valueParamCounts>(): kotlin.collections/Map<kotlin/Int, kotlin/Int> // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.valueParamCounts.<get-valueParamCounts>|<get-valueParamCounts>(){}[0]
+    final val wireProtocolVersion // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.wireProtocolVersion|{}wireProtocolVersion[0]
+        final fun <get-wireProtocolVersion>(): kotlin/Int? // com.skydoves.compose.hotswan.reload/OpStreamReloadRequest.wireProtocolVersion.<get-wireProtocolVersion>|<get-wireProtocolVersion>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/OpStreamRenderRecord { // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord|null[0]
+    constructor <init>(kotlin/Long, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int = ..., kotlin/Int = ...) // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.<init>|<init>(kotlin.Long;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+
+    final val allGatesSettled // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.allGatesSettled|{}allGatesSettled[0]
+        final fun <get-allGatesSettled>(): kotlin/Boolean // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.allGatesSettled.<get-allGatesSettled>|<get-allGatesSettled>(){}[0]
+    final val gateArmedKeys // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.gateArmedKeys|{}gateArmedKeys[0]
+        final fun <get-gateArmedKeys>(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.gateArmedKeys.<get-gateArmedKeys>|<get-gateArmedKeys>(){}[0]
+    final val gateConsumedKeys // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.gateConsumedKeys|{}gateConsumedKeys[0]
+        final fun <get-gateConsumedKeys>(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.gateConsumedKeys.<get-gateConsumedKeys>|<get-gateConsumedKeys>(){}[0]
+    final val gateRevertedKeys // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.gateRevertedKeys|{}gateRevertedKeys[0]
+        final fun <get-gateRevertedKeys>(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.gateRevertedKeys.<get-gateRevertedKeys>|<get-gateRevertedKeys>(){}[0]
+    final val gateUnadjudicatedKeys // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.gateUnadjudicatedKeys|{}gateUnadjudicatedKeys[0]
+        final fun <get-gateUnadjudicatedKeys>(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.gateUnadjudicatedKeys.<get-gateUnadjudicatedKeys>|<get-gateUnadjudicatedKeys>(){}[0]
+    final val generation // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.generation|{}generation[0]
+        final fun <get-generation>(): kotlin/Long // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.generation.<get-generation>|<get-generation>(){}[0]
+    final val installedKeys // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.installedKeys|{}installedKeys[0]
+        final fun <get-installedKeys>(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.installedKeys.<get-installedKeys>|<get-installedKeys>(){}[0]
+    final val ungatedComposedKeys // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.ungatedComposedKeys|{}ungatedComposedKeys[0]
+        final fun <get-ungatedComposedKeys>(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamRenderRecord.ungatedComposedKeys.<get-ungatedComposedKeys>|<get-ungatedComposedKeys>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.reload/RawValueClassConst { // com.skydoves.compose.hotswan.reload/RawValueClassConst|null[0]
+    constructor <init>(kotlin/Int, kotlin/Long) // com.skydoves.compose.hotswan.reload/RawValueClassConst.<init>|<init>(kotlin.Int;kotlin.Long){}[0]
+
+    final val bits // com.skydoves.compose.hotswan.reload/RawValueClassConst.bits|{}bits[0]
+        final fun <get-bits>(): kotlin/Long // com.skydoves.compose.hotswan.reload/RawValueClassConst.bits.<get-bits>|<get-bits>(){}[0]
+    final val kind // com.skydoves.compose.hotswan.reload/RawValueClassConst.kind|{}kind[0]
+        final fun <get-kind>(): kotlin/Int // com.skydoves.compose.hotswan.reload/RawValueClassConst.kind.<get-kind>|<get-kind>(){}[0]
+
+    final fun component1(): kotlin/Int // com.skydoves.compose.hotswan.reload/RawValueClassConst.component1|component1(){}[0]
+    final fun component2(): kotlin/Long // com.skydoves.compose.hotswan.reload/RawValueClassConst.component2|component2(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Long = ...): com.skydoves.compose.hotswan.reload/RawValueClassConst // com.skydoves.compose.hotswan.reload/RawValueClassConst.copy|copy(kotlin.Int;kotlin.Long){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.skydoves.compose.hotswan.reload/RawValueClassConst.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.skydoves.compose.hotswan.reload/RawValueClassConst.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.skydoves.compose.hotswan.reload/RawValueClassConst.toString|toString(){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/HotSwanImageIdentity { // com.skydoves.compose.hotswan.reload/HotSwanImageIdentity|null[0]
+    final val installedToken // com.skydoves.compose.hotswan.reload/HotSwanImageIdentity.installedToken|{}installedToken[0]
+        final fun <get-installedToken>(): kotlin/String? // com.skydoves.compose.hotswan.reload/HotSwanImageIdentity.installedToken.<get-installedToken>|<get-installedToken>(){}[0]
+    final val token // com.skydoves.compose.hotswan.reload/HotSwanImageIdentity.token|{}token[0]
+        final fun <get-token>(): kotlin/String // com.skydoves.compose.hotswan.reload/HotSwanImageIdentity.token.<get-token>|<get-token>(){}[0]
+
+    final fun install(kotlin/String) // com.skydoves.compose.hotswan.reload/HotSwanImageIdentity.install|install(kotlin.String){}[0]
+    final fun installOwnerProbe(kotlin/Function0<kotlin/String?>?) // com.skydoves.compose.hotswan.reload/HotSwanImageIdentity.installOwnerProbe|installOwnerProbe(kotlin.Function0<kotlin.String?>?){}[0]
+    final fun ownershipVerdict(): com.skydoves.compose.hotswan.reload/HotSwanImageOwnership // com.skydoves.compose.hotswan.reload/HotSwanImageIdentity.ownershipVerdict|ownershipVerdict(){}[0]
+    final fun resetForTest() // com.skydoves.compose.hotswan.reload/HotSwanImageIdentity.resetForTest|resetForTest(){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/IosAccessibilityTraits { // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits|null[0]
+    final const val BUTTON // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits.BUTTON|{}BUTTON[0]
+        final fun <get-BUTTON>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits.BUTTON.<get-BUTTON>|<get-BUTTON>(){}[0]
+    final const val HEADER // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits.HEADER|{}HEADER[0]
+        final fun <get-HEADER>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits.HEADER.<get-HEADER>|<get-HEADER>(){}[0]
+    final const val IMAGE // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits.IMAGE|{}IMAGE[0]
+        final fun <get-IMAGE>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits.IMAGE.<get-IMAGE>|<get-IMAGE>(){}[0]
+    final const val LINK // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits.LINK|{}LINK[0]
+        final fun <get-LINK>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits.LINK.<get-LINK>|<get-LINK>(){}[0]
+    final const val SELECTED // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits.SELECTED|{}SELECTED[0]
+        final fun <get-SELECTED>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits.SELECTED.<get-SELECTED>|<get-SELECTED>(){}[0]
+    final const val STATIC_TEXT // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits.STATIC_TEXT|{}STATIC_TEXT[0]
+        final fun <get-STATIC_TEXT>(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosAccessibilityTraits.STATIC_TEXT.<get-STATIC_TEXT>|<get-STATIC_TEXT>(){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler { // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler|null[0]
+    final const val FRAME_TYPE_INPUT_ACTION_REQUEST // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.FRAME_TYPE_INPUT_ACTION_REQUEST|{}FRAME_TYPE_INPUT_ACTION_REQUEST[0]
+        final fun <get-FRAME_TYPE_INPUT_ACTION_REQUEST>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.FRAME_TYPE_INPUT_ACTION_REQUEST.<get-FRAME_TYPE_INPUT_ACTION_REQUEST>|<get-FRAME_TYPE_INPUT_ACTION_REQUEST>(){}[0]
+    final const val FRAME_TYPE_INPUT_ACTION_RESPONSE // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.FRAME_TYPE_INPUT_ACTION_RESPONSE|{}FRAME_TYPE_INPUT_ACTION_RESPONSE[0]
+        final fun <get-FRAME_TYPE_INPUT_ACTION_RESPONSE>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.FRAME_TYPE_INPUT_ACTION_RESPONSE.<get-FRAME_TYPE_INPUT_ACTION_RESPONSE>|<get-FRAME_TYPE_INPUT_ACTION_RESPONSE>(){}[0]
+    final const val FRAME_TYPE_SEMANTICS_DATA // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.FRAME_TYPE_SEMANTICS_DATA|{}FRAME_TYPE_SEMANTICS_DATA[0]
+        final fun <get-FRAME_TYPE_SEMANTICS_DATA>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.FRAME_TYPE_SEMANTICS_DATA.<get-FRAME_TYPE_SEMANTICS_DATA>|<get-FRAME_TYPE_SEMANTICS_DATA>(){}[0]
+    final const val FRAME_TYPE_SEMANTICS_REQUEST // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.FRAME_TYPE_SEMANTICS_REQUEST|{}FRAME_TYPE_SEMANTICS_REQUEST[0]
+        final fun <get-FRAME_TYPE_SEMANTICS_REQUEST>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.FRAME_TYPE_SEMANTICS_REQUEST.<get-FRAME_TYPE_SEMANTICS_REQUEST>|<get-FRAME_TYPE_SEMANTICS_REQUEST>(){}[0]
+    final const val FRAME_TYPE_STATS_REQUEST // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.FRAME_TYPE_STATS_REQUEST|{}FRAME_TYPE_STATS_REQUEST[0]
+        final fun <get-FRAME_TYPE_STATS_REQUEST>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.FRAME_TYPE_STATS_REQUEST.<get-FRAME_TYPE_STATS_REQUEST>|<get-FRAME_TYPE_STATS_REQUEST>(){}[0]
+    final const val FRAME_TYPE_STATS_RESPONSE // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.FRAME_TYPE_STATS_RESPONSE|{}FRAME_TYPE_STATS_RESPONSE[0]
+        final fun <get-FRAME_TYPE_STATS_RESPONSE>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.FRAME_TYPE_STATS_RESPONSE.<get-FRAME_TYPE_STATS_RESPONSE>|<get-FRAME_TYPE_STATS_RESPONSE>(){}[0]
+
+    final fun buildSemanticsJson(kotlin.collections/List<com.skydoves.compose.hotswan.reload/IosSemanticsNode>?, kotlin/String? = ...): kotlin/String // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.buildSemanticsJson|buildSemanticsJson(kotlin.collections.List<com.skydoves.compose.hotswan.reload.IosSemanticsNode>?;kotlin.String?){}[0]
+    final fun buildStatsJson(com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot, com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot): kotlin/String // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.buildStatsJson|buildStatsJson(com.skydoves.compose.hotswan.reload.IosReloadHealthSnapshot;com.skydoves.compose.hotswan.reload.IosReloadStatsSnapshot){}[0]
+    final fun handleInputActionFrame(kotlin/ByteArray, kotlin/Function1<kotlin/Function0<kotlin/Unit>, kotlin/Unit> = ..., com.skydoves.compose.hotswan.reload/IosSemanticsProvider? = ...): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.handleInputActionFrame|handleInputActionFrame(kotlin.ByteArray;kotlin.Function1<kotlin.Function0<kotlin.Unit>,kotlin.Unit>;com.skydoves.compose.hotswan.reload.IosSemanticsProvider?){}[0]
+    final fun handleSemanticsFrame(kotlin/ByteArray, kotlin/Function1<kotlin/Function0<kotlin/Unit>, kotlin/Unit> = ..., com.skydoves.compose.hotswan.reload/IosSemanticsProvider? = ...): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.handleSemanticsFrame|handleSemanticsFrame(kotlin.ByteArray;kotlin.Function1<kotlin.Function0<kotlin.Unit>,kotlin.Unit>;com.skydoves.compose.hotswan.reload.IosSemanticsProvider?){}[0]
+    final fun handleStatsFrame(kotlin/ByteArray, com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot = ..., com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot = ...): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/IosAgentDrivingHandler.handleStatsFrame|handleStatsFrame(kotlin.ByteArray;com.skydoves.compose.hotswan.reload.IosReloadHealthSnapshot;com.skydoves.compose.hotswan.reload.IosReloadStatsSnapshot){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/IosReloadHealthHandler { // com.skydoves.compose.hotswan.reload/IosReloadHealthHandler|null[0]
+    final const val FRAME_TYPE_IOS_RELOAD_HEALTH_REQUEST // com.skydoves.compose.hotswan.reload/IosReloadHealthHandler.FRAME_TYPE_IOS_RELOAD_HEALTH_REQUEST|{}FRAME_TYPE_IOS_RELOAD_HEALTH_REQUEST[0]
+        final fun <get-FRAME_TYPE_IOS_RELOAD_HEALTH_REQUEST>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/IosReloadHealthHandler.FRAME_TYPE_IOS_RELOAD_HEALTH_REQUEST.<get-FRAME_TYPE_IOS_RELOAD_HEALTH_REQUEST>|<get-FRAME_TYPE_IOS_RELOAD_HEALTH_REQUEST>(){}[0]
+    final const val FRAME_TYPE_IOS_RELOAD_HEALTH_RESPONSE // com.skydoves.compose.hotswan.reload/IosReloadHealthHandler.FRAME_TYPE_IOS_RELOAD_HEALTH_RESPONSE|{}FRAME_TYPE_IOS_RELOAD_HEALTH_RESPONSE[0]
+        final fun <get-FRAME_TYPE_IOS_RELOAD_HEALTH_RESPONSE>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/IosReloadHealthHandler.FRAME_TYPE_IOS_RELOAD_HEALTH_RESPONSE.<get-FRAME_TYPE_IOS_RELOAD_HEALTH_RESPONSE>|<get-FRAME_TYPE_IOS_RELOAD_HEALTH_RESPONSE>(){}[0]
+
+    final fun buildHealthJson(com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot): kotlin/String // com.skydoves.compose.hotswan.reload/IosReloadHealthHandler.buildHealthJson|buildHealthJson(com.skydoves.compose.hotswan.reload.IosReloadHealthSnapshot){}[0]
+    final fun encodeResponse(com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/IosReloadHealthHandler.encodeResponse|encodeResponse(com.skydoves.compose.hotswan.reload.IosReloadHealthSnapshot){}[0]
+    final fun handleFrame(kotlin/ByteArray, com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot = ...): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/IosReloadHealthHandler.handleFrame|handleFrame(kotlin.ByteArray;com.skydoves.compose.hotswan.reload.IosReloadHealthSnapshot){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder { // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder|null[0]
+    final fun consumeLatchedRevertReason(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder.consumeLatchedRevertReason|consumeLatchedRevertReason(){}[0]
+    final fun currentReloadGeneration(): kotlin/Long // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder.currentReloadGeneration|currentReloadGeneration(){}[0]
+    final fun installCrossImageContainmentReader(kotlin/Function0<com.skydoves.compose.hotswan.reload/CrossImageContainments?>?) // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder.installCrossImageContainmentReader|installCrossImageContainmentReader(kotlin.Function0<com.skydoves.compose.hotswan.reload.CrossImageContainments?>?){}[0]
+    final fun installRunningRecomposersReader(kotlin/Function0<kotlin/Int?>?) // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder.installRunningRecomposersReader|installRunningRecomposersReader(kotlin.Function0<kotlin.Int?>?){}[0]
+    final fun recordContainment(kotlin/String, kotlin/Long, kotlin/Long = ..., kotlin/Long = ...) // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder.recordContainment|recordContainment(kotlin.String;kotlin.Long;kotlin.Long;kotlin.Long){}[0]
+    final fun recordMainThreadStall(kotlin/Long, kotlin/Long, kotlin/Long?, kotlin/Long) // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder.recordMainThreadStall|recordMainThreadStall(kotlin.Long;kotlin.Long;kotlin.Long?;kotlin.Long){}[0]
+    final fun recordReloadApplied() // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder.recordReloadApplied|recordReloadApplied(){}[0]
+    final fun recordRevert(kotlin/String, kotlin/Long, kotlin/String? = ...) // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder.recordRevert|recordRevert(kotlin.String;kotlin.Long;kotlin.String?){}[0]
+    final fun recordStateReset(kotlin/String, kotlin/Long) // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder.recordStateReset|recordStateReset(kotlin.String;kotlin.Long){}[0]
+    final fun recordUnsaveableStateKinds(kotlin/Long) // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder.recordUnsaveableStateKinds|recordUnsaveableStateKinds(kotlin.Long){}[0]
+    final fun resetForTest() // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder.resetForTest|resetForTest(){}[0]
+    final fun snapshot(): com.skydoves.compose.hotswan.reload/IosReloadHealthSnapshot // com.skydoves.compose.hotswan.reload/IosReloadHealthRecorder.snapshot|snapshot(){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/IosReloadRejectionRecorder { // com.skydoves.compose.hotswan.reload/IosReloadRejectionRecorder|null[0]
+    final const val MAX_PENDING // com.skydoves.compose.hotswan.reload/IosReloadRejectionRecorder.MAX_PENDING|{}MAX_PENDING[0]
+        final fun <get-MAX_PENDING>(): kotlin/Int // com.skydoves.compose.hotswan.reload/IosReloadRejectionRecorder.MAX_PENDING.<get-MAX_PENDING>|<get-MAX_PENDING>(){}[0]
+
+    final fun clear() // com.skydoves.compose.hotswan.reload/IosReloadRejectionRecorder.clear|clear(){}[0]
+    final fun consume(kotlin/Int): kotlin/String? // com.skydoves.compose.hotswan.reload/IosReloadRejectionRecorder.consume|consume(kotlin.Int){}[0]
+    final fun record(kotlin/Int, kotlin/String) // com.skydoves.compose.hotswan.reload/IosReloadRejectionRecorder.record|record(kotlin.Int;kotlin.String){}[0]
+    final fun resetForTest() // com.skydoves.compose.hotswan.reload/IosReloadRejectionRecorder.resetForTest|resetForTest(){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/IosReloadStatsRecorder { // com.skydoves.compose.hotswan.reload/IosReloadStatsRecorder|null[0]
+    final const val MAX_TRACKED_KEYS // com.skydoves.compose.hotswan.reload/IosReloadStatsRecorder.MAX_TRACKED_KEYS|{}MAX_TRACKED_KEYS[0]
+        final fun <get-MAX_TRACKED_KEYS>(): kotlin/Int // com.skydoves.compose.hotswan.reload/IosReloadStatsRecorder.MAX_TRACKED_KEYS.<get-MAX_TRACKED_KEYS>|<get-MAX_TRACKED_KEYS>(){}[0]
+
+    final fun recordInstalled(kotlin/Int) // com.skydoves.compose.hotswan.reload/IosReloadStatsRecorder.recordInstalled|recordInstalled(kotlin.Int){}[0]
+    final fun recordPush(kotlin/String, kotlin/Int?) // com.skydoves.compose.hotswan.reload/IosReloadStatsRecorder.recordPush|recordPush(kotlin.String;kotlin.Int?){}[0]
+    final fun resetForTest() // com.skydoves.compose.hotswan.reload/IosReloadStatsRecorder.resetForTest|resetForTest(){}[0]
+    final fun snapshot(): com.skydoves.compose.hotswan.reload/IosReloadStatsSnapshot // com.skydoves.compose.hotswan.reload/IosReloadStatsRecorder.snapshot|snapshot(){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/IosSemanticsProviderRegistry { // com.skydoves.compose.hotswan.reload/IosSemanticsProviderRegistry|null[0]
+    final fun clear(com.skydoves.compose.hotswan.reload/IosSemanticsProvider? = ...) // com.skydoves.compose.hotswan.reload/IosSemanticsProviderRegistry.clear|clear(com.skydoves.compose.hotswan.reload.IosSemanticsProvider?){}[0]
+    final fun current(): com.skydoves.compose.hotswan.reload/IosSemanticsProvider? // com.skydoves.compose.hotswan.reload/IosSemanticsProviderRegistry.current|current(){}[0]
+    final fun register(com.skydoves.compose.hotswan.reload/IosSemanticsProvider) // com.skydoves.compose.hotswan.reload/IosSemanticsProviderRegistry.register|register(com.skydoves.compose.hotswan.reload.IosSemanticsProvider){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/IosUninstallHandler { // com.skydoves.compose.hotswan.reload/IosUninstallHandler|null[0]
+    final const val FRAME_TYPE_IOS_UNINSTALL_REQUEST // com.skydoves.compose.hotswan.reload/IosUninstallHandler.FRAME_TYPE_IOS_UNINSTALL_REQUEST|{}FRAME_TYPE_IOS_UNINSTALL_REQUEST[0]
+        final fun <get-FRAME_TYPE_IOS_UNINSTALL_REQUEST>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/IosUninstallHandler.FRAME_TYPE_IOS_UNINSTALL_REQUEST.<get-FRAME_TYPE_IOS_UNINSTALL_REQUEST>|<get-FRAME_TYPE_IOS_UNINSTALL_REQUEST>(){}[0]
+    final const val FRAME_TYPE_IOS_UNINSTALL_RESPONSE // com.skydoves.compose.hotswan.reload/IosUninstallHandler.FRAME_TYPE_IOS_UNINSTALL_RESPONSE|{}FRAME_TYPE_IOS_UNINSTALL_RESPONSE[0]
+        final fun <get-FRAME_TYPE_IOS_UNINSTALL_RESPONSE>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/IosUninstallHandler.FRAME_TYPE_IOS_UNINSTALL_RESPONSE.<get-FRAME_TYPE_IOS_UNINSTALL_RESPONSE>|<get-FRAME_TYPE_IOS_UNINSTALL_RESPONSE>(){}[0]
+    final const val MAX_KEYS // com.skydoves.compose.hotswan.reload/IosUninstallHandler.MAX_KEYS|{}MAX_KEYS[0]
+        final fun <get-MAX_KEYS>(): kotlin/Int // com.skydoves.compose.hotswan.reload/IosUninstallHandler.MAX_KEYS.<get-MAX_KEYS>|<get-MAX_KEYS>(){}[0]
+
+    final fun decode(kotlin/ByteArray): com.skydoves.compose.hotswan.reload/IosUninstallHandler.Request? // com.skydoves.compose.hotswan.reload/IosUninstallHandler.decode|decode(kotlin.ByteArray){}[0]
+    final fun encodeRequest(kotlin/String?, kotlin/IntArray, kotlin.collections/List<kotlin/String> = ...): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/IosUninstallHandler.encodeRequest|encodeRequest(kotlin.String?;kotlin.IntArray;kotlin.collections.List<kotlin.String>){}[0]
+    final fun handleFrame(kotlin/ByteArray, kotlin/Function1<kotlin/IntArray, com.skydoves.compose.hotswan.reload/IosUninstallResult>?, kotlin/Function1<kotlin/Function0<kotlin/Unit>, kotlin/Unit>, kotlin/Function1<kotlin.collections/List<kotlin/String>, kotlin/Int>? = ...): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/IosUninstallHandler.handleFrame|handleFrame(kotlin.ByteArray;kotlin.Function1<kotlin.IntArray,com.skydoves.compose.hotswan.reload.IosUninstallResult>?;kotlin.Function1<kotlin.Function0<kotlin.Unit>,kotlin.Unit>;kotlin.Function1<kotlin.collections.List<kotlin.String>,kotlin.Int>?){}[0]
+
+    final class Request { // com.skydoves.compose.hotswan.reload/IosUninstallHandler.Request|null[0]
+        constructor <init>(kotlin/String?, kotlin/IntArray, kotlin.collections/List<kotlin/String> = ...) // com.skydoves.compose.hotswan.reload/IosUninstallHandler.Request.<init>|<init>(kotlin.String?;kotlin.IntArray;kotlin.collections.List<kotlin.String>){}[0]
+
+        final val expectedImageId // com.skydoves.compose.hotswan.reload/IosUninstallHandler.Request.expectedImageId|{}expectedImageId[0]
+            final fun <get-expectedImageId>(): kotlin/String? // com.skydoves.compose.hotswan.reload/IosUninstallHandler.Request.expectedImageId.<get-expectedImageId>|<get-expectedImageId>(){}[0]
+        final val keys // com.skydoves.compose.hotswan.reload/IosUninstallHandler.Request.keys|{}keys[0]
+            final fun <get-keys>(): kotlin/IntArray // com.skydoves.compose.hotswan.reload/IosUninstallHandler.Request.keys.<get-keys>|<get-keys>(){}[0]
+        final val literalKeys // com.skydoves.compose.hotswan.reload/IosUninstallHandler.Request.literalKeys|{}literalKeys[0]
+            final fun <get-literalKeys>(): kotlin.collections/List<kotlin/String> // com.skydoves.compose.hotswan.reload/IosUninstallHandler.Request.literalKeys.<get-literalKeys>|<get-literalKeys>(){}[0]
+    }
+}
+
+final object com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler { // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler|null[0]
+    final const val CONFIRM_POLL_MS // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.CONFIRM_POLL_MS|{}CONFIRM_POLL_MS[0]
+        final fun <get-CONFIRM_POLL_MS>(): kotlin/Long // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.CONFIRM_POLL_MS.<get-CONFIRM_POLL_MS>|<get-CONFIRM_POLL_MS>(){}[0]
+    final const val FRAME_TYPE_RELOAD_CONFIRM_REQUEST // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.FRAME_TYPE_RELOAD_CONFIRM_REQUEST|{}FRAME_TYPE_RELOAD_CONFIRM_REQUEST[0]
+        final fun <get-FRAME_TYPE_RELOAD_CONFIRM_REQUEST>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.FRAME_TYPE_RELOAD_CONFIRM_REQUEST.<get-FRAME_TYPE_RELOAD_CONFIRM_REQUEST>|<get-FRAME_TYPE_RELOAD_CONFIRM_REQUEST>(){}[0]
+    final const val FRAME_TYPE_RELOAD_CONFIRM_RESPONSE // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.FRAME_TYPE_RELOAD_CONFIRM_RESPONSE|{}FRAME_TYPE_RELOAD_CONFIRM_RESPONSE[0]
+        final fun <get-FRAME_TYPE_RELOAD_CONFIRM_RESPONSE>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.FRAME_TYPE_RELOAD_CONFIRM_RESPONSE.<get-FRAME_TYPE_RELOAD_CONFIRM_RESPONSE>|<get-FRAME_TYPE_RELOAD_CONFIRM_RESPONSE>(){}[0]
+    final const val MAX_CONFIRM_WAIT_MS // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.MAX_CONFIRM_WAIT_MS|{}MAX_CONFIRM_WAIT_MS[0]
+        final fun <get-MAX_CONFIRM_WAIT_MS>(): kotlin/Long // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.MAX_CONFIRM_WAIT_MS.<get-MAX_CONFIRM_WAIT_MS>|<get-MAX_CONFIRM_WAIT_MS>(){}[0]
+    final const val NO_SETTLE_RECORD_GENERATION // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.NO_SETTLE_RECORD_GENERATION|{}NO_SETTLE_RECORD_GENERATION[0]
+        final fun <get-NO_SETTLE_RECORD_GENERATION>(): kotlin/Long // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.NO_SETTLE_RECORD_GENERATION.<get-NO_SETTLE_RECORD_GENERATION>|<get-NO_SETTLE_RECORD_GENERATION>(){}[0]
+
+    final fun awaitConfirm(kotlin/Long, kotlin/Long, kotlin/Function0<com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord?>, kotlin/Function1<kotlin/Long, kotlin/Unit>): com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord? // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.awaitConfirm|awaitConfirm(kotlin.Long;kotlin.Long;kotlin.Function0<com.skydoves.compose.hotswan.reload.LiteralPatchConfirmRecord?>;kotlin.Function1<kotlin.Long,kotlin.Unit>){}[0]
+    final fun buildConfirmJson(com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord?): kotlin/String // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.buildConfirmJson|buildConfirmJson(com.skydoves.compose.hotswan.reload.LiteralPatchConfirmRecord?){}[0]
+    final fun encodeResponse(kotlin/String): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.encodeResponse|encodeResponse(kotlin.String){}[0]
+    final fun handleFrame(kotlin/ByteArray, kotlin/Function0<com.skydoves.compose.hotswan.reload/LiteralPatchConfirmRecord?>, kotlin/Function1<kotlin/Long, kotlin/Unit>, kotlin/Function0<com.skydoves.compose.hotswan.reload/OpStreamRenderRecord?> = ...): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.handleFrame|handleFrame(kotlin.ByteArray;kotlin.Function0<com.skydoves.compose.hotswan.reload.LiteralPatchConfirmRecord?>;kotlin.Function1<kotlin.Long,kotlin.Unit>;kotlin.Function0<com.skydoves.compose.hotswan.reload.OpStreamRenderRecord?>){}[0]
+    final fun parseAsk(kotlin/ByteArray): com.skydoves.compose.hotswan.reload/LiteralPatchConfirmAsk // com.skydoves.compose.hotswan.reload/LiteralPatchConfirmHandler.parseAsk|parseAsk(kotlin.ByteArray){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/LiteralPatchReloadCodec { // com.skydoves.compose.hotswan.reload/LiteralPatchReloadCodec|null[0]
+    final const val FRAME_TYPE_LITERAL_PATCH // com.skydoves.compose.hotswan.reload/LiteralPatchReloadCodec.FRAME_TYPE_LITERAL_PATCH|{}FRAME_TYPE_LITERAL_PATCH[0]
+        final fun <get-FRAME_TYPE_LITERAL_PATCH>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/LiteralPatchReloadCodec.FRAME_TYPE_LITERAL_PATCH.<get-FRAME_TYPE_LITERAL_PATCH>|<get-FRAME_TYPE_LITERAL_PATCH>(){}[0]
+    final const val FRAME_TYPE_LITERAL_PATCH_RESPONSE // com.skydoves.compose.hotswan.reload/LiteralPatchReloadCodec.FRAME_TYPE_LITERAL_PATCH_RESPONSE|{}FRAME_TYPE_LITERAL_PATCH_RESPONSE[0]
+        final fun <get-FRAME_TYPE_LITERAL_PATCH_RESPONSE>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/LiteralPatchReloadCodec.FRAME_TYPE_LITERAL_PATCH_RESPONSE.<get-FRAME_TYPE_LITERAL_PATCH_RESPONSE>|<get-FRAME_TYPE_LITERAL_PATCH_RESPONSE>(){}[0]
+    final const val NO_GENERATION // com.skydoves.compose.hotswan.reload/LiteralPatchReloadCodec.NO_GENERATION|{}NO_GENERATION[0]
+        final fun <get-NO_GENERATION>(): kotlin/Long // com.skydoves.compose.hotswan.reload/LiteralPatchReloadCodec.NO_GENERATION.<get-NO_GENERATION>|<get-NO_GENERATION>(){}[0]
+
+    final fun decodeRequest(kotlin/ByteArray): com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest? // com.skydoves.compose.hotswan.reload/LiteralPatchReloadCodec.decodeRequest|decodeRequest(kotlin.ByteArray){}[0]
+    final fun encodeResponse(com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/LiteralPatchReloadCodec.encodeResponse|encodeResponse(com.skydoves.compose.hotswan.reload.LiteralPatchReloadResponse){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/LiteralPatchReloadHandler { // com.skydoves.compose.hotswan.reload/LiteralPatchReloadHandler|null[0]
+    final fun handle(com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest, kotlin/Function1<com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest, kotlin/Int>, kotlin/Function1<kotlin/Function0<kotlin/Unit>, kotlin/Unit> = ..., kotlin/Function0<kotlin/Long> = ...): com.skydoves.compose.hotswan.reload/LiteralPatchReloadResponse // com.skydoves.compose.hotswan.reload/LiteralPatchReloadHandler.handle|handle(com.skydoves.compose.hotswan.reload.LiteralPatchReloadRequest;kotlin.Function1<com.skydoves.compose.hotswan.reload.LiteralPatchReloadRequest,kotlin.Int>;kotlin.Function1<kotlin.Function0<kotlin.Unit>,kotlin.Unit>;kotlin.Function0<kotlin.Long>){}[0]
+    final fun handleFrame(kotlin/ByteArray, kotlin/Function1<com.skydoves.compose.hotswan.reload/LiteralPatchReloadRequest, kotlin/Int>, kotlin/Function1<kotlin/Function0<kotlin/Unit>, kotlin/Unit> = ..., kotlin/Function0<kotlin/Long> = ...): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/LiteralPatchReloadHandler.handleFrame|handleFrame(kotlin.ByteArray;kotlin.Function1<com.skydoves.compose.hotswan.reload.LiteralPatchReloadRequest,kotlin.Int>;kotlin.Function1<kotlin.Function0<kotlin.Unit>,kotlin.Unit>;kotlin.Function0<kotlin.Long>){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/OpStreamReloadCodec { // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec|null[0]
+    final const val FRAME_TYPE_OPSTREAM_RELOAD_REQUEST // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec.FRAME_TYPE_OPSTREAM_RELOAD_REQUEST|{}FRAME_TYPE_OPSTREAM_RELOAD_REQUEST[0]
+        final fun <get-FRAME_TYPE_OPSTREAM_RELOAD_REQUEST>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec.FRAME_TYPE_OPSTREAM_RELOAD_REQUEST.<get-FRAME_TYPE_OPSTREAM_RELOAD_REQUEST>|<get-FRAME_TYPE_OPSTREAM_RELOAD_REQUEST>(){}[0]
+    final const val FRAME_TYPE_OPSTREAM_RELOAD_RESPONSE // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec.FRAME_TYPE_OPSTREAM_RELOAD_RESPONSE|{}FRAME_TYPE_OPSTREAM_RELOAD_RESPONSE[0]
+        final fun <get-FRAME_TYPE_OPSTREAM_RELOAD_RESPONSE>(): kotlin/Byte // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec.FRAME_TYPE_OPSTREAM_RELOAD_RESPONSE.<get-FRAME_TYPE_OPSTREAM_RELOAD_RESPONSE>|<get-FRAME_TYPE_OPSTREAM_RELOAD_RESPONSE>(){}[0]
+    final const val OK_EXT_TAG_V1 // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec.OK_EXT_TAG_V1|{}OK_EXT_TAG_V1[0]
+        final fun <get-OK_EXT_TAG_V1>(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec.OK_EXT_TAG_V1.<get-OK_EXT_TAG_V1>|<get-OK_EXT_TAG_V1>(){}[0]
+    final const val REQ_EXT_TAG_V1 // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec.REQ_EXT_TAG_V1|{}REQ_EXT_TAG_V1[0]
+        final fun <get-REQ_EXT_TAG_V1>(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec.REQ_EXT_TAG_V1.<get-REQ_EXT_TAG_V1>|<get-REQ_EXT_TAG_V1>(){}[0]
+    final const val WIRE_PROTOCOL_VERSION // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec.WIRE_PROTOCOL_VERSION|{}WIRE_PROTOCOL_VERSION[0]
+        final fun <get-WIRE_PROTOCOL_VERSION>(): kotlin/Int // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec.WIRE_PROTOCOL_VERSION.<get-WIRE_PROTOCOL_VERSION>|<get-WIRE_PROTOCOL_VERSION>(){}[0]
+
+    final fun decodeRequest(kotlin/ByteArray): com.skydoves.compose.hotswan.reload/OpStreamReloadRequest? // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec.decodeRequest|decodeRequest(kotlin.ByteArray){}[0]
+    final fun encodeResponse(com.skydoves.compose.hotswan.reload/OpStreamReloadResponse): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/OpStreamReloadCodec.encodeResponse|encodeResponse(com.skydoves.compose.hotswan.reload.OpStreamReloadResponse){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/OpStreamReloadHandler { // com.skydoves.compose.hotswan.reload/OpStreamReloadHandler|null[0]
+    final val servedFrameTypes // com.skydoves.compose.hotswan.reload/OpStreamReloadHandler.servedFrameTypes|{}servedFrameTypes[0]
+        final fun <get-servedFrameTypes>(): kotlin.collections/List<kotlin/Byte> // com.skydoves.compose.hotswan.reload/OpStreamReloadHandler.servedFrameTypes.<get-servedFrameTypes>|<get-servedFrameTypes>(){}[0]
+
+    final fun handle(com.skydoves.compose.hotswan.reload/OpStreamReloadRequest, kotlin/Function3<kotlin/Int, com.skydoves.compose.hotswan.reload/OpStream, kotlin/Int, kotlin/Boolean>, kotlin/Function1<kotlin/Function0<kotlin/Unit>, kotlin/Unit> = ...): com.skydoves.compose.hotswan.reload/OpStreamReloadResponse // com.skydoves.compose.hotswan.reload/OpStreamReloadHandler.handle|handle(com.skydoves.compose.hotswan.reload.OpStreamReloadRequest;kotlin.Function3<kotlin.Int,com.skydoves.compose.hotswan.reload.OpStream,kotlin.Int,kotlin.Boolean>;kotlin.Function1<kotlin.Function0<kotlin.Unit>,kotlin.Unit>){}[0]
+    final fun handleFrame(kotlin/ByteArray, kotlin/Function3<kotlin/Int, com.skydoves.compose.hotswan.reload/OpStream, kotlin/Int, kotlin/Boolean>, kotlin/Function1<kotlin/Function0<kotlin/Unit>, kotlin/Unit> = ...): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/OpStreamReloadHandler.handleFrame|handleFrame(kotlin.ByteArray;kotlin.Function3<kotlin.Int,com.skydoves.compose.hotswan.reload.OpStream,kotlin.Int,kotlin.Boolean>;kotlin.Function1<kotlin.Function0<kotlin.Unit>,kotlin.Unit>){}[0]
+    final fun refuseUnknownFrameType(kotlin/Byte): kotlin/ByteArray // com.skydoves.compose.hotswan.reload/OpStreamReloadHandler.refuseUnknownFrameType|refuseUnknownFrameType(kotlin.Byte){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/OpStreamRenderConfirmHandler { // com.skydoves.compose.hotswan.reload/OpStreamRenderConfirmHandler|null[0]
+    final const val NEWEST_GENERATION // com.skydoves.compose.hotswan.reload/OpStreamRenderConfirmHandler.NEWEST_GENERATION|{}NEWEST_GENERATION[0]
+        final fun <get-NEWEST_GENERATION>(): kotlin/Long // com.skydoves.compose.hotswan.reload/OpStreamRenderConfirmHandler.NEWEST_GENERATION.<get-NEWEST_GENERATION>|<get-NEWEST_GENERATION>(){}[0]
+
+    final fun awaitConfirm(kotlin/Long, kotlin/Long, kotlin/Function0<com.skydoves.compose.hotswan.reload/OpStreamRenderRecord?> = ..., kotlin/Function1<kotlin/Long, kotlin/Unit>): com.skydoves.compose.hotswan.reload/OpStreamRenderRecord? // com.skydoves.compose.hotswan.reload/OpStreamRenderConfirmHandler.awaitConfirm|awaitConfirm(kotlin.Long;kotlin.Long;kotlin.Function0<com.skydoves.compose.hotswan.reload.OpStreamRenderRecord?>;kotlin.Function1<kotlin.Long,kotlin.Unit>){}[0]
+    final fun buildConfirmJson(com.skydoves.compose.hotswan.reload/OpStreamRenderRecord?): kotlin/String // com.skydoves.compose.hotswan.reload/OpStreamRenderConfirmHandler.buildConfirmJson|buildConfirmJson(com.skydoves.compose.hotswan.reload.OpStreamRenderRecord?){}[0]
+}
+
+final object com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder { // com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder|null[0]
+    final const val GENERATION_BASE // com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder.GENERATION_BASE|{}GENERATION_BASE[0]
+        final fun <get-GENERATION_BASE>(): kotlin/Long // com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder.GENERATION_BASE.<get-GENERATION_BASE>|<get-GENERATION_BASE>(){}[0]
+    final const val NO_RECORD_GENERATION // com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder.NO_RECORD_GENERATION|{}NO_RECORD_GENERATION[0]
+        final fun <get-NO_RECORD_GENERATION>(): kotlin/Long // com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder.NO_RECORD_GENERATION.<get-NO_RECORD_GENERATION>|<get-NO_RECORD_GENERATION>(){}[0]
+
+    final fun beginWindow() // com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder.beginWindow|beginWindow(){}[0]
+    final fun endWindow(): kotlin/Long // com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder.endWindow|endWindow(){}[0]
+    final fun newest(): com.skydoves.compose.hotswan.reload/OpStreamRenderRecord? // com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder.newest|newest(){}[0]
+    final fun recordGateSettled(kotlin/Int, kotlin/Boolean, kotlin/Boolean = ...) // com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder.recordGateSettled|recordGateSettled(kotlin.Int;kotlin.Boolean;kotlin.Boolean){}[0]
+    final fun recordInstall(kotlin/Int, kotlin/Boolean, kotlin/Boolean = ...) // com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder.recordInstall|recordInstall(kotlin.Int;kotlin.Boolean;kotlin.Boolean){}[0]
+    final fun resetForTest() // com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder.resetForTest|resetForTest(){}[0]
+    final fun siblingsToRevertOnCompletedPush(): kotlin.collections/Set<kotlin/Int>? // com.skydoves.compose.hotswan.reload/OpStreamRenderRecorder.siblingsToRevertOnCompletedPush|siblingsToRevertOnCompletedPush(){}[0]
+}
+
+final const val com.skydoves.compose.hotswan.reload/HOTSWAN_LOOPBACK_ADDR // com.skydoves.compose.hotswan.reload/HOTSWAN_LOOPBACK_ADDR|{}HOTSWAN_LOOPBACK_ADDR[0]
+    final fun <get-HOTSWAN_LOOPBACK_ADDR>(): kotlin/UInt // com.skydoves.compose.hotswan.reload/HOTSWAN_LOOPBACK_ADDR.<get-HOTSWAN_LOOPBACK_ADDR>|<get-HOTSWAN_LOOPBACK_ADDR>(){}[0]
+
+final fun com.skydoves.compose.hotswan.reload/hotSwanApplyConnectionBounds(kotlin/Int, kotlin/Int) // com.skydoves.compose.hotswan.reload/hotSwanApplyConnectionBounds|hotSwanApplyConnectionBounds(kotlin.Int;kotlin.Int){}[0]
+final fun com.skydoves.compose.hotswan.reload/hotswanHostToNetworkShort(kotlin/Int): kotlin/UShort // com.skydoves.compose.hotswan.reload/hotswanHostToNetworkShort|hotswanHostToNetworkShort(kotlin.Int){}[0]

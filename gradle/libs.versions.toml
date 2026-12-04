@@ -1,0 +1,87 @@
+[versions]
+# The Kotlin version HotSwan's own artifacts are compiled against. Consumers do not have
+# to match it: `interpreter-compiler` and `interpreter-compiler-pre` reach each API that
+# moved between 2.3.x and 2.4.x by name or reflectively (`IrAnnotationCompat`, `IrOrigins`,
+# `registerExtensionCompat`), or through a source form whose JVM descriptor is identical on
+# both (the `CompilerConfigurationKey(String)` constructor), so one artifact runs on both a
+# 2.3.x and a 2.4.x consumer kotlinc.
+#
+# Two linkage tests enforce this, and neither subsumes the other: `ConsumerFloorLinkageTest`
+# (interpreter-compiler) resolves every compiler-API symbol the compiler plugin jars reference
+# against the floor compiler, and `Kotlin23xConsumerAbiTest` (interpreter-compiler-pre) does
+# the same for the pre-compiler's own classes. The first also checks `kotlin-consumer-ceiling` below;
+# the second checks the floor only.
+kotlin = "2.4.21"
+# The oldest Kotlin version a consumer may use, deliberately not `kotlin` above. The
+# Gradle plugin compiles against kotlin-gradle-plugin-api at this version, consumer-facing
+# modules compile at this language/API level and publish this stdlib version (root
+# build.gradle.kts), and `ConsumerFloorLinkageTest` resolves compiler symbols against it.
+kotlin-consumer-floor = "2.3.21"
+# The newest Kotlin a consumer may use. `ConsumerFloorLinkageTest` resolves the compiler plugins' symbols against
+# it as well; raise it when a Kotlin release is supported.
+kotlin-consumer-ceiling = "2.5.0"
+agp = "9.2.1"
+intellij-platform = "2.20.1"
+kotlinx-coroutines = "1.10.2"
+# Conservative floor: HotSwan's :protocol only needs basic @Serializable /
+# sealed polymorphism / Json{} (stable since 1.0). Kept at 1.9.0 so HotSwan
+# never force-upgrades a consumer that pins an older version behind
+# failOnVersionConflict or a versions-checker plugin.
+kotlinx-serialization = "1.9.0"
+nexusPlugin = "0.37.0"
+# Public-API guard. Pinned on its own, not derived from `kotlin` above: the published surface
+# must not move by accident, so the tool that measures it must not move when the Kotlin
+# version does. 0.18.1 is the last 0.x line; its Android support hooks the `kotlin-android`
+# plugin id, which AGP 9's built-in Kotlin never applies, so the root build wires the Android
+# modules to the same task types by hand.
+binaryCompatibilityValidator = "0.18.1"
+# Not bumped on purpose: newer versions bring ktlint rules that would reformat
+# unrelated code across the repo. Dev tool only; does not affect published artifacts.
+spotless = "6.21.0"
+shadow = "9.4.1"
+asm = "9.7.1"
+# Compose and AndroidX. :interpreter-runtime takes Compose compileOnly and the consumer's
+# app supplies it at runtime, so keep these close to what apps ship: the runtime's
+# reflective targets must match the loaded classes.
+androidx-compose = "1.11.0"
+androidx-compose-material3 = "1.4.0"
+androidx-activity-compose = "1.12.4"
+androidx-core-ktx = "1.17.0"
+androidx-lifecycle = "2.10.0"
+# androidx.startup: :interpreter-runtime bootstraps Application.installInterpreterBaseline()
+# through an Initializer, so consumer apps need no Application.onCreate change.
+androidx-startup = "1.2.0"
+
+[libraries]
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+kotlin-compiler-embeddable = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", version.ref = "kotlin" }
+# The compiler at the consumer floor rather than at `kotlin` above.
+kotlin-compiler-embeddable-floor = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", version.ref = "kotlin-consumer-floor" }
+kotlin-gradle-plugin-api = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin-api", version.ref = "kotlin-consumer-floor" }
+agp-gradle = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+asm = { module = "org.ow2.asm:asm", version.ref = "asm" }
+asm-tree = { module = "org.ow2.asm:asm-tree", version.ref = "asm" }
+asm-commons = { module = "org.ow2.asm:asm-commons", version.ref = "asm" }
+compose-runtime = { module = "androidx.compose.runtime:runtime", version.ref = "androidx-compose" }
+compose-ui = { module = "androidx.compose.ui:ui", version.ref = "androidx-compose" }
+compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "androidx-compose" }
+compose-foundation = { module = "androidx.compose.foundation:foundation", version.ref = "androidx-compose" }
+compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "androidx-compose-material3" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity-compose" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-core-ktx" }
+androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "androidx-lifecycle" }
+androidx-startup-runtime = { module = "androidx.startup:startup-runtime", version.ref = "androidx-startup" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+intellij-platform = { id = "org.jetbrains.intellij.platform", version.ref = "intellij-platform" }
+nexus-plugin = { id = "com.vanniktech.maven.publish", version.ref = "nexusPlugin" }
+binary-compatibility-validator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "binaryCompatibilityValidator" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }

@@ -1,0 +1,50 @@
+name: Bug report
+description: A reload that failed, did the wrong thing, or crashed the app or the IDE.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security problem, follow SECURITY.md instead of opening a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: HotSwan version
+      description: The IDE plugin and the Gradle plugin should be the same version.
+      placeholder: "2.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - Android device
+        - Android emulator
+        - Compose Desktop
+        - iOS simulator
+        - IDE plugin
+        - hotswan CLI
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: IDE and version, Kotlin, Android Gradle Plugin, Gradle and Compose (Multiplatform) versions.
+    validations:
+      required: true
+  - type: textarea
+    id: edit
+    attributes:
+      label: What you changed and what happened
+      description: The edit you saved, what you expected, and what you saw instead. A small code snippet helps.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The output from the HotSwan tool window, or `report.md` from `hotswan report`.
+      render: text

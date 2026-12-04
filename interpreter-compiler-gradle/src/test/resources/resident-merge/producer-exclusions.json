@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "subjects": 3,
+  "covered": 0,
+  "count": 3,
+  "reasonHistogram": {
+    "NON_COMPOSABLE_CALL": 2,
+    "ARG_UNSUPPORTED": 1
+  },
+  "soleBlockerHistogram": {
+    "NON_COMPOSABLE_CALL": 2,
+    "ARG_UNSUPPORTED": 1
+  },
+  "excluded": [
+    {
+      "key": "demo.CharSink(kotlin.Char)",
+      "fqName": "demo.CharSink",
+      "reason": "NON_COMPOSABLE_CALL",
+      "detail": "`demo.helper(…)` is a plain (non-`@Composable`) call — a side effect the op-stream cannot reproduce",
+      "sourceFile": "/work/src/Stale.kt",
+      "blockers": [
+        {"reason": "NON_COMPOSABLE_CALL", "detail": "`demo.helper(…)` is a plain (non-`@Composable`) call — a side effect the op-stream cannot reproduce", "line": 6}
+      ]
+    },
+    {
+      "key": "demo.Home()",
+      "fqName": "demo.Home",
+      "reason": "ARG_UNSUPPORTED",
+      "detail": "argument `c: kotlin.Char` (IrConst) matches no ArgSource classifier — deepest cause: constant of an unsupported type `kotlin.Char`",
+      "sourceFile": "/work/src/Stale.kt",
+      "blockers": [
+        {"reason": "ARG_UNSUPPORTED", "detail": "argument `c: kotlin.Char` (IrConst) matches no ArgSource classifier — deepest cause: constant of an unsupported type `kotlin.Char`", "line": 7}
+      ]
+    },
+    {
+      "key": "demo.Wall(kotlin.String)",
+      "fqName": "demo.Wall",
+      "reason": "NON_COMPOSABLE_CALL",
+      "detail": "`demo.helper(…)` is a plain (non-`@Composable`) call — a side effect the op-stream cannot reproduce",
+      "sourceFile": "/work/src/Stale.kt",
+      "blockers": [
+        {"reason": "NON_COMPOSABLE_CALL", "detail": "`demo.helper(…)` is a plain (non-`@Composable`) call — a side effect the op-stream cannot reproduce", "line": 5}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 4,
+  "count": 7,
+  "build": {
+    "token": "9bdb49a1d5e1bdd5d2bab595af4c96365a59508be1474da928e9bc24fecfca6b",
+    "module": "<op-stream-manifest-test-module>",
+    "status": "ok",
+    "sources": [
+      {"path": "/work/src/Fixtures.kt", "fp": "4e55c94bcaa45427ecc3354da46edcaee7c2f0206699757252b26c705bb7b638"}
+    ]
+  },
+  "composables": [
+    {
+      "funKey": -1836769219,
+      "valueParamCount": 0,
+      "ops": [4, 1272384351, 1, 0],
+      "consts": [{"type": "S", "value": "Hi from Label"}]
+    },
+    {
+      "funKey": 120983562,
+      "valueParamCount": 0,
+      "ops": [6, 784153045, 0],
+      "consts": [{"type": "NESTED", "stream": {"ops": [4, 1272384351, 1, 0], "consts": [{"type": "S", "value": "Nested"}], "valueParamCount": 0}}]
+    },
+    {
+      "funKey": 206142355,
+      "valueParamCount": 0,
+      "ops": [1, 0, 4, 1272384351, 1, 0],
+      "consts": [{"type": "S", "value": "x"}]
+    },
+    {
+      "funKey": 1200995756,
+      "valueParamCount": 0,
+      "ops": [4, 1491155017, 2, 0, 1],
+      "consts": [{"type": "I", "value": 5}, {"type": "B", "value": true}]
+    },
+    {
+      "funKey": 1272384351,
+      "valueParamCount": 1,
+      "ops": [],
+      "consts": []
+    },
+    {
+      "funKey": 1279712955,
+      "valueParamCount": 0,
+      "ops": [4, 1272384351, 1, 0, 4, 1491155017, 2, 1, 2],
+      "consts": [{"type": "S", "value": "Hi"}, {"type": "I", "value": 5}, {"type": "B", "value": true}]
+    },
+    {
+      "funKey": 1491155017,
+      "valueParamCount": 2,
+      "ops": [],
+      "consts": []
+    }
+  ],
+  "reloadableDecls": [
+    {"key": "com.skydoves.compose.hotswan.reload.Label(kotlin.String)", "fp": "d22b12f458847d78940e49bbc7be90162ca38be09ef4dd553589a418360d334e", "covered": true, "sigFp": "e131e677e3dfa64ce85b3572cb9bf59fe69efefe622326559a251bd21645d41a"},
+    {"key": "com.skydoves.compose.hotswan.reload.Badge(kotlin.Int,kotlin.Boolean)", "fp": "fa7de4444776695daafcd692c30d43e07737c1a0b18d975dce62eb0d9e8c9d20", "covered": true, "sigFp": "fdcac684d6b4d895df133afd1b29bcec49d83d4cc6ac3a3c84e585e96e9b89db"},
+    {"key": "com.skydoves.compose.hotswan.reload.Container(kotlin.Function2)", "fp": "ad7b586f3de970a795bc434fc84a301bc2615eb2b7b76c6b8501efd473e0527e", "covered": false},
+    {"key": "com.skydoves.compose.hotswan.reload.plainHelper()", "fp": "6afba990a9f38f9649fec060e55505465b53f8bbb92602306418693b1cc508b6", "covered": false},
+    {"key": "com.skydoves.compose.hotswan.reload.Sink", "fp": "2722d64f81d065b94049ff85c905cbe3b164e8008da8e2cc95c68ced9a5a4d32", "covered": false},
+    {"key": "com.skydoves.compose.hotswan.reload.LabelHost()", "fp": "2f6bdea1e096c55b28bc71f57f37c4426c3ab0d415fa84918cac83003079f20b", "covered": true, "sigFp": "5fb0b307508501eeddb2f806d059eeec1d8b88ed670e5c6c1f02467f6c181e62"},
+    {"key": "com.skydoves.compose.hotswan.reload.RememberThenLabelHost()", "fp": "239b82bceb1a3a2ffc3231c45cd84c10953ccb6affc00318fe0f51d784795f97", "covered": true, "sigFp": "b505f7b92ca5286c35832f9533f1ca3966dcd6a1f6ebc35efc1026470de829ec"},
+    {"key": "com.skydoves.compose.hotswan.reload.BadgeHost()", "fp": "02d12b420d119509e2ca6df9863cca5b10597330c198054f4915004dabeda3fe", "covered": true, "sigFp": "f580fde89c11ab0919d0d1e6065bcbb8c6a5dc874aaa8cc9495b1243f65c03c1"},
+    {"key": "com.skydoves.compose.hotswan.reload.ContainerHost()", "fp": "a46c5a58da8827b4b3985729104733098c53364d9ada86a23de1f72529bf23ae", "covered": true, "sigFp": "6255f4387306b3da36a536284c94aaa38e4baa753f96034cecd57b5ccfbec25f"},
+    {"key": "com.skydoves.compose.hotswan.reload.LabelThenBadgeHost()", "fp": "d840873a48f3f9d2ad092698a2941da294be5b00858fc72eb3cd2381166cb2fc", "covered": true, "sigFp": "bd3b3b341bf24cc21399b00023d16e75bae99a674819bb0b44da2d820edfda2f"},
+    {"key": "com.skydoves.compose.hotswan.reload.BailIfElse(kotlin.Boolean)", "fp": "f9d3e448df4e4f774849ba4ce076527ea3ecc5ceebf9c502b60ec7e0012ff2a3", "covered": false},
+    {"key": "com.skydoves.compose.hotswan.reload.BailLoop()", "fp": "590b0596a65ee3184d2d94a3df00c068279a3adfbca9102bf990ced5ff4203f3", "covered": false},
+    {"key": "com.skydoves.compose.hotswan.reload.BailForeignCall()", "fp": "b8cc395966f158b44fd3923a0fe760edd9dd5107cc8bdb10bbfe79773bead993", "covered": false}
+  ]
+}

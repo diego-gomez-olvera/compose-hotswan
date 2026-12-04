@@ -1,0 +1,122 @@
+// HotSwan CLI project discovery. Applied with --init-script for one `help` run; it changes nothing in the
+// build and writes one JSON file the CLI caches. Groovy on purpose: an init script in Kotlin costs a
+// script compile on every cold run.
+import groovy.json.JsonOutput
+
+def outPath = gradle.startParameter.projectProperties.get("hotswan.cli.discoveryOut")
+
+gradle.projectsEvaluated { g ->
+  if (outPath == null) return
+  def projects = []
+  def agpVersion = null
+  def kotlinVersion = null
+  // HotSwan's reload task types, loaded through the plugin's own class loader. Reload tasks are listed by type,
+  // not by name: JetBrains' Compose Hot Reload also registers `hotReload<Compilation>` tasks.
+  // Every distinct loader is asked, since a plugin applied through two build scripts can be loaded twice.
+  def reloadTypes = []
+  def loaders = []
+  g.rootProject.allprojects.each { p ->
+    try {
+      def plugin = p.plugins.findPlugin("com.github.skydoves.compose.hotswan.compiler")
+      def loader = plugin?.getClass()?.classLoader
+      if (loader != null && !loaders.any { it.is(loader) }) {
+        loaders << loader
+        ["HotReloadTask", "HotReloadIosTask"].each { name ->
+          try { reloadTypes << loader.loadClass("com.skydoves.compose.hotswan.interpreter.compiler.gradle." + name) } catch (Throwable ignored) {}
+        }
+      }
+    } catch (Throwable ignored) {
+    }
+  }
+  g.rootProject.allprojects.each { p ->
+    def taskNames = []
+    try {
+      def reload = []
+      reloadTypes.each { type -> reload.addAll(p.tasks.withType(type).names) }
+      def install = p.tasks.names.findAll { n -> n.startsWith("install") && !n.startsWith("installDist") }
+      taskNames = (reload + install).unique().sort()
+    } catch (Throwable ignored) {
+    }
+    def pluginIds = [
+      "com.android.application",
+      "com.android.library",
+      "com.android.kotlin.multiplatform.library",
+      "org.jetbrains.kotlin.multiplatform",
+      "org.jetbrains.kotlin.jvm",
+      "org.jetbrains.kotlin.android",
+      "org.jetbrains.compose",
+      "org.jetbrains.kotlin.plugin.compose",
+      "com.github.skydoves.compose.hotswan.compiler",
+    ]
+    def applied = pluginIds.findAll { id ->
+      try { p.pluginManager.hasPlugin(id) } catch (Throwable ignored) { false }
+    }
+    def applicationId = null
+    try {
+      def android = p.extensions.findByName("android")
+      if (android != null && p.pluginManager.hasPlugin("com.android.application")) {
+        // AGP takes the application id from `namespace` when `defaultConfig.applicationId` is not set.
+        applicationId = android.defaultConfig.applicationId ?: android.namespace
+      }
+    } catch (Throwable ignored) {
+    }
+    def hotswanVersion = null
+    try {
+      def plugin = p.plugins.findPlugin("com.github.skydoves.compose.hotswan.compiler")
+      if (plugin != null) {
+        hotswanVersion = plugin.getClass().classLoader
+          .loadClass("com.skydoves.compose.hotswan.protocol.Version")
+          .getField("LIBRARY_VERSION").get(null)
+      }
+    } catch (Throwable ignored) {
+    }
+    if (agpVersion == null) {
+      ["com.android.application", "com.android.library", "com.android.kotlin.multiplatform.library"].each { id ->
+        if (agpVersion != null) return
+        try {
+          def plugin = p.plugins.findPlugin(id)
+          if (plugin != null) {
+            agpVersion = plugin.getClass().classLoader.loadClass("com.android.Version")
+              .getField("ANDROID_GRADLE_PLUGIN_VERSION").get(null)
+          }
+        } catch (Throwable ignored) {
+        }
+      }
+    }
+    if (kotlinVersion == null) {
+      ["org.jetbrains.kotlin.android", "org.jetbrains.kotlin.multiplatform", "org.jetbrains.kotlin.jvm"].each { id ->
+        if (kotlinVersion != null) return
+        try {
+          def plugin = p.plugins.findPlugin(id)
+          if (plugin != null) kotlinVersion = plugin.pluginVersion
+        } catch (Throwable ignored) {
+        }
+      }
+    }
+    projects << [
+      path          : p.path,
+      dir           : p.projectDir.absolutePath,
+      plugins       : applied,
+      tasks         : taskNames,
+      applicationId : applicationId,
+      hotswanVersion: hotswanVersion,
+    ]
+  }
+  def included = []
+  try {
+    included = g.includedBuilds.collect { it.projectDir.absolutePath }
+  } catch (Throwable ignored) {
+  }
+  def doc = [
+    schema       : 1,
+    gradleVersion: g.gradleVersion,
+    rootDir      : g.rootProject.projectDir.absolutePath,
+    includedBuilds: included,
+    agpVersion   : agpVersion,
+    kotlinVersion: kotlinVersion,
+    projects     : projects,
+  ]
+  def out = new File(outPath)
+  out.parentFile.mkdirs()
+  out.text = JsonOutput.toJson(doc)
+}

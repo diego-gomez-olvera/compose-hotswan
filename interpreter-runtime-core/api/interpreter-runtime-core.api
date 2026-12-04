@@ -1,0 +1,338 @@
+public abstract interface class com/skydoves/compose/hotswan/interpreter/runtime/ArtBridge {
+	public abstract fun allocateInstance (Ljava/lang/String;)Ljava/lang/Object;
+	public abstract fun getInstanceField (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+	public abstract fun getStaticField (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+	public abstract fun initializeArtClass (Ljava/lang/String;)V
+	public abstract fun invoke (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+	public abstract fun loadArtClass (Ljava/lang/String;)Ljava/lang/Class;
+	public abstract fun putInstanceField (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V
+	public abstract fun putStaticField (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/BaselineClassNaming {
+	public static final field BYTES_SUFFIX Ljava/lang/String;
+	public static final field CLASSES_DIR Ljava/lang/String;
+	public static final field INDEX_RESOURCE_PATH Ljava/lang/String;
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/runtime/BaselineClassNaming;
+	public final fun fileNameToInternalName (Ljava/lang/String;)Ljava/lang/String;
+	public final fun internalNameOf (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Ljava/lang/String;
+	public final fun internalNameToFileName (Ljava/lang/String;)Ljava/lang/String;
+	public final fun isEntryFileName (Ljava/lang/String;)Z
+}
+
+public abstract interface class com/skydoves/compose/hotswan/interpreter/runtime/ClassBytesSource {
+	public abstract fun listNames ()Ljava/util/Set;
+	public abstract fun loadAll ()Ljava/util/List;
+	public abstract fun loadOne (Ljava/lang/String;)[B
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/ClassTable {
+	public fun <init> ()V
+	public final fun findInterpretedClass (Ljava/lang/String;)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpretedClass;
+	public final fun getSize ()I
+	public final fun heldClassDigest (Ljava/lang/String;)Ljava/lang/String;
+	public final fun heldOrInstalledDigest (Ljava/lang/String;)Ljava/lang/String;
+	public final fun installIfAbsentFromBytecode ([B)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpretedClass;
+	public final fun installNew (Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpretedClass;)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpretedClass;
+	public final fun installNewFromBytecode ([B)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpretedClass;
+	public final fun installOrSwapFromBytecode ([B)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpretedClass;
+	public final fun isInterpreterResident (Ljava/lang/String;)Z
+	public final fun listInternalNames ()Ljava/util/List;
+	public final fun setArtClassProbe (Lkotlin/jvm/functions/Function1;)V
+	public final fun setBaselineBytesProbe (Lkotlin/jvm/functions/Function1;)V
+	public final fun setInstallDigestProbe (Lkotlin/jvm/functions/Function1;)V
+	public final fun setInstalledCodeDigestProbe (Lkotlin/jvm/functions/Function1;)V
+	public final fun setLazyBaselineProbe (Lkotlin/jvm/functions/Function1;)V
+	public final fun swapAndCollectChangedComposableKeys ([B)Ljava/util/List;
+	public final fun swapAndCollectComposableKeyDelta ([B)Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$ComposableKeyDelta;
+	public final fun swapExistingFromBytecode ([B)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpretedClass;
+	public final fun unregister (Ljava/lang/String;)V
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/ClassTable$ComposableKeyDelta {
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Ljava/util/Set;ZLjava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;ZZZ)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Ljava/util/Set;ZLjava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;ZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component10 ()Ljava/util/Set;
+	public final fun component11 ()Ljava/util/Set;
+	public final fun component12 ()Ljava/util/Set;
+	public final fun component13 ()Ljava/util/Set;
+	public final fun component14 ()Z
+	public final fun component15 ()Z
+	public final fun component16 ()Z
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun component5 ()Ljava/util/Set;
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Ljava/util/Set;ZLjava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;ZZZ)Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$ComposableKeyDelta;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$ComposableKeyDelta;Ljava/util/List;Ljava/util/List;Ljava/util/Map;Ljava/util/Set;Ljava/util/Set;ZLjava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;ZZZILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$ComposableKeyDelta;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBodyChangedKeys ()Ljava/util/List;
+	public final fun getChangedCacheOrdinals ()Ljava/util/Map;
+	public final fun getChangedLambdaClasses ()Ljava/util/Set;
+	public final fun getCodeAddedMethods ()Ljava/util/Set;
+	public final fun getCodeChangedMethods ()Ljava/util/Set;
+	public final fun getCodeRemovedMethods ()Ljava/util/Set;
+	public final fun getDeclinedMethods ()Ljava/util/List;
+	public final fun getFirstInterpreted ()Z
+	public final fun getGroupReplaceKeys ()Ljava/util/Set;
+	public final fun getHeldAlready ()Z
+	public final fun getInstalled ()Z
+	public final fun getKeylessBodyChangedClasses ()Ljava/util/Set;
+	public final fun getReconciledMethods ()Ljava/util/List;
+	public final fun getStaticInitChangedClasses ()Ljava/util/Set;
+	public final fun getStructuralKeys ()Ljava/util/List;
+	public final fun getSuperTypesChanged ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclineRemedy : java/lang/Enum {
+	public static final field COMPILE_MODE_SKEW Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclineRemedy;
+	public static final field SLOT_SHAPE_CHANGE Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclineRemedy;
+	public final fun getDeviceLog ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclineRemedy;
+	public static fun values ()[Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclineRemedy;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclinedMethod {
+	public fun <init> (Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclineRemedy;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclineRemedy;
+	public final fun copy (Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclineRemedy;)Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclinedMethod;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclinedMethod;Ljava/lang/String;Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclineRemedy;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclinedMethod;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getRemedy ()Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable$DeclineRemedy;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/ClasspathBytesSource : com/skydoves/compose/hotswan/interpreter/runtime/ClassBytesSource {
+	public fun <init> (Ljava/lang/ClassLoader;)V
+	public fun listNames ()Ljava/util/Set;
+	public fun loadAll ()Ljava/util/List;
+	public fun loadOne (Ljava/lang/String;)[B
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/ComposeRuntimeAdvisory {
+	public static final field FIXED_IN_VERSION Ljava/lang/String;
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/runtime/ComposeRuntimeAdvisory;
+	public static final field VERIFIED_AFFECTED Ljava/lang/String;
+	public static final field VERSION_RESOURCE Ljava/lang/String;
+	public final fun advisoryFor (Ljava/lang/String;)Ljava/lang/String;
+	public final fun hasLinkComposerNodeIndexDefect (Ljava/lang/String;)Z
+	public final fun isLinkComposer (Ljava/lang/String;)Z
+	public final fun noteComposer (Ljava/lang/Object;)V
+	public final fun readVersion (Ljava/lang/ClassLoader;)Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/ComposeSemanticsReader {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/runtime/ComposeSemanticsReader;
+	public final fun actionJson (ZLjava/lang/String;)Ljava/lang/String;
+	public final fun collectTreeJson (Ljava/lang/ClassLoader;)Ljava/lang/String;
+	public final fun performActionJson (Ljava/lang/ClassLoader;ILjava/lang/String;Ljava/util/Map;)Ljava/lang/String;
+	public final fun unavailableTreeJson (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/HotLog {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/runtime/HotLog;
+	public static field sink Lcom/skydoves/compose/hotswan/interpreter/runtime/HotLog$Sink;
+	public final fun e (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public static synthetic fun e$default (Lcom/skydoves/compose/hotswan/interpreter/runtime/HotLog;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;ILjava/lang/Object;)V
+	public final fun i (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun w (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public static synthetic fun w$default (Lcom/skydoves/compose/hotswan/interpreter/runtime/HotLog;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;ILjava/lang/Object;)V
+}
+
+public abstract interface class com/skydoves/compose/hotswan/interpreter/runtime/HotLog$Sink {
+	public abstract fun log (CLjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+}
+
+public abstract interface annotation class com/skydoves/compose/hotswan/interpreter/runtime/HotPathArt : java/lang/annotation/Annotation {
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/HotSwanDesktop {
+	public static final fun installInterpreterBaselineDesktop ()Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpreterDispatcher;
+	public static final fun installInterpreterBaselineDesktop (Ljava/lang/ClassLoader;)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpreterDispatcher;
+	public static final fun installInterpreterBaselineDesktop (Ljava/lang/ClassLoader;Lcom/skydoves/compose/hotswan/interpreter/runtime/MainThreadExecutor;)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpreterDispatcher;
+	public static final fun installInterpreterBaselineDesktop (Ljava/lang/ClassLoader;Lcom/skydoves/compose/hotswan/interpreter/runtime/MainThreadExecutor;I)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpreterDispatcher;
+	public static final fun installInterpreterBaselineDesktop (Ljava/lang/ClassLoader;Lcom/skydoves/compose/hotswan/interpreter/runtime/MainThreadExecutor;IZ)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpreterDispatcher;
+	public static synthetic fun installInterpreterBaselineDesktop$default (Ljava/lang/ClassLoader;Lcom/skydoves/compose/hotswan/interpreter/runtime/MainThreadExecutor;IZILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpreterDispatcher;
+}
+
+public abstract interface annotation class com/skydoves/compose/hotswan/interpreter/runtime/HotSwanV2PoCApi : java/lang/annotation/Annotation {
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/HotSwanV2Server {
+	public fun <init> (Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpreterDispatcher;Ljava/lang/ClassLoader;IILcom/skydoves/compose/hotswan/interpreter/runtime/PortFilePersistence;Lcom/skydoves/compose/hotswan/interpreter/runtime/MainThreadExecutor;Lkotlin/jvm/functions/Function1;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpreterDispatcher;Ljava/lang/ClassLoader;IILcom/skydoves/compose/hotswan/interpreter/runtime/PortFilePersistence;Lcom/skydoves/compose/hotswan/interpreter/runtime/MainThreadExecutor;Lkotlin/jvm/functions/Function1;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun start ()V
+}
+
+public abstract interface annotation class com/skydoves/compose/hotswan/interpreter/runtime/InternalHotSwanApi : java/lang/annotation/Annotation {
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/InterpretedClass {
+	public fun <init> (Lorg/objectweb/asm/tree/ClassNode;)V
+	public final fun findDeclaredMethod (Ljava/lang/String;)Lorg/objectweb/asm/tree/MethodNode;
+	public final fun getAbsentFromArt ()Ljava/lang/Boolean;
+	public final fun getClinitDeferredUntilArtMiss ()Z
+	public final fun getInterfaces ()Ljava/util/List;
+	public final fun getInternalName ()Ljava/lang/String;
+	public final fun getMethodTable ()Ljava/util/Map;
+	public final fun getNode ()Lorg/objectweb/asm/tree/ClassNode;
+	public final fun getSelfInstanceFieldName ()Ljava/lang/String;
+	public final fun getStaticFields ()Ljava/util/Map;
+	public final fun getStaticInitReloaded ()Z
+	public final fun getSuperName ()Ljava/lang/String;
+	public final fun getSuppressedSelfInstanceField ()Ljava/lang/String;
+	public final fun replaceMethodTable (Ljava/util/Map;)V
+	public final fun replaceShape (Ljava/lang/String;Ljava/util/List;)V
+	public final fun setAbsentFromArt (Ljava/lang/Boolean;)V
+	public final fun setClinitDeferredUntilArtMiss (Z)V
+	public final fun setStaticInitReloaded (Z)V
+	public final fun setSuppressedSelfInstanceField (Ljava/lang/String;)V
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/Interpreter {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/runtime/Interpreter;
+	public static final fun boxValueClass (Ljava/lang/Object;Lkotlin/reflect/KClass;)Ljava/lang/Object;
+	public static final fun dispatch (Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+	public static final fun dispatchReady (Ljava/lang/String;)Z
+	public final fun getActive ()Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpreterDispatcher;
+	public static final fun literalBoolean (Ljava/lang/String;Z)Z
+	public static final fun literalChar (Ljava/lang/String;C)C
+	public static final fun literalDouble (Ljava/lang/String;D)D
+	public static final fun literalFloat (Ljava/lang/String;F)F
+	public static final fun literalInt (Ljava/lang/String;I)I
+	public static final fun literalLong (Ljava/lang/String;J)J
+	public static final fun literalString (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun resourceColor (Ljava/lang/String;J)J
+	public static final fun resourceDp (Ljava/lang/String;F)F
+	public static final fun resourceInt (Ljava/lang/String;I)I
+	public static final fun resourceString (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun setActive (Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpreterDispatcher;)V
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/InterpreterDispatcher {
+	public static final field INTERP_SUFFIX Ljava/lang/String;
+	public static final field SUPER_KEY_PREFIX Ljava/lang/String;
+	public fun <init> (Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable;Lcom/skydoves/compose/hotswan/interpreter/runtime/ArtBridge;)V
+	public final fun clearRecordedCacheValues ()V
+	public final fun dispatch (Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+	public final fun getClassTable ()Lcom/skydoves/compose/hotswan/interpreter/runtime/ClassTable;
+	public final fun register ([B)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpretedClass;
+	public final fun registerBaseline ([B)Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpretedClass;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/InterpreterTrace {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/runtime/InterpreterTrace;
+	public static field enabled Z
+	public static field level I
+	public static final fun disable ()V
+	public static final fun enable (I)V
+	public static synthetic fun enable$default (IILjava/lang/Object;)V
+	public static final fun flush ()V
+	public static final fun installWriter (Ljava/io/Writer;)V
+	public static final fun onInvoke (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public static final fun onMethodEntry (Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
+	public static final fun onMethodExit (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Throwable;)V
+	public static final fun onStep (Ljava/lang/String;Ljava/lang/String;II)V
+	public static final fun reset ()V
+}
+
+public abstract interface class com/skydoves/compose/hotswan/interpreter/runtime/MainThreadExecutor {
+	public abstract fun post (Lkotlin/jvm/functions/Function0;)V
+	public abstract fun postDelayed (JLkotlin/jvm/functions/Function0;)V
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/NoOpPortFilePersistence : com/skydoves/compose/hotswan/interpreter/runtime/PortFilePersistence {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/runtime/NoOpPortFilePersistence;
+	public fun deletePort ()V
+	public fun writePort (I)Z
+}
+
+public abstract interface class com/skydoves/compose/hotswan/interpreter/runtime/PortFilePersistence {
+	public abstract fun deletePort ()V
+	public abstract fun writePort (I)Z
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/RecomposerInvalidator {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/runtime/RecomposerInvalidator;
+	public final fun clearCaughtLiveEditErrors (Ljava/lang/ClassLoader;)V
+	public final fun collectKnownCompositions (Ljava/lang/ClassLoader;)Ljava/util/List;
+	public final fun drainPendingMeasureAndLayout (Ljava/lang/ClassLoader;)I
+	public final fun getCaughtLiveEditErrors (Ljava/lang/ClassLoader;)Ljava/util/List;
+	public final fun invalidateAllPreservingState (Ljava/lang/ClassLoader;)I
+	public final fun invalidateAllRestartScopes (Ljava/lang/ClassLoader;)I
+	public final fun invalidateGroupsWithKey (Ljava/lang/ClassLoader;I)V
+	public final fun invalidateScopesWithKey (Ljava/lang/ClassLoader;Ljava/util/Collection;)I
+	public final fun loadStateAndComposeForHotReload (Ljava/lang/ClassLoader;Ljava/lang/Object;)V
+	public final fun recomposerIdle (Ljava/lang/ClassLoader;)Z
+	public final fun saveStateAndDisposeForHotReload (Ljava/lang/ClassLoader;)Ljava/lang/Object;
+	public final fun setHotReloadEnabled (Ljava/lang/ClassLoader;Z)V
+	public final fun simulateHotReload (Ljava/lang/ClassLoader;)V
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/RecomposerInvalidator$CaughtLiveEditError {
+	public fun <init> (Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/skydoves/compose/hotswan/interpreter/runtime/RecomposerInvalidator$CaughtLiveEditError;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/runtime/RecomposerInvalidator$CaughtLiveEditError;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/runtime/RecomposerInvalidator$CaughtLiveEditError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getExceptionClass ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getRecoverable ()Z
+	public final fun getReloadAttributable ()Z
+	public final fun getStackHead ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/ReflectionArtBridge : com/skydoves/compose/hotswan/interpreter/runtime/ArtBridge {
+	public fun <init> (Ljava/lang/ClassLoader;ILkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/lang/ClassLoader;ILkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun allocateInstance (Ljava/lang/String;)Ljava/lang/Object;
+	public fun getInstanceField (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+	public fun getStaticField (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+	public fun initializeArtClass (Ljava/lang/String;)V
+	public fun invoke (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+	public fun loadArtClass (Ljava/lang/String;)Ljava/lang/Class;
+	public fun putInstanceField (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V
+	public fun putStaticField (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/ServerStartFailureAdvisory {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/runtime/ServerStartFailureAdvisory;
+	public static final field REQUIRED_PERMISSION Ljava/lang/String;
+	public final fun describe (Ljava/lang/Throwable;)Ljava/lang/String;
+	public final fun genericMessage (Ljava/lang/Throwable;)Ljava/lang/String;
+	public final fun isSocketPermissionDenied (Ljava/lang/Throwable;)Z
+	public final fun missingPermissionMessage ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/SwingMainThreadExecutor : com/skydoves/compose/hotswan/interpreter/runtime/MainThreadExecutor {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/runtime/SwingMainThreadExecutor;
+	public fun post (Lkotlin/jvm/functions/Function0;)V
+	public fun postDelayed (JLkotlin/jvm/functions/Function0;)V
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/TypedStateKey {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/runtime/TypedStateKey;
+	public final fun isTyped (Ljava/lang/String;)Z
+	public final fun of (III)Ljava/lang/String;
+}
+

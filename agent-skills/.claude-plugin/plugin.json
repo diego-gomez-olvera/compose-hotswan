@@ -1,0 +1,12 @@
+{
+  "name": "hotswan",
+  "displayName": "Compose HotSwan",
+  "description": "Skills that set up Compose HotSwan in a project and hot reload and verify edits with the hotswan CLI, no IDE needed.",
+  "author": {
+    "name": "skydoves",
+    "url": "https://hotswan.dev"
+  },
+  "homepage": "https://hotswan.dev/docs/cli",
+  "license": "Apache-2.0",
+  "keywords": ["compose", "hot-reload", "android", "kotlin-multiplatform", "cli"]
+}

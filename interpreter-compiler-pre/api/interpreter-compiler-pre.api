@@ -1,0 +1,222 @@
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/CallSiteKeyInjectionExtension : org/jetbrains/kotlin/backend/common/extensions/IrGenerationExtension {
+	public fun <init> ()V
+	public fun generate (Lorg/jetbrains/kotlin/ir/declarations/IrModuleFragment;Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;)V
+	public fun getPlatformIntrinsicExtension (Lorg/jetbrains/kotlin/backend/common/LoweringContext;)Lorg/jetbrains/kotlin/backend/common/extensions/IrIntrinsicExtension;
+	public fun getShouldAlsoBeAppliedInKaptStubGenerationMode ()Z
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/CallSiteKeyInjector : org/jetbrains/kotlin/ir/visitors/IrElementTransformerVoid {
+	public fun <init> (Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;)V
+	public fun visitCall (Lorg/jetbrains/kotlin/ir/expressions/IrCall;)Lorg/jetbrains/kotlin/ir/expressions/IrExpression;
+	public fun visitSimpleFunction (Lorg/jetbrains/kotlin/ir/declarations/IrSimpleFunction;)Lorg/jetbrains/kotlin/ir/IrStatement;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/ComposeEntryRootWrapExtension : org/jetbrains/kotlin/backend/common/extensions/IrGenerationExtension {
+	public fun <init> (Ljava/util/List;Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;)V
+	public synthetic fun <init> (Ljava/util/List;Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun generate (Lorg/jetbrains/kotlin/ir/declarations/IrModuleFragment;Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;)V
+	public fun getPlatformIntrinsicExtension (Lorg/jetbrains/kotlin/backend/common/LoweringContext;)Lorg/jetbrains/kotlin/backend/common/extensions/IrIntrinsicExtension;
+	public fun getShouldAlsoBeAppliedInKaptStubGenerationMode ()Z
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/ComposeEntryRootWrapper : org/jetbrains/kotlin/ir/visitors/IrElementTransformerVoid {
+	public fun <init> (Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;Ljava/util/List;Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;)V
+	public synthetic fun <init> (Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;Ljava/util/List;Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun visitCall (Lorg/jetbrains/kotlin/ir/expressions/IrCall;)Lorg/jetbrains/kotlin/ir/expressions/IrExpression;
+	public fun visitFile (Lorg/jetbrains/kotlin/ir/declarations/IrFile;)Lorg/jetbrains/kotlin/ir/declarations/IrFile;
+	public fun visitSimpleFunction (Lorg/jetbrains/kotlin/ir/declarations/IrSimpleFunction;)Lorg/jetbrains/kotlin/ir/IrStatement;
+}
+
+public abstract interface class com/skydoves/compose/hotswan/interpreter/compiler/pre/Const {
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/Const$B : com/skydoves/compose/hotswan/interpreter/compiler/pre/Const {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$B;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$B;ZILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$B;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/Const$D : com/skydoves/compose/hotswan/interpreter/compiler/pre/Const {
+	public fun <init> (D)V
+	public final fun component1 ()D
+	public final fun copy (D)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$D;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$D;DILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$D;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/Const$F : com/skydoves/compose/hotswan/interpreter/compiler/pre/Const {
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$F;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$F;FILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$F;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/Const$I : com/skydoves/compose/hotswan/interpreter/compiler/pre/Const {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$I;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$I;IILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$I;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/Const$L : com/skydoves/compose/hotswan/interpreter/compiler/pre/Const {
+	public fun <init> (J)V
+	public final fun component1 ()J
+	public final fun copy (J)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$L;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$L;JILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$L;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/Const$Nested : com/skydoves/compose/hotswan/interpreter/compiler/pre/Const {
+	public fun <init> (Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamModel;)V
+	public final fun component1 ()Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamModel;
+	public final fun copy (Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamModel;)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$Nested;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$Nested;Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamModel;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$Nested;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStream ()Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamModel;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/Const$S : com/skydoves/compose/hotswan/interpreter/compiler/pre/Const {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$S;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$S;Ljava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$S;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/Const$ValueClass : com/skydoves/compose/hotswan/interpreter/compiler/pre/Const {
+	public fun <init> (IJ)V
+	public final fun component1 ()I
+	public final fun component2 ()J
+	public final fun copy (IJ)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$ValueClass;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$ValueClass;IJILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/Const$ValueClass;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKindTag ()I
+	public final fun getPayloadBits ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/InterpreterPreCompilerCommandLineProcessor : org/jetbrains/kotlin/compiler/plugin/CommandLineProcessor {
+	public fun <init> ()V
+	public fun appendList (Lorg/jetbrains/kotlin/config/CompilerConfiguration;Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;Ljava/lang/Object;)V
+	public fun appendList (Lorg/jetbrains/kotlin/config/CompilerConfiguration;Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;Ljava/util/List;)V
+	public fun applyOptionsFrom (Lorg/jetbrains/kotlin/config/CompilerConfiguration;Ljava/util/Map;Ljava/util/Collection;)V
+	public fun getPluginId ()Ljava/lang/String;
+	public fun getPluginOptions ()Ljava/util/Collection;
+	public fun processOption (Lorg/jetbrains/kotlin/compiler/plugin/AbstractCliOption;Ljava/lang/String;Lorg/jetbrains/kotlin/config/CompilerConfiguration;)V
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/InterpreterPreCompilerConfigKeys {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/InterpreterPreCompilerConfigKeys;
+	public final fun getKEY_CALL_GROUPS ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_CROSS_MODULE_EXIT_REGISTRARS ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_EFFECT_GROUPS ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_ELEMENT_KEYS ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_EMIT_OP_STREAM_MANIFEST ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_ENABLED ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_GROUP_KEYS ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_INJECT_IOS_RELOADABLE_ROOT ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_INLINE_WRAP ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_INSTALLED_IDS ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_LAYOUT_KEYS ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_LITERAL_READS ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_MEMO_REINIT_ARM ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_MEMO_SLOTS ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_PROMOTE_REMEMBER_SAVEABLE ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_SIDECAR_BUILD_DIR ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_TYPED_SAVEABLE ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_TYPED_STATE ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+	public final fun getKEY_WRAP_CONTENT ()Lorg/jetbrains/kotlin/config/CompilerConfigurationKey;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/InterpreterPreCompilerPluginRegistrar : org/jetbrains/kotlin/compiler/plugin/CompilerPluginRegistrar {
+	public fun <init> ()V
+	public fun getPluginId ()Ljava/lang/String;
+	public fun getSupportsK2 ()Z
+	public fun registerExtensions (Lorg/jetbrains/kotlin/compiler/plugin/CompilerPluginRegistrar$ExtensionStorage;Lorg/jetbrains/kotlin/config/CompilerConfiguration;)V
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/InterpreterPreCompilerScaffoldKt {
+	public static final field INTERPRETER_PRE_COMPILER_PLUGIN_ID Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamManifestExtension : org/jetbrains/kotlin/backend/common/extensions/IrGenerationExtension {
+	public fun <init> (Ljava/io/File;Ljava/io/File;Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamProducer$MemoModel;ZZZZZZZZLjava/util/Set;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;)V
+	public synthetic fun <init> (Ljava/io/File;Ljava/io/File;Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamProducer$MemoModel;ZZZZZZZZLjava/util/Set;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun generate (Lorg/jetbrains/kotlin/ir/declarations/IrModuleFragment;Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;)V
+	public fun getPlatformIntrinsicExtension (Lorg/jetbrains/kotlin/backend/common/LoweringContext;)Lorg/jetbrains/kotlin/backend/common/extensions/IrIntrinsicExtension;
+	public fun getShouldAlsoBeAppliedInKaptStubGenerationMode ()Z
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamModel {
+	public fun <init> ([ILjava/util/List;I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConsts ()Ljava/util/List;
+	public final fun getOps ()[I
+	public final fun getValueParamCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamProducer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamProducer;
+	public final fun bodyToOpStream (Lorg/jetbrains/kotlin/ir/declarations/IrSimpleFunction;Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamProducer$MemoModel;ZZZZZZZLjava/util/Set;ZZ)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamModel;
+	public static synthetic fun bodyToOpStream$default (Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamProducer;Lorg/jetbrains/kotlin/ir/declarations/IrSimpleFunction;Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamProducer$MemoModel;ZZZZZZZLjava/util/Set;ZZILjava/lang/Object;)Lcom/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamModel;
+	public final fun funKeyFor (Lorg/jetbrains/kotlin/ir/declarations/IrSimpleFunction;)Ljava/lang/Integer;
+	public final fun isEligibleComposable (Lorg/jetbrains/kotlin/ir/declarations/IrSimpleFunction;)Z
+	public final fun stableKey (Lorg/jetbrains/kotlin/ir/declarations/IrSimpleFunction;)Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/OpStreamProducer$MemoModel {
+	public fun <init> (Z)V
+	public final fun getArm ()Z
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/RememberSaveablePromoteExtension : org/jetbrains/kotlin/backend/common/extensions/IrGenerationExtension {
+	public fun <init> (ZLorg/jetbrains/kotlin/cli/common/messages/MessageCollector;)V
+	public synthetic fun <init> (ZLorg/jetbrains/kotlin/cli/common/messages/MessageCollector;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun generate (Lorg/jetbrains/kotlin/ir/declarations/IrModuleFragment;Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;)V
+	public fun getPlatformIntrinsicExtension (Lorg/jetbrains/kotlin/backend/common/LoweringContext;)Lorg/jetbrains/kotlin/backend/common/extensions/IrIntrinsicExtension;
+	public fun getShouldAlsoBeAppliedInKaptStubGenerationMode ()Z
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/RememberSaveablePromoter : org/jetbrains/kotlin/ir/visitors/IrElementTransformerVoid {
+	public fun <init> (Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;ZLorg/jetbrains/kotlin/cli/common/messages/MessageCollector;)V
+	public synthetic fun <init> (Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;ZLorg/jetbrains/kotlin/cli/common/messages/MessageCollector;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun visitCall (Lorg/jetbrains/kotlin/ir/expressions/IrCall;)Lorg/jetbrains/kotlin/ir/expressions/IrExpression;
+	public fun visitFile (Lorg/jetbrains/kotlin/ir/declarations/IrFile;)Lorg/jetbrains/kotlin/ir/declarations/IrFile;
+	public fun visitModuleFragment (Lorg/jetbrains/kotlin/ir/declarations/IrModuleFragment;)Lorg/jetbrains/kotlin/ir/declarations/IrModuleFragment;
+	public fun visitSimpleFunction (Lorg/jetbrains/kotlin/ir/declarations/IrSimpleFunction;)Lorg/jetbrains/kotlin/ir/IrStatement;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/compiler/pre/RememberSaveableTypedStateExtension : org/jetbrains/kotlin/backend/common/extensions/IrGenerationExtension {
+	public fun <init> ()V
+	public fun generate (Lorg/jetbrains/kotlin/ir/declarations/IrModuleFragment;Lorg/jetbrains/kotlin/backend/common/extensions/IrPluginContext;)V
+	public fun getPlatformIntrinsicExtension (Lorg/jetbrains/kotlin/backend/common/LoweringContext;)Lorg/jetbrains/kotlin/backend/common/extensions/IrIntrinsicExtension;
+	public fun getShouldAlsoBeAppliedInKaptStubGenerationMode ()Z
+}
+

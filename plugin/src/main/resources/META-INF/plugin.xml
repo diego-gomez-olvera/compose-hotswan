@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Designed and developed by 2026 skydoves (Jaewoong Eum)
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<idea-plugin>
+    <id>com.skydoves.compose.hotswan</id>
+    <name>Compose HotSwan</name>
+    <vendor email="skydoves2@gmail.com" url="https://github.com/skydoves">skydoves</vendor>
+
+    <description>
+        Fast, reliable hot reload for Jetpack Compose. Edit your Jetpack Compose or resource files, save, and see changes on the device instantly.
+    </description>
+
+    <!-- <change-notes>, <description> and <vendor> are overwritten by `patchPluginXml` from
+         `plugin/build.gradle.kts`; edit them there. `ChangeNotesContractTest` pins the notes to
+         VERSION_NAME and fails if a <change-notes> element appears here. -->
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+    <!-- Optional: the IDE's Gradle plugin provides the Tooling API that reloads launch Gradle through.
+         When it is absent or disabled, `startGradleBuild` spawns ./gradlew instead. -->
+    <depends optional="true" config-file="hotswan-gradle-tooling.xml">com.intellij.gradle</depends>
+    <!-- No dependency on com.intellij.marketplace, not even an optional one. A hard dependency
+         stops the plugin loading wherever Marketplace is absent or disabled (common in air-gapped
+         and enterprise installs), and nothing here binds to it. -->
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Tool window with live progress panel -->
+        <toolWindow
+            id="HotSwan"
+            anchor="right"
+            factoryClass="com.skydoves.compose.hotswan.HotSwanToolWindowFactory"
+            icon="/icons/hotswan.svg"/>
+
+        <!-- Notification group -->
+        <notificationGroup id="Compose HotSwan" displayType="BALLOON"/>
+
+        <!-- The session's state, visible without the tool window -->
+        <statusBarWidgetFactory
+            id="HotSwanStatus"
+            implementation="com.skydoves.compose.hotswan.HotSwanStatusBarWidgetFactory"/>
+
+        <!-- Settings UI under Tools > Compose HotSwan -->
+        <projectConfigurable parentId="tools"
+                             instance="com.skydoves.compose.hotswan.HotSwanConfigurable"
+                             id="com.skydoves.compose.hotswan.settings"
+                             displayName="Compose HotSwan"
+                             nonDefaultProject="true"/>
+
+        <!-- Preview run gutter icon -->
+        <codeInsight.lineMarkerProvider
+            implementationClass="com.skydoves.compose.hotswan.preview.PreviewRunLineMarkerProvider"/>
+    </extensions>
+
+    <projectListeners>
+        <!-- The one-time "HotSwan is stopped" hint on a Kotlin save -->
+        <listener
+            class="com.skydoves.compose.hotswan.HotSwanIdleSaveHint"
+            topic="com.intellij.openapi.fileEditor.FileDocumentManagerListener"/>
+    </projectListeners>
+
+    <actions>
+        <action
+            id="com.skydoves.compose.hotswan.HotSwanAction"
+            class="com.skydoves.compose.hotswan.HotSwanAction"
+            text="Toggle HotSwan"
+            description="Start or stop Compose HotSwan hot reload session"
+            icon="/icons/hotswan.svg">
+            <add-to-group group-id="ToolbarRunGroup" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift F10"/>
+        </action>
+        <action
+            id="com.skydoves.compose.hotswan.IosBootAction"
+            class="com.skydoves.compose.hotswan.IosBootAction"
+            text="Boot iOS Simulator"
+            description="Boot the selected iOS simulator so a save has somewhere to land">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+        <action
+            id="com.skydoves.compose.hotswan.IosRelaunchAction"
+            class="com.skydoves.compose.hotswan.IosRelaunchAction"
+            text="Relaunch iOS App"
+            description="Terminate and relaunch the selected iOS simulator's app — re-arms the delta reload tier and resets the crash-containment budget">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+        <action
+            id="com.skydoves.compose.hotswan.HotReloadAction"
+            class="com.skydoves.compose.hotswan.HotReloadAction"
+            text="Hot Reload"
+            description="Recompile + push the changed module's interpreter bytecode to the running app (no JVMTI redefine)">
+            <add-to-group group-id="ToolbarRunGroup" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift F11"/>
+        </action>
+    </actions>
+</idea-plugin>

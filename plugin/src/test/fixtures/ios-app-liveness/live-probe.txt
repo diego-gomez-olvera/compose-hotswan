@@ -1,0 +1,3 @@
+closed : port=8601 image=image=0x8a74290@libinter connect=refused (21 ms) launchctl-lines=0
+running: port=8601 image=image=0xd834290@libinter connect=answers (27 ms) launchctl-lines=1
+closed : port=8601 image=image=0xd834290@libinter connect=refused (20 ms) launchctl-lines=0

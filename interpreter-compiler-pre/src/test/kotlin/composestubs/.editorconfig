@@ -1,0 +1,10 @@
+# Hand-written stand-ins for third-party Compose / AndroidX / platform declarations, grouped by the area
+# they stub (`<Area>Stubs.kt`) rather than by whichever single type a file happens to declare. ktlint's
+# `filename` rule would rename these files to `Offset.kt`, `UIViewController.kt`, and so on, which
+# makes the directory hard to navigate. Scoped to this directory, so nothing outside it loses the check.
+[*.kt]
+ktlint_standard_filename = disabled
+
+# `package platform.UIKit` is the Kotlin/Native package these files stub, and a stub must share the real
+# package name. ktlint disallows the capital, so the rule is off here too, with the same scope.
+ktlint_standard_package-name = disabled

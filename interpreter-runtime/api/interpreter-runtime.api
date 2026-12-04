@@ -1,0 +1,28 @@
+public final class com/skydoves/compose/hotswan/interpreter/runtime/HotSwanRoot {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/interpreter/runtime/HotSwanRoot;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/HotSwanRootKt {
+	public static final fun installInterpreterBaseline (Landroid/app/Application;)V
+	public static final fun setContentInterpreted (Landroidx/activity/ComponentActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/HotSwanSelfBootstrap {
+	public static final fun selfBootstrapFromProcess ()V
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/HotSwanTypedStateKt {
+	public static final fun hotswanStateInput (I)Ljava/lang/Object;
+	public static final fun hotswanStateKey (IILandroidx/compose/runtime/Composer;I)Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/interpreter/runtime/HotSwanV2Initializer : androidx/startup/Initializer {
+	public static final field $stable I
+	public static final field DEFAULT_BUFFER_BYTES I
+	public fun <init> ()V
+	public synthetic fun create (Landroid/content/Context;)Ljava/lang/Object;
+	public fun create (Landroid/content/Context;)V
+	public fun dependencies ()Ljava/util/List;
+}
+

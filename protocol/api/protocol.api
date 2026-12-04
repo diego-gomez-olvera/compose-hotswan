@@ -1,0 +1,1214 @@
+public final class com/skydoves/compose/hotswan/protocol/BaselineFileName {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/BaselineFileName;
+	public static final field MAX_BYTES I
+	public static final field SUFFIX Ljava/lang/String;
+	public final fun internalNameOf (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Ljava/lang/String;
+	public final fun internalNameOrNull (Ljava/lang/String;)Ljava/lang/String;
+	public final fun isEntry (Ljava/lang/String;)Z
+	public final fun isHashed (Ljava/lang/String;)Z
+	public final fun of (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/ClassCodeDigest {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/ClassCodeDigest;
+	public final fun of ([B)Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$BatchEndData {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$BatchEndData$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;ILjava/util/List;Z)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;ILjava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Z
+	public final fun copy (Ljava/util/List;Ljava/util/List;ILjava/util/List;Z)Lcom/skydoves/compose/hotswan/protocol/Messages$BatchEndData;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$BatchEndData;Ljava/util/List;Ljava/util/List;ILjava/util/List;ZILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$BatchEndData;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRemappingNewKeys ()Ljava/util/List;
+	public final fun getRemappingOldKeys ()Ljava/util/List;
+	public final fun getStructuralGroupKeys ()Ljava/util/List;
+	public final fun getTwoPhaseMode ()I
+	public fun hashCode ()I
+	public final fun isReorderOnly ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$BatchEndData$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$BatchEndData$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$BatchEndData;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$BatchEndData;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$BatchEndData$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$Heartbeat {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$Heartbeat$Companion;
+	public fun <init> ()V
+	public fun <init> (JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/skydoves/compose/hotswan/protocol/Messages$Heartbeat;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$Heartbeat;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$Heartbeat;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHotswanVersion ()Ljava/lang/String;
+	public final fun getPackageName ()Ljava/lang/String;
+	public final fun getSessionId ()Ljava/lang/String;
+	public final fun getTimestamp ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$Heartbeat$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$Heartbeat$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$Heartbeat;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$Heartbeat;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$Heartbeat$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery;Ljava/util/Map;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDigests ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$HeldClassReply {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassReply$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassReply;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassReply;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassReply;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeld ()Ljava/util/List;
+	public final fun getSessionId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$HeldClassReply$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassReply$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassReply;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassReply;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$HeldClassReply$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InputActionRequest {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionRequest$Companion;
+	public fun <init> (ILjava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (ILjava/lang/String;Ljava/util/Map;)Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionRequest;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionRequest;ILjava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAction ()Ljava/lang/String;
+	public final fun getArgs ()Ljava/util/Map;
+	public final fun getNodeId ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$InputActionRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InputActionRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InputActionResponse {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionResponse$Companion;
+	public fun <init> (ZLjava/lang/String;)V
+	public synthetic fun <init> (ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ZLjava/lang/String;)Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionResponse;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionResponse;ZLjava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public final fun getSuccess ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$InputActionResponse$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionResponse$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionResponse;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionResponse;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InputActionResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InspectorData {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorData$Companion;
+	public fun <init> (IILjava/util/List;J)V
+	public synthetic fun <init> (IILjava/util/List;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()J
+	public final fun copy (IILjava/util/List;J)Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorData;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorData;IILjava/util/List;JILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorData;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCompositionCount ()I
+	public final fun getNodes ()Ljava/util/List;
+	public final fun getTimestamp ()J
+	public final fun getTotalGroups ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$InspectorData$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorData$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorData;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorData;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InspectorData$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InspectorTreeNode {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorTreeNode$Companion;
+	public fun <init> (IIIILjava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (IIIILjava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Z
+	public final fun copy (IIIILjava/lang/String;Ljava/lang/String;Z)Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorTreeNode;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorTreeNode;IIIILjava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorTreeNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGroupIndex ()I
+	public final fun getKey ()I
+	public final fun getName ()Ljava/lang/String;
+	public final fun getParentIndex ()I
+	public final fun getRecomposed ()Z
+	public final fun getSize ()I
+	public final fun getSourceInfo ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$InspectorTreeNode$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorTreeNode$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorTreeNode;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorTreeNode;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InspectorTreeNode$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Set;Ljava/util/List;Ljava/util/Set;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Set;Ljava/util/List;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Ljava/util/Set;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Set;Ljava/util/List;Ljava/util/Set;)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Set;Ljava/util/List;Ljava/util/Set;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBuildId ()Ljava/lang/String;
+	public final fun getChangedGroupKeys ()Ljava/util/List;
+	public final fun getCompilerPluginVersion ()Ljava/lang/String;
+	public final fun getInterpClasses ()Ljava/util/Map;
+	public final fun getRemovedClasses ()Ljava/util/Set;
+	public final fun getRoutedToArt ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Companion;
+	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public static final synthetic fun write$Self (Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Failed : com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Failed$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Failed;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Failed;Ljava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Failed$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Failed$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Failed;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Failed;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Failed$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Ok : com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Ok$Companion;
+	public fun <init> (ILjava/util/List;Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;JLjava/util/List;Ljava/util/List;IILjava/lang/String;)V
+	public synthetic fun <init> (ILjava/util/List;Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;JLjava/util/List;Ljava/util/List;IILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component10 ()J
+	public final fun component11 ()Ljava/util/List;
+	public final fun component12 ()Ljava/util/List;
+	public final fun component13 ()I
+	public final fun component14 ()I
+	public final fun component15 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (ILjava/util/List;Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;JLjava/util/List;Ljava/util/List;IILjava/lang/String;)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Ok;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Ok;ILjava/util/List;Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;JLjava/util/List;Ljava/util/List;IILjava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Ok;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAppliedCount ()I
+	public final fun getBodyChangedKeyCount ()I
+	public final fun getImageId ()Ljava/lang/String;
+	public final fun getInvalidation ()Ljava/lang/String;
+	public final fun getKeylessBodyChangedCount ()I
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getProcessSessionId ()Ljava/lang/String;
+	public final fun getReconciledMethods ()Ljava/util/List;
+	public final fun getRefusedClasses ()Ljava/util/List;
+	public final fun getReloadGeneration ()J
+	public final fun getReloadedCount ()I
+	public final fun getRememberReinitCount ()I
+	public final fun getSkippedRClasses ()Ljava/util/List;
+	public final fun getStaticInitChangedCount ()I
+	public final fun getStructuralKeyCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Ok$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Ok$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Ok;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Ok;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$Ok$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$RestartRequired : com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$RestartRequired$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$RestartRequired;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$RestartRequired;Ljava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$RestartRequired;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$RestartRequired$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$RestartRequired$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$RestartRequired;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$RestartRequired;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse$RestartRequired$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;Ljava/util/Map;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/Map;Ljava/util/Map;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/util/Map;Ljava/util/Map;Ljava/util/List;)Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData;Ljava/util/Map;Ljava/util/Map;Ljava/util/List;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAffectedGroupKeys ()Ljava/util/List;
+	public final fun getPatches ()Ljava/util/Map;
+	public final fun getTypes ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$LiteralPatchResponse {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchResponse$Companion;
+	public fun <init> (ZILjava/lang/String;J)V
+	public synthetic fun <init> (ZILjava/lang/String;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()J
+	public final fun copy (ZILjava/lang/String;J)Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchResponse;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchResponse;ZILjava/lang/String;JILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getOk ()Z
+	public final fun getPatched ()I
+	public final fun getReloadGeneration ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$LiteralPatchResponse$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchResponse$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchResponse;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchResponse;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$LiteralPatchResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadRequest {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBuildId ()Ljava/lang/String;
+	public final fun getExpectedImageId ()Ljava/lang/String;
+	public final fun getPluginVersion ()Ljava/lang/String;
+	public final fun getStreams ()Ljava/util/Map;
+	public final fun getWireProtocolVersion ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse {
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse$Failed : com/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse$Failed;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse$Failed;Ljava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse$Ok : com/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse {
+	public fun <init> (ILjava/util/List;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Integer;)V
+	public synthetic fun <init> (ILjava/util/List;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun component5 ()Ljava/lang/Integer;
+	public final fun copy (ILjava/util/List;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Integer;)Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse$Ok;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse$Ok;ILjava/util/List;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Integer;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse$Ok;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getImageId ()Ljava/lang/String;
+	public final fun getInstalledCount ()I
+	public final fun getRejectedFunKeys ()Ljava/util/List;
+	public final fun getRejectionReasons ()Ljava/util/Map;
+	public final fun getWireProtocolVersion ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse$RestartRequired : com/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse$RestartRequired;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse$RestartRequired;Ljava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse$RestartRequired;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$PostReloadStatus {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$PostReloadStatus$Companion;
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public synthetic fun <init> (ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/skydoves/compose/hotswan/protocol/Messages$PostReloadStatus;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$PostReloadStatus;ZILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$PostReloadStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNeedsFullRebuild ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$PostReloadStatus$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$PostReloadStatus$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$PostReloadStatus;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$PostReloadStatus;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$PostReloadStatus$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$ReloadConfirm {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirm$Companion;
+	public fun <init> ()V
+	public fun <init> (JZZJILjava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)V
+	public synthetic fun <init> (JZZJILjava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component10 ()I
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()J
+	public final fun component5 ()I
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()I
+	public final fun copy (JZZJILjava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirm;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirm;JZZJILjava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirm;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCaughtCount ()I
+	public final fun getFirstErrorClass ()Ljava/lang/String;
+	public final fun getFirstErrorMessage ()Ljava/lang/String;
+	public final fun getGeneration ()J
+	public final fun getInvalidationError ()Ljava/lang/String;
+	public final fun getLiteralKeysObserved ()I
+	public final fun getLiteralKeysPatched ()I
+	public final fun getRecomposerIdle ()Z
+	public final fun getRestartReason ()Ljava/lang/String;
+	public final fun getSettleMs ()J
+	public final fun getSettled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$ReloadConfirm$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirm$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirm;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirm;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$ReloadConfirm$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$ReloadConfirmRequest {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirmRequest$Companion;
+	public fun <init> ()V
+	public fun <init> (JJ)V
+	public synthetic fun <init> (JJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()J
+	public final fun copy (JJ)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirmRequest;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirmRequest;JJILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirmRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGeneration ()J
+	public final fun getWaitMs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$ReloadConfirmRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirmRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirmRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirmRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$ReloadConfirmRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$ReloadRequest {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadRequest$Companion;
+	public fun <init> ([BLjava/lang/String;Ljava/util/List;Ljava/util/List;Z)V
+	public synthetic fun <init> ([BLjava/lang/String;Ljava/util/List;Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()[B
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Z
+	public final fun copy ([BLjava/lang/String;Ljava/util/List;Ljava/util/List;Z)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadRequest;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadRequest;[BLjava/lang/String;Ljava/util/List;Ljava/util/List;ZILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getClassNames ()Ljava/util/List;
+	public final fun getDexBytes ()[B
+	public final fun getDexBytesBase64 ()Ljava/lang/String;
+	public final fun getGroupKeys ()Ljava/util/List;
+	public final fun getUseStructuralRedefine ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$ReloadRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$ReloadRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$ReloadResponse {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadResponse$Companion;
+	public fun <init> (ZILjava/lang/String;)V
+	public synthetic fun <init> (ZILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ZILjava/lang/String;)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadResponse;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadResponse;ZILjava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public final fun getReloadedCount ()I
+	public final fun getSuccess ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$ReloadResponse$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadResponse$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadResponse;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadResponse;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$ReloadResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$ResourceReloadRequest {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadRequest$Companion;
+	public fun <init> (Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun copy (Ljava/lang/String;I)Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadRequest;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadRequest;Ljava/lang/String;IILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResourceApkBase64 ()Ljava/lang/String;
+	public final fun getSizeBytes ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$ResourceReloadRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$ResourceReloadRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$ResourceReloadResponse {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadResponse$Companion;
+	public fun <init> (ZLjava/lang/String;)V
+	public synthetic fun <init> (ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ZLjava/lang/String;)Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadResponse;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadResponse;ZLjava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public final fun getSuccess ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$ResourceReloadResponse$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadResponse$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadResponse;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadResponse;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$ResourceReloadResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeData {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeData$Companion;
+	public fun <init> (ILjava/util/List;J)V
+	public synthetic fun <init> (ILjava/util/List;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()J
+	public final fun copy (ILjava/util/List;J)Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeData;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeData;ILjava/util/List;JILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeData;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNodeCount ()I
+	public final fun getNodes ()Ljava/util/List;
+	public final fun getTimestamp ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeData$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeData$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeData;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeData;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeData$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeNode {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeNode$Companion;
+	public fun <init> (IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/List;
+	public final fun copy (IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeNode;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeNode;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActions ()Ljava/util/List;
+	public final fun getBounds ()Ljava/util/List;
+	public final fun getContentDescription ()Ljava/lang/String;
+	public final fun getId ()I
+	public final fun getParentId ()I
+	public final fun getRole ()Ljava/lang/String;
+	public final fun getTestTag ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeNode$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeNode$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeNode;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeNode;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeNode$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class com/skydoves/compose/hotswan/protocol/Messages$SerializedConst {
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SerializedConst$BoolConst : com/skydoves/compose/hotswan/protocol/Messages$SerializedConst {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$BoolConst;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$BoolConst;ZILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$BoolConst;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SerializedConst$DoubleConst : com/skydoves/compose/hotswan/protocol/Messages$SerializedConst {
+	public fun <init> (D)V
+	public final fun component1 ()D
+	public final fun copy (D)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$DoubleConst;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$DoubleConst;DILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$DoubleConst;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SerializedConst$FloatConst : com/skydoves/compose/hotswan/protocol/Messages$SerializedConst {
+	public fun <init> (F)V
+	public final fun component1 ()F
+	public final fun copy (F)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$FloatConst;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$FloatConst;FILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$FloatConst;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SerializedConst$IntConst : com/skydoves/compose/hotswan/protocol/Messages$SerializedConst {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$IntConst;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$IntConst;IILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$IntConst;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SerializedConst$LongConst : com/skydoves/compose/hotswan/protocol/Messages$SerializedConst {
+	public fun <init> (J)V
+	public final fun component1 ()J
+	public final fun copy (J)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$LongConst;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$LongConst;JILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$LongConst;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SerializedConst$NestedConst : com/skydoves/compose/hotswan/protocol/Messages$SerializedConst {
+	public fun <init> (Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedOpStream;)V
+	public final fun component1 ()Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedOpStream;
+	public final fun copy (Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedOpStream;)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$NestedConst;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$NestedConst;Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedOpStream;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$NestedConst;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStream ()Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedOpStream;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SerializedConst$StringConst : com/skydoves/compose/hotswan/protocol/Messages$SerializedConst {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$StringConst;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$StringConst;Ljava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$StringConst;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SerializedConst$ValueClassConst : com/skydoves/compose/hotswan/protocol/Messages$SerializedConst {
+	public fun <init> (IJ)V
+	public final fun component1 ()I
+	public final fun component2 ()J
+	public final fun copy (IJ)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$ValueClassConst;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$ValueClassConst;IJILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$SerializedConst$ValueClassConst;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBits ()J
+	public final fun getKind ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$SerializedOpStream {
+	public fun <init> ([ILjava/util/List;I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConsts ()Ljava/util/List;
+	public final fun getOps ()[I
+	public final fun getValueParamCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$StatsClassEntry {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$StatsClassEntry$Companion;
+	public fun <init> (Ljava/lang/String;J)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun copy (Ljava/lang/String;J)Lcom/skydoves/compose/hotswan/protocol/Messages$StatsClassEntry;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$StatsClassEntry;Ljava/lang/String;JILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$StatsClassEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getClassName ()Ljava/lang/String;
+	public final fun getCount ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$StatsClassEntry$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$StatsClassEntry$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$StatsClassEntry;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$StatsClassEntry;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$StatsClassEntry$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$StatsResponse {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$StatsResponse$Companion;
+	public fun <init> (JILjava/util/List;)V
+	public synthetic fun <init> (JILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (JILjava/util/List;)Lcom/skydoves/compose/hotswan/protocol/Messages$StatsResponse;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$StatsResponse;JILjava/util/List;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$StatsResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTopN ()Ljava/util/List;
+	public final fun getTotal ()J
+	public final fun getTracked ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$StatsResponse$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$StatsResponse$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$StatsResponse;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$StatsResponse;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$StatsResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$VersionResponse {
+	public static final field Companion Lcom/skydoves/compose/hotswan/protocol/Messages$VersionResponse$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/skydoves/compose/hotswan/protocol/Messages$VersionResponse;
+	public static synthetic fun copy$default (Lcom/skydoves/compose/hotswan/protocol/Messages$VersionResponse;Ljava/lang/String;ILjava/lang/Object;)Lcom/skydoves/compose/hotswan/protocol/Messages$VersionResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/skydoves/compose/hotswan/protocol/Messages$VersionResponse$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Messages$VersionResponse$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/skydoves/compose/hotswan/protocol/Messages$VersionResponse;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/skydoves/compose/hotswan/protocol/Messages$VersionResponse;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Messages$VersionResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/OpStreamCodec {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/OpStreamCodec;
+	public static final field OK_EXT_TAG_V1 I
+	public static final field REQ_EXT_TAG_V1 I
+	public final fun decodeRequestPayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadRequest;
+	public final fun decodeResponsePayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse;
+	public final fun encodeRequestPayload (Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadRequest;)[B
+	public final fun encodeResponsePayload (Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse;)[B
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Protocol {
+	public static final field ANDROID_LOCAL_FORWARD_BASE I
+	public static final field DEFAULT_DESKTOP_PORT I
+	public static final field DEFAULT_INTERPRETER_PORT I
+	public static final field FRAME_TYPE_BATCH_BEGIN B
+	public static final field FRAME_TYPE_BATCH_END B
+	public static final field FRAME_TYPE_HEARTBEAT B
+	public static final field FRAME_TYPE_HELD_CLASS_QUERY B
+	public static final field FRAME_TYPE_HELD_CLASS_REPLY B
+	public static final field FRAME_TYPE_INPUT_ACTION_REQUEST B
+	public static final field FRAME_TYPE_INPUT_ACTION_RESPONSE B
+	public static final field FRAME_TYPE_INSPECTOR_DATA B
+	public static final field FRAME_TYPE_INSPECTOR_REQUEST B
+	public static final field FRAME_TYPE_INTERPRETER_RELOAD_REQUEST B
+	public static final field FRAME_TYPE_INTERPRETER_RELOAD_RESPONSE B
+	public static final field FRAME_TYPE_IOS_RELOAD_HEALTH_REQUEST B
+	public static final field FRAME_TYPE_IOS_RELOAD_HEALTH_RESPONSE B
+	public static final field FRAME_TYPE_IOS_UNINSTALL_REQUEST B
+	public static final field FRAME_TYPE_IOS_UNINSTALL_RESPONSE B
+	public static final field FRAME_TYPE_LITERAL_PATCH B
+	public static final field FRAME_TYPE_LITERAL_PATCH_RESPONSE B
+	public static final field FRAME_TYPE_OPSTREAM_RELOAD_REQUEST B
+	public static final field FRAME_TYPE_OPSTREAM_RELOAD_RESPONSE B
+	public static final field FRAME_TYPE_POST_RELOAD_CHECK B
+	public static final field FRAME_TYPE_POST_RELOAD_STATUS B
+	public static final field FRAME_TYPE_RELOAD_CONFIRM_REQUEST B
+	public static final field FRAME_TYPE_RELOAD_CONFIRM_RESPONSE B
+	public static final field FRAME_TYPE_RELOAD_HEALTH_REQUEST B
+	public static final field FRAME_TYPE_RELOAD_HEALTH_RESPONSE B
+	public static final field FRAME_TYPE_RELOAD_REQUEST B
+	public static final field FRAME_TYPE_RELOAD_RESPONSE B
+	public static final field FRAME_TYPE_RESOURCE_RELOAD_REQUEST B
+	public static final field FRAME_TYPE_RESOURCE_RELOAD_RESPONSE B
+	public static final field FRAME_TYPE_SEMANTICS_DATA B
+	public static final field FRAME_TYPE_SEMANTICS_REQUEST B
+	public static final field FRAME_TYPE_SHUTDOWN B
+	public static final field FRAME_TYPE_STATS_REQUEST B
+	public static final field FRAME_TYPE_STATS_RESPONSE B
+	public static final field FRAME_TYPE_VERSION_REQUEST B
+	public static final field FRAME_TYPE_VERSION_RESPONSE B
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Protocol;
+	public static final field WIRE_PROTOCOL_VERSION I
+	public final fun androidLocalForwardPort (II)I
+	public static synthetic fun androidLocalForwardPort$default (Lcom/skydoves/compose/hotswan/protocol/Protocol;IIILjava/lang/Object;)I
+	public final fun decodeBatchEnd ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$BatchEndData;
+	public final fun decodeClassBytes (Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest;)Lcom/skydoves/compose/hotswan/protocol/Protocol$DecodedInterpreterReloadRequest;
+	public final fun decodeHeartbeat ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$Heartbeat;
+	public final fun decodeHeldClassQuery ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery;
+	public final fun decodeHeldClassQueryFromPayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery;
+	public final fun decodeHeldClassReply ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassReply;
+	public final fun decodeHeldClassReplyFromPayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassReply;
+	public final fun decodeInputAction ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionRequest;
+	public final fun decodeInputActionPayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionRequest;
+	public final fun decodeInputActionResponse ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionResponse;
+	public final fun decodeInspectorData ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorData;
+	public final fun decodeInterpreterReloadRequest ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest;
+	public final fun decodeInterpreterReloadRequestFromPayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest;
+	public final fun decodeInterpreterReloadResponse ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse;
+	public final fun decodeInterpreterReloadResponseFromPayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse;
+	public final fun decodeLiteralPatch ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData;
+	public final fun decodeLiteralPatchFromPayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData;
+	public final fun decodeLiteralPatchResponse ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchResponse;
+	public final fun decodeOpStreamReloadRequest ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadRequest;
+	public final fun decodeOpStreamReloadRequestFromPayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadRequest;
+	public final fun decodeOpStreamReloadResponse ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse;
+	public final fun decodeOpStreamReloadResponseFromPayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse;
+	public final fun decodePostReloadStatus ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$PostReloadStatus;
+	public final fun decodeReloadConfirmFromPayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirm;
+	public final fun decodeReloadConfirmRequestFromPayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirmRequest;
+	public final fun decodeReloadRequest ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadRequest;
+	public final fun decodeReloadResponse ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadResponse;
+	public final fun decodeResourceReloadRequest ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadRequest;
+	public final fun decodeResourceReloadResponse ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadResponse;
+	public final fun decodeSemanticsData ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeData;
+	public final fun decodeStatsResponse ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$StatsResponse;
+	public final fun decodeStatsResponseFromPayload ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$StatsResponse;
+	public final fun decodeVersionResponse ([B)Lcom/skydoves/compose/hotswan/protocol/Messages$VersionResponse;
+	public final fun encodeBatchBegin ()[B
+	public final fun encodeBatchEnd (Lcom/skydoves/compose/hotswan/protocol/Messages$BatchEndData;)[B
+	public static synthetic fun encodeBatchEnd$default (Lcom/skydoves/compose/hotswan/protocol/Protocol;Lcom/skydoves/compose/hotswan/protocol/Messages$BatchEndData;ILjava/lang/Object;)[B
+	public final fun encodeHeartbeat (Lcom/skydoves/compose/hotswan/protocol/Messages$Heartbeat;)[B
+	public static synthetic fun encodeHeartbeat$default (Lcom/skydoves/compose/hotswan/protocol/Protocol;Lcom/skydoves/compose/hotswan/protocol/Messages$Heartbeat;ILjava/lang/Object;)[B
+	public final fun encodeHeldClassQuery (Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassQuery;)[B
+	public final fun encodeHeldClassReply (Lcom/skydoves/compose/hotswan/protocol/Messages$HeldClassReply;)[B
+	public final fun encodeInputAction (Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionRequest;)[B
+	public final fun encodeInputActionResponse (Lcom/skydoves/compose/hotswan/protocol/Messages$InputActionResponse;)[B
+	public final fun encodeInputActionResponseRaw ([B)[B
+	public final fun encodeInspectorData (Lcom/skydoves/compose/hotswan/protocol/Messages$InspectorData;)[B
+	public final fun encodeInspectorRequest ()[B
+	public final fun encodeInterpreterReloadRequest (Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadRequest;)[B
+	public final fun encodeInterpreterReloadResponse (Lcom/skydoves/compose/hotswan/protocol/Messages$InterpreterReloadResponse;)[B
+	public final fun encodeLiteralPatch (Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchData;)[B
+	public final fun encodeLiteralPatchResponse (Lcom/skydoves/compose/hotswan/protocol/Messages$LiteralPatchResponse;)[B
+	public final fun encodeOpStreamReloadRequest (Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadRequest;)[B
+	public final fun encodeOpStreamReloadResponse (Lcom/skydoves/compose/hotswan/protocol/Messages$OpStreamReloadResponse;)[B
+	public final fun encodePostReloadCheck ()[B
+	public final fun encodePostReloadStatus (Lcom/skydoves/compose/hotswan/protocol/Messages$PostReloadStatus;)[B
+	public final fun encodeReloadConfirmRequest (Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirmRequest;)[B
+	public final fun encodeReloadConfirmResponse (Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadConfirm;)[B
+	public final fun encodeReloadHealthResponseRaw ([B)[B
+	public final fun encodeReloadRequest (Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadRequest;)[B
+	public final fun encodeReloadResponse (Lcom/skydoves/compose/hotswan/protocol/Messages$ReloadResponse;)[B
+	public final fun encodeResourceReloadRequest (Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadRequest;)[B
+	public final fun encodeResourceReloadResponse (Lcom/skydoves/compose/hotswan/protocol/Messages$ResourceReloadResponse;)[B
+	public final fun encodeSemanticsData (Lcom/skydoves/compose/hotswan/protocol/Messages$SemanticsTreeData;)[B
+	public final fun encodeSemanticsDataRaw ([B)[B
+	public final fun encodeSemanticsRequest ()[B
+	public final fun encodeStatsRequest ()[B
+	public final fun encodeStatsResponse (Lcom/skydoves/compose/hotswan/protocol/Messages$StatsResponse;)[B
+	public final fun encodeStatsResponseRaw ([B)[B
+	public final fun encodeVersionRequest ()[B
+	public final fun encodeVersionResponse (Lcom/skydoves/compose/hotswan/protocol/Messages$VersionResponse;)[B
+	public final fun readInterpreterReloadRequest (Ljava/io/InputStream;I)Lcom/skydoves/compose/hotswan/protocol/Protocol$DecodedInterpreterReloadRequest;
+	public final fun wireProtocolDiagnosis (Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun wireProtocolDiagnosis$default (Lcom/skydoves/compose/hotswan/protocol/Protocol;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Protocol$DecodedInterpreterReloadRequest {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Set;Ljava/util/List;Ljava/util/Set;)V
+	public final fun getBuildId ()Ljava/lang/String;
+	public final fun getChangedGroupKeys ()Ljava/util/List;
+	public final fun getCompilerPluginVersion ()Ljava/lang/String;
+	public final fun getInterpClasses ()Ljava/util/Map;
+	public final fun getRemovedClasses ()Ljava/util/Set;
+	public final fun getRoutedToArt ()Ljava/util/Set;
+}
+
+public final class com/skydoves/compose/hotswan/protocol/Version {
+	public static final field INSTANCE Lcom/skydoves/compose/hotswan/protocol/Version;
+	public static final field LIBRARY_VERSION Ljava/lang/String;
+}
+

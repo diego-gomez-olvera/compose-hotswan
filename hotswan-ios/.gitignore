@@ -1,0 +1,8 @@
+# Build outputs for the standalone iOS library build. The root .gitignore already covers build/ and
+# .gradle/.
+**/run/
+**/DerivedData/
+**/Frameworks/*.framework/
+**/*.framework/
+**/xcuserdata/
+*.log

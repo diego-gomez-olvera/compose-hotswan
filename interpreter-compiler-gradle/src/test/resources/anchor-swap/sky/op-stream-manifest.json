@@ -1,0 +1,3484 @@
+{
+  "schemaVersion": 4,
+  "reloadableDecls": [
+    {
+      "key": "com.example.app.generated.resources.allDrawableResources",
+      "fp": "760260d6a1c62f66efbb263261831dd92e85b185099c4b0978cbc8f2b04ca33e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/iosSimulatorArm64MainResourceCollectors/com/example/app/generated/resources/ActualResourceCollectors.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.allStringResources",
+      "fp": "c5f325ee4feecabcfcf5bb673cfc00b7ff4eeb4e1095602b9d48fcc232361106",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/iosSimulatorArm64MainResourceCollectors/com/example/app/generated/resources/ActualResourceCollectors.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.allStringArrayResources",
+      "fp": "6b1335e52b3f4dd79ab67d7638700d881ba911c112ec323f428a14b2b32c8494",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/iosSimulatorArm64MainResourceCollectors/com/example/app/generated/resources/ActualResourceCollectors.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.allPluralStringResources",
+      "fp": "7b51bde1fa35e794976efb1269854a8446e116b8778b9bbaaa007eaae2db489f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/iosSimulatorArm64MainResourceCollectors/com/example/app/generated/resources/ActualResourceCollectors.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.allFontResources",
+      "fp": "51bcb69a1973f6f7a4a26e024387873ffa41912fda4da2253ba3f9f757b5104f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/iosSimulatorArm64MainResourceCollectors/com/example/app/generated/resources/ActualResourceCollectors.kt"
+    },
+    {
+      "key": "com.example.app.IOSLocalNotificationService",
+      "fp": "c81e790df0c5e314af280cc271db0762abc22a8e3bb1a072a21cd73ea031f110",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/IOSLocalNotificationService.kt"
+    },
+    {
+      "key": "com.example.app.handleNotificationResponse(platform.UserNotifications.UNNotificationResponse)",
+      "fp": "d64ec1497673bfee015bd54307d39899b52480121a9cc36a6aeecc46a8cc7995",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/IOSNotifications.kt"
+    },
+    {
+      "key": "com.example.app.handleRemoteNotification(kotlin.collections.Map)",
+      "fp": "77afabf492f02d06242d8b2e877632c17a70bb59032c12bb92226a1104d355f1",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/IOSNotifications.kt"
+    },
+    {
+      "key": "com.example.app.rememberMapHandler()",
+      "fp": "bd05e55a8bb05d984cc0199515188be9dc69a491cb8b3cea05ec3daef8262217",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/MapHandler.ios.kt"
+    },
+    {
+      "key": "com.example.app.IosMapHandler",
+      "fp": "6425c430bd2852d21328bb39f27f2c1fec75c2773b3bf3076804d6019ec79f39",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/MapHandler.ios.kt"
+    },
+    {
+      "key": "com.example.app.getPlatformId()",
+      "fp": "71a0840ce0750e20044de3addebc277b473e29c712670204eef5635c7155334b",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/Platform.ios.kt"
+    },
+    {
+      "key": "com.example.app.ScrollToTopHandler(androidx.compose.foundation.ScrollState)",
+      "fp": "42dcc01b58f63c7fca7e3032cc42c3d1f472f2b19a4458a588d6d320cd8c0594",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/ScrollToTopHandler.kt"
+    },
+    {
+      "key": "com.example.app.ScrollToTopHandler(androidx.compose.foundation.lazy.LazyListState)",
+      "fp": "eb5fa2272513e0fdf549f0329a11bee2b3f024f7ba7ea56ddebe008dd361821a",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/ScrollToTopHandler.kt"
+    },
+    {
+      "key": "com.example.app.ScrollToTopHandler(androidx.compose.foundation.lazy.grid.LazyGridState)",
+      "fp": "63bdeb202b6e115abcd8e2a1e3013bb329f789f78e744ff29378c109148a638c",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/ScrollToTopHandler.kt"
+    },
+    {
+      "key": "com.example.app.createDelegate(kotlin.Function0)",
+      "fp": "44e967cbd821279240e8ae93280c3f29c919d04d580da5dbd9c4f7c6cd614661",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/ScrollToTopHandler.kt"
+    },
+    {
+      "key": "com.example.app.UIScrollView(platform.UIKit.UIScrollViewDelegateProtocol)",
+      "fp": "745f63cf3b21fd0d8e281aa71e54cd1564208c3201d92352e42dd11393ab1f2c",
+      "covered": true,
+      "sigFp": "3c0e9c1e75c8f8a11c0d84f5226283fa821494004144541c83c18b783b4979c4",
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/ScrollToTopHandler.kt"
+    },
+    {
+      "key": "com.example.app.di.IosAppGraph",
+      "fp": "0b863345029e2ca281480aa27dfafb613f6f07786aae3381dd6cf31872f33947",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/di/IosAppGraph.kt"
+    },
+    {
+      "key": "com.example.app.hotswandemo.HotSwanDemoLabel(kotlin.String,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.TextUnit,androidx.compose.ui.unit.Dp)",
+      "fp": "746d5b187fd96aaf46b6bddbbc5a89b6371b7d436c0dd2787b02aa0e757131e4",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/hotswandemo/HotSwanDemo.kt"
+    },
+    {
+      "key": "com.example.app.hotswandemo.registerHotSwanDemoExits()",
+      "fp": "c50d5da6714e8f77e9d95373f3b1d52367a85c0bb32dae0e0189391347a3d58a",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/hotswandemo/HotSwanDemo.kt"
+    },
+    {
+      "key": "com.example.app.hotswandemo.HotSwanDemoScreen(kotlin.String)",
+      "fp": "23a1a6e408a2f6c8544e2b42601c1032da8bae182c83976830d6f1af17fcd175",
+      "covered": true,
+      "sigFp": "a07cbbefb2692f10c212efa8702ee7115df59570010abae804c752382773ee3c",
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/hotswandemo/HotSwanDemo.kt"
+    },
+    {
+      "key": "com.example.app.initApp()",
+      "fp": "70fa3ec198c6b8c905b41b982550b361843299ce37f8e5530176d5e112e48d12",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/main.ios.kt"
+    },
+    {
+      "key": "com.example.app.IOSLogger",
+      "fp": "4850516d8d7fdee795cce782da25d2e0887950a8a7b7f959a4bf8fe7bf449c2c",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/main.ios.kt"
+    },
+    {
+      "key": "com.example.app.appGraph",
+      "fp": "936d29ebeab1b36b50afb75b12543edcbe3231f6003f94b0057b5446e5535429",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/main.ios.kt"
+    },
+    {
+      "key": "com.example.app.MainViewController()",
+      "fp": "837e9f3aeca1e609e0906af07591973641e31f37cec07040cdb1577603bdc549",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/main.ios.kt"
+    },
+    {
+      "key": "com.example.app.utils.getStoreUrl()",
+      "fp": "66d381ea00babd5dd1410d03ea82f491d2d02f21896b9354a990b7ee82e01b98",
+      "covered": false,
+      "source": "app/shared/src/iosMain/kotlin/com/example/app/utils/StoreUrl.ios.kt"
+    },
+    {
+      "key": "com.example.app.storage.OkioAssetStorage",
+      "fp": "f9b2477172b8cd191007fb8839eb892dbaedc528ae785b4969e91626bd50da8c",
+      "covered": false,
+      "source": "app/shared/src/nonWebMain/kotlin/com/example/app/storage/OkioAssetStorage.kt"
+    },
+    {
+      "key": "com.example.app.screens.Svg",
+      "fp": "e8dc1cd1523ac3fc613689bb38741ed8d08bb9eecaf107e13e2425c24a5c00dd",
+      "covered": false,
+      "source": "app/shared/src/nonAndroidMain/kotlin/Svg.nonAndroid.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.MD",
+      "fp": "caf7269525fa3fb0e25191a605b8fd7c0dd135b8ffc841e96f3415664946b9ce",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_down_16",
+      "fp": "61d3d36c233dfa5baaab78a75a1d1f19a3d85bdece98245201a4191021e3c7b1",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_down_16_fill",
+      "fp": "0a189eca11e51fdae53552497d1d1d9c8c9a97f877e210328db82ae4c1699313",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_down_24",
+      "fp": "3fb1867df5db69c7d42d50a06d99eefb4a0e95d9b681f7ccdd4b3b6fa349e4f4",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_down_24_fill",
+      "fp": "9e8304b6b662819bd7d702f9723af19ba9f7bbe0e3064dd8fdbed8eaa70cb95c",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_down_28",
+      "fp": "16bf280eb91a21fd263da15b7d3bcff62f6d56e7be7aed2b673c1c2c429b2080",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_down_28_fill",
+      "fp": "bd633984b40024dec1e63e4e577e45193becbbe9b3dc17501706f073d763bc59",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_left_16",
+      "fp": "00a89ded2261dd30b3bc061b80aee5ee6d452f1760eb4d5d19d262dff54bfe61",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_left_16_fill",
+      "fp": "def145d8094ff3a998ba4dae9bff3f67184e2c83eccb0c0ffd152bd569b61575",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_left_24",
+      "fp": "fd8c20094cdd813a9e6e199132490c0ed308ed85c1bc6aa534fa231b8d883447",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_left_24_fill",
+      "fp": "b57d367fc90a8c8790f97b8571dd08bc085ce6b0270a47be88993fa7f2f8a704",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_left_28",
+      "fp": "6e27dc7e54a2ecd4ec57c74dcb0c6587dc60e4b99ef90076251272857b510f2f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_left_28_fill",
+      "fp": "a8d448c5ca35c60314f3172e04de8d15c071186ee498ce395585a4cfd4989a3c",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_right_16",
+      "fp": "056c1d24778ed0f29a5dbad34a17a9d5b975491234de3b27244c4410695772cf",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_right_16_fill",
+      "fp": "0128b2c138cc48cf596083f5589a77910ffa6c9fb7303e01c789e128d255a4ab",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_right_24",
+      "fp": "f27e014555111e3e487b2163c73bdc556afe8d2fef8ec40e28755680e30cc66b",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_right_24_fill",
+      "fp": "92b9b8408885ba7e772d9879d3b4e52ff4fa338f6f01bb75b04ffa483450ffce",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_right_28",
+      "fp": "0c8b2b3200925d773d9a5e1bacbe4b1dc01d5d7d122c0e863cbfa94b7919ca1a",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_right_28_fill",
+      "fp": "e074ceabb3eccafec21ec119ec575bfd8b21aff66bb6fc6640e7e9091c832426",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_up_16",
+      "fp": "69aafbf5ce850ff763e0d372e5dd471fd56c7b8b0c0e0540ab43dbca10b26ef6",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_up_16_fill",
+      "fp": "5eaf509300e64c22fd65796865db38c22737dc6b4177fcf5f0821b8bd06e0d4b",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_up_24",
+      "fp": "2ad2e81843f040ea4a1aa913e2ae8f9b7cbfb58bc8215e4d7a1bb9ff8272921d",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_up_24_fill",
+      "fp": "c97dd75816e218d922108dce3c6504a630140037e73e2817be7e32050e3340fb",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_up_28",
+      "fp": "33a286f0d39a6849b95431560021b96425c920c8464ba7602b443964701b8284",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_up_28_fill",
+      "fp": "2697e1ec78a80ac0c5ecc1bfa36b2c8b22db4a541e14e0e06c10917ca1ee8d5e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_up_right_16",
+      "fp": "f4f69434dadd27a66b46e62d968d202ef3f93b34e73c660f5d9362af6a0f8608",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_up_right_16_fill",
+      "fp": "11b39ac891b5397f7bfb1d786701ac9d717a9c89e2f2743c277be77d8d1f46ce",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_up_right_24",
+      "fp": "aee9722b0958e0c0f00a47f8772ae449145fff2565c01a9b73db1c90c4c54ec9",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_up_right_24_fill",
+      "fp": "08d9ac4995cacfc3d4d6e507078e0975ad5811a8b25da914eebf0d5b879fab7b",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_up_right_28",
+      "fp": "6027adc2530dea38f054ac5d8051972e2b66fa7cc2bbcbd5ee910ccb19a08ff7",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.arrow_up_right_28_fill",
+      "fp": "497ad320d35afc600463ddb32a754cc9409c26510d4bf09a2326bf92c4002140",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.poll_28",
+      "fp": "bbffec1a86defd64013e99e642715709b683f5bfe6b9fc4b8b67f6f33ee03bac",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.poll_28_fill",
+      "fp": "aaf8318cff240ca09ec54c28d8837507d1c93d167139850e7fd871955cfaa4ef",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.social",
+      "fp": "f352a8e424491bd20e120a897948030c0bb5fa51048ceb4eb2f64af4a450def2",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.bookmark_16",
+      "fp": "74a2d06895f3d6442ad7302c7833362956094e90191d39468f8774dc89cb601e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.bookmark_16_fill",
+      "fp": "207006c6a07ad84fc3364d828d0a66fbf2fa2a0f0f14d6c772d3e9f70932fe9b",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.bookmark_24",
+      "fp": "0adfd6358210a88381e3642374427d6f3cd799b98da58d57a6f826a2d9565e52",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.bookmark_24_fill",
+      "fp": "741cbf2e6346dcb1a68d29e1a5c3c8c9fc913936badceb0e90040485d779785d",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.bookmark_28",
+      "fp": "f108f37829e3eb878e270dcee4f4530560903848110e27765d9ddb23550e0207",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.bookmark_28_fill",
+      "fp": "a3d6b280ebd2959dd67a16979e8c507ea60fd13d97bc38be10004bdcb2d19000",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.clock_16",
+      "fp": "1ed69997f95f7766ddba38eb8ee4fd2c88481c6eb5230198e37057a2997fc232",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.clock_16_fill",
+      "fp": "118f30c7109cde2e72880359558ee0cfae0f9f2142ea59cec34361432f1647ae",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.clock_24",
+      "fp": "1ac9bfb8dc0a3a9321452ea4796b030cdb4d82d9fa8d8c4092576d2d7c59cbad",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.clock_24_fill",
+      "fp": "5a2f9b79d14571923e80cabc6e9271eae0300a246c442ec166165824d067ff00",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.clock_28",
+      "fp": "354cc03aff3a0a5ab7b2e12e2726140a8da76805aace717b38d6842e129125f4",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.clock_28_fill",
+      "fp": "38a082e430904f99c036f2f8db42ee3050552b7640a8f81c947f28206192d6be",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.close_16",
+      "fp": "d48d05225b6b7b377912d6b79f5771d6822bce7b949b550e32b56a591da699c2",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.close_16_fill",
+      "fp": "d33c366e25d2dbb9105fff4c2145d53cb474cc40c36d9048c29f7db2d369d993",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.close_24",
+      "fp": "2ee2463b23fabe64cf50c360840825d46f80e442d23b50e9d09a1479a93392d9",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.close_24_fill",
+      "fp": "cd0ef3f12a85025b9d9bb32e38134d0bad2b48f203343f1d3939c4189af6e40a",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.close_28",
+      "fp": "e641b3ae2c778dc6c5fc2d3a42471f20c26f8a976ba0da5dd527c53e89af531d",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.close_28_fill",
+      "fp": "9332a2f80ff224d2436e35b39b0d591f27ed0917e7af6c8f978d48551d857695",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.down_16",
+      "fp": "f78602080540fe5e9b5639cff108718bf1453934d7b950f449e0150d2dc9729f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.down_16_fill",
+      "fp": "ba1d48f1e694bec25670a54cfb4190fbe3a707ad89ff4e2b4f33025df8dcd5c3",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.down_24",
+      "fp": "e1cadc8599ac8a38d81765698dfcb392b689206d0af4f9d273f12ccf498438c2",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.down_24_fill",
+      "fp": "fe2c3097f4273e36f31e1c4ae3996177f1dea3ece2d8e544eddba7b7a1ba0f07",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.down_28",
+      "fp": "d912ae1b874e4e3df0ddea08d29a0639abab49da44c299e5c8e9ad154f0b5113",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.down_28_fill",
+      "fp": "f1568f5c5fded3956b47d3d7189cf2a2e0d8c68e3326c8948e4b323aaf3f5b13",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.poll_backdrop",
+      "fp": "8709e20f1537d137543131e5d0521cc48f6de73474c28fd81c236b84d6dd1b9f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.poll_banner",
+      "fp": "bcd54fb5611d7e0e47f7725843e9b565fcdc1b29c900397c107a69849b7ca61b",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.poll_winner",
+      "fp": "27f78c5341422b1cc9a2d4456e7127525c1aa3dba032afd3195492aa3f6eda99",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.poll_winner_background",
+      "fp": "fb062306679bcd7c6df88fea8d5b79f7f92f763487aa3321de438fc328cf1a8f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.poll_winner_icon",
+      "fp": "9aaaaec31d4789430a943eb7a59036d77806d0ee843cccf5ca3a7c27e097630f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_16",
+      "fp": "7111c3a3691c67b4210adf8bafb3e87a9498588a0049b6462f00c0f8f4045747",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_16_fill",
+      "fp": "14b1b07e857c69f280752b3b7c4e66271e5f353ee43b1bb438ddc9114655d939",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_24",
+      "fp": "8d99f93c8fe2b33f4a9a161d4da8767964f516e5830e556e0ace5cda715b6876",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_24_fill",
+      "fp": "8589a8ffa19ae70f4235557e95c9a4a395141c3ed90de2c534ef5bb1a2d0febe",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_28",
+      "fp": "13d0fded211ac919c9a86f40cf311096b15da961eb7c7cc7a0bb5bd475a86b6c",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_28_fill",
+      "fp": "ab899f17c145c945e07cfa25c429857549eb6ddda69d86514768a091d26d8548",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.mascot_code_of_conduct",
+      "fp": "4c776cb427d83f2d813fed20c8f316f768fc46c36b039c3cd2fd993bf255b3e6",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.mascot_frightened",
+      "fp": "dc1d5d9bc63d63179e11f6da05c8e37d70e24b65fb067df990c1cdedc8ed027f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.mascot_notifications",
+      "fp": "fc8339a737b53606ecf9cab729f356bb085fad9e68fcf48d55c10572d3b08a9f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.mascot_privacy",
+      "fp": "051d456d176aed65453cdc4c1415ef8f19ace92be0c22464b1c0ee21da528eca",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.lightning_16",
+      "fp": "9a716543c4861f1f71812ec6e5f693f5cc098295acec5e584da507f502e9fb68",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.lightning_16_fill",
+      "fp": "30cd41e97b236621093a27f074a534351485ae2225e5dd8ea0fba2c3646fcce0",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.lightning_24",
+      "fp": "946eeb814a92962ce9854138af7581b436c851d70b69deb5d2a420a03d7895c7",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.lightning_24_fill",
+      "fp": "71611ed4bf52bc8810283f54a6ca43b4ec3cf8ca79bccace2dd6d10e8fe4792a",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.lightning_28",
+      "fp": "06edd4bea925e1d445fdadb395ce9dd02372a959821958c2ba52dca4323fa1a2",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.lightning_28_fill",
+      "fp": "06574739b479dc7b77a0031131f258816b1acb2e1eb2a70e4ee1fbd4d4f3602b",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.location_16",
+      "fp": "5468ba6a7dadaea0c595f34387ced7eb9237e13bbf08d64893f40b1b62ee6c0f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.location_16_fill",
+      "fp": "ff25feb56dafbea5cb6c6f2d6c7fc8cda415a2ef291def6271ac1f709b5d1d04",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.location_24",
+      "fp": "cea710e1db9aca8808bec75f2c790783c042d0de79bf5d84d4308e0e11338b1c",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.location_24_fill",
+      "fp": "964a849bc2462a912a7213dd1688971f96315b6ecb059fc9f9b9f7829234df64",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.location_28",
+      "fp": "468caafd2623b6c7a7fea5ee49bea654daf1f8a00856688d071636e002229aac",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.location_28_fill",
+      "fp": "23e20302ec665b76854bea031bcf4c034471af4c5d3d31a31de0f4b1b19a8021",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.made_with_toolkit",
+      "fp": "44285114904d89586765df26a03b04b322615328d4220d686728006dd2484f14",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.menu_active",
+      "fp": "5b4e49d4faeec7242638544fb401b46286d0296fb4fc7067fa4ceb6ff2efd15f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.menu_banner",
+      "fp": "aafdf7c104fe5acd397c034481e4af91448b17075d36d9ab5cd802b4c36c3eb6",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.minus_24",
+      "fp": "a5b94eb807acd0b59f14045859e753b0815269c5edd1b7a4e41c043135f76a16",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.mytalks",
+      "fp": "b7c395a770228c004357c61d1e5c6d160f974d6969096bbeb7af8d77a9a3c294",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.mytalks_active",
+      "fp": "9c2b259fd28380410a4a0357dea023ec6a6082a1489ac6a68c3417b380f14b84",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.notifications_bird",
+      "fp": "ef33ce30ed73c72563ac7ceb0c465f247d740b34245a4789e2cf4a2aadd70b1c",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_alpha",
+      "fp": "cec3d60d2b51b1c276518d429c0a4549ba613032f9bf27f39acfa72777980274",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_bravo",
+      "fp": "52ae95d0acb0a54b91de7413a4015843bbaab13fb2fb7645317ba1f4b582c0ef",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_charlie",
+      "fp": "e6b7eb51c90a35056c1c75a85cbb01ae349e35bc622499a80beeb0b49bddd459",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_echo",
+      "fp": "692ac3ef757da64eb7adde8513db6af4693cbbbccda576708b7097c7045461dc",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_foxtrot",
+      "fp": "328151a54f4e8fe0d164f81550ba90502c6a682ab47c15e96cc7a6a93b091ce4",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_golf",
+      "fp": "1026ef299bc809be0a40a05976f92909057f163041519f46bd95237b95179587",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_hotel",
+      "fp": "15d8b5dcd6d2451cc8740c00ff4ebd0d7e7611a31c56065fb5d362c25df9126f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_india",
+      "fp": "030f0479079dc784b8929229465e36d10b7cd127a2727877933acd038bcb478c",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_juliett",
+      "fp": "a670b172a34443ff951e499a527bf2babc6bcfc05dc17f4aa823bf2255584d8e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources._collectCommonMainDrawable0Resources(kotlin.collections.MutableMap)",
+      "fp": "c91b5624ae251731e81400cd085cdcc721b6b2945f427607094ac922d74752b7",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.MD",
+      "fp": "caf7269525fa3fb0e25191a605b8fd7c0dd135b8ffc841e96f3415664946b9ce",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_kilo",
+      "fp": "59da9d38cf2f978046d485cfe114d3e6da34572b2a920e0d31b0e022c2d34960",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_lima",
+      "fp": "6e55d80c55d231c605973224bb677521b80e698528d1ba1ca6161520ca9f2c69",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_mike",
+      "fp": "108455c9866bbe260bf95308b87cdb7226b058523ecba4cc34fcd72f00a3db2a",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_november",
+      "fp": "d44a68977dec2cf7efddb64ab12922056713381d5aa08cfe6120baeea5385261",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_oscar",
+      "fp": "1b59ba32d34c1d7c48e2cf612f16ab708f54751279e984ccc668e387169f10ff",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_papa",
+      "fp": "c1a2accb8c25915c375bc5a54ccc682cbbd9b4bf1ee6209af6c7f31dc26a2dd4",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_quebec",
+      "fp": "235360f7d15ad0dfd7cbd731fe3ee152803012f61c6cb3c6e8fa0bd4554e25f7",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.play_video",
+      "fp": "31c3a52e5c615d13447bea5a5f637627432231d6481ecf38f2a96bce5d9cc94e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.plus_24",
+      "fp": "e4e32c94a861eb0e01e4cc5a06bb5c9f45b7b9be1c46c832ab06bf98f928dc1a",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.search_16",
+      "fp": "27d038797577d159328b8efd0bef9305cdd14aa4317caecfaaa241c66987fc02",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.search_16_fill",
+      "fp": "2a123c0938f05bc875b03d7763d3d068b8fca0f36a601e3e1f52b578da35205e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.search_24",
+      "fp": "6d360060f81e8e1d797cc46a8465ca3ca3a1955e6ef2a6d32fb65375a315985b",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.search_24_fill",
+      "fp": "4186a2c130edda94bef1f2c68e46978dbde9df0b7a1257b45085d30adbe25b79",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.search_28",
+      "fp": "fd14e5ad0fb843c40136cd771441893321e9fcef229d03467d02356cc83eb31b",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.search_28_fill",
+      "fp": "1ae895e40157ed049f9a0aa4bd8d8bf8e0ab904b9fac5587ffffaf4ffa054f1b",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.slack",
+      "fp": "7645ab160e3fd27cb61b3d067fe510069b3aef8c288cb1f0e147371630dff06d",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.team_16",
+      "fp": "2b4942522e05af75dfb41ad1b6c84d62ef6610ae98d1990e71ccd573dc43e060",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.team_16_fill",
+      "fp": "ff6e8bc2bbac72c149e4e656345cb4f3de235912deab01f6cffd78a845c063f7",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.team_24",
+      "fp": "8d4adf6235e23dccc015819438e943c9bfc63352c5252e908c3047566f752bb1",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.team_24_fill",
+      "fp": "0a7706cf9762e49409c3727849832ef5364c34ca0f553699fb34260df3922c18",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.team_28",
+      "fp": "0926ce41e3da06ad23d703261b5a2cd12ec9cacb768c0d0234cd2eb4f468119d",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.team_28_fill",
+      "fp": "65fc3571327735cc72fe29321cbaf374007d11eb8b63fd436ea262b71f8b0e32",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.theme_dark",
+      "fp": "95dfddb0e5d69053c53b8125a69bfdb92949e79abd72f04f76e7e1c728616c81",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.theme_light",
+      "fp": "d8a72da834bc12cbc11eb9f9ea0e38f5f7351e4ebcfa3204a76922603f0a96ad",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.theme_system",
+      "fp": "9ed37a816bf27ef3121e25afb8e71d89ba0ae2c320cb6a5b1c3d305efd607a77",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.twitter",
+      "fp": "1d5a0279ca09b477bb7dacb43581f23803431c488548f9df97afdf0a64d7a5b4",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.up_16",
+      "fp": "e8dfd63d928d12fdfed0ab7a7984a552f0c6113ddb0971099a7cb5ace78da6e2",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.up_16_fill",
+      "fp": "ed6ea4e3e1cb9b9d543373f93060b2069844efbdf60ecdd1b3b423ad686b72b9",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.up_24",
+      "fp": "9e8cac53b9f5755810bf41999b8a34f94f3882549c6ec20830c0b972c06db7a8",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.up_24_fill",
+      "fp": "97c1e005d23d07196f02892fe60660492c58b653f3ac53d82b870716266bf3b5",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.up_28",
+      "fp": "a652b1547395675edf881cd58a85444ccf2f64ae8e141d427eb8c7b5f422c850",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.up_28_fill",
+      "fp": "df6a038c19ef1330bba7ad3cab01ba0b8cd7b8310ba913367390db33f196a8c5",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources._collectCommonMainDrawable1Resources(kotlin.collections.MutableMap)",
+      "fp": "349fc791920e8a7945ca2c7f2cf2c6db1169c6e4c9593d24b1f7121c1bb17830",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Drawable1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.MD",
+      "fp": "caf7269525fa3fb0e25191a605b8fd7c0dd135b8ffc841e96f3415664946b9ce",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Font0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.example_sans_bold",
+      "fp": "8bd71dbbb9b03a4f7755e45ba27e61650f55c55dd304bf272f8cd5b2e09b026d",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Font0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.example_sans_regular",
+      "fp": "128d6f08656c9fe86800d2b3e0a9bc0706097ce6b5520f212021728f71e64466",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Font0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.example_sans_semibold",
+      "fp": "0b90b54b88ad37fc9a891f21a1c89803c47e2330ba8643e94aebb4ef5edfea52",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Font0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources._collectCommonMainFont0Resources(kotlin.collections.MutableMap)",
+      "fp": "eae5cf1869363f9ec2ed28224ddd4f5d7fd83a3f66da2b292a18bc4f2617e2d2",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Font0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.MD",
+      "fp": "caf7269525fa3fb0e25191a605b8fd7c0dd135b8ffc841e96f3415664946b9ce",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Plurals0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.licenses_number_of_results",
+      "fp": "a278cf7a5ef14b5603ca1d984aaa3d8e8a59c405faf1229f8ff0f7cd4ca5ec28",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Plurals0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.schedule_number_of_results",
+      "fp": "854b56f4697eedcf5f22d1e63a39683c5e741dbf28e4a7ad84f426214fbb708c",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Plurals0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.speakers_number_of_results",
+      "fp": "fa196d4a805b7fc1dab2a40377135854afded38caa63a37bdd266ac16987cb42",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Plurals0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources._collectCommonMainPlurals0Resources(kotlin.collections.MutableMap)",
+      "fp": "6a22dbc5209d4c90fc86fe317a5d01825ceddde27539c235931cdeca76626473",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/Plurals0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.MD",
+      "fp": "caf7269525fa3fb0e25191a605b8fd7c0dd135b8ffc841e96f3415664946b9ce",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_app_description",
+      "fp": "838d9d5e5a7ba17a330cc68129ac151e7eabc42ecfcc320e5e5ea13ef7222fcf",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_app_link_github",
+      "fp": "7152b07d0f262a208c685ba4ade5a96a7b2ab57493bc96378be49c149467f707",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_app_link_licenses",
+      "fp": "0a5b60632f10e8824a9e53e1f8e5fe6ea8d3b4b17db75ae677320f998ead4572",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_app_link_privacy_notice",
+      "fp": "eed56641aa5a82dd0e10db3c1a314f0250cc29f260c4666987fc233f22979771",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_app_link_rate",
+      "fp": "1464a87b139c74e600a3768ee97c6032c3817ed0f6b0ef4e8f030a580ac06892",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_app_link_terms_of_use",
+      "fp": "e98bd2ce47c33a5fba32cbc9ada3bc32aec439ca0c6a297069677ba0f2d382b8",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_app_made_with_toolkit",
+      "fp": "6972ffbd298c37dd98bbbac7d70cd39ca6ca123b696a8dd40e1b85326fba349e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_app_title",
+      "fp": "23988bffd2cf74a1badea3c4be39ed01aa1c829453212661149071f5b8b4b9c7",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_closingpanel_title_line1",
+      "fp": "3b4a290ef3e759024dbd18d3741adbcbdc3918d150f5875d9317ed98dded198d",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_closingpanel_title_line2",
+      "fp": "5b6e842aa892b390e5c06db9ffda2ae7c809731614b2db54f79663d49ba4a70e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_codelabs_title_line1",
+      "fp": "8917968471b162e1675337d757aa5d4c61558b977d792934d8325ee6dc2883a8",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_codelabs_title_line2",
+      "fp": "279c0fcad1d31d91024950ee3ed2dd8bde2180fcbd122d38de346a2968e1f0bc",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_day1_title_line1",
+      "fp": "63cf99f3f9acf2a97f2e3d892e06a0d1ad754019a5e1968e47a540f79ff347bb",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_day1_title_line2",
+      "fp": "e9837ca5ca470480213a4b6097843f08f1b06041d24bc4d304439f36fd387bf7",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_day2_title_line1",
+      "fp": "d70ab2564a1bbef476695fe02a5d4ef0e4cbeb01dfa446485799882aaa5fd88f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_day2_title_line2",
+      "fp": "9072ea28bf95d7f95d86ee9831703e903c4974cc815e220cabe6d4b59e43b756",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_general_terms_link",
+      "fp": "add635b7c514e2ee244f158427a5dcf75402a543cc7f73235d7b7ebb19cadd1c",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_party_description",
+      "fp": "a95f17102a65660877d96556212fc19c929f90c8b515c0271021c1f70ae36150",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_party_line1",
+      "fp": "6f895f96bfec394ca5c125ab524ad3377b0066a3ae6bc193f20540cbb42a17c0",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_party_line2",
+      "fp": "e947907d93038f23d0cfac84cabb016a375036d1c7ce3682e1bfc7d4e3043bbd",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_privacy_notice_link",
+      "fp": "23a5a8039fbe8fc9afdfb1d2a129316b530a93c3d8df460dd6633fef261662a4",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_title",
+      "fp": "27e47fbee1e046e7a046fdd28a00a6141a77552a85e7f45d4a0fd85461aba8ab",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.about_event_website_link",
+      "fp": "27cae2cef91aeb75d0706c924c269f2c547205aa95ca17c1c40f656c03affc7f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.app_privacy_notice_header",
+      "fp": "c167e280c805c5b62c11166da0ae3bff1774aeed644dc6ebbb5b26a239b50e70",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.app_privacy_notice_title",
+      "fp": "e4dd19247c246bc24915e69b2ae7d8f9f15885ccc8bd340c68d8225c5ef3a4bc",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.app_terms",
+      "fp": "d8aa72d9b97ea0161bd0250ba1e2e1d9c7ff24896dffa8ccc710aedc1d009491",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.app_terms_header",
+      "fp": "90594cc0b295fdaff7bd7863f532ff1672d35b8e3566e5080d241b014aac5f7f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.app_version",
+      "fp": "2d3d14067bf51ef618280fafffc2b8e8c7b2d99b9795038660f86718ee075680",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.code_of_conduct",
+      "fp": "beb3510203bd5fac6760db2616178e40d77974f0bdc1b5b77f59765dc272e042",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.document_error_no_data",
+      "fp": "a32e741674c43fd3075dd629bcffb02d7c8e6509162eeba21af69349bc119225",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.general_terms",
+      "fp": "f0ee169298c177a6cbdd3ee222cf24c1f44e75134829d7c1838bba2f895ca4c5",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.poll_finalist",
+      "fp": "956c1dfb8f9eeb3c004216958e4489efd615d91dd6afd0b71bf7dd0efd66856a",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.poll_title",
+      "fp": "1db11c54c6155d065053cb404763bc2fa4ddc1e113b3b9ee00a8f0357f8de0d2",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.poll_winner",
+      "fp": "6c0141c616003b27a820c376b114dc200f6babfa753f257d4b764a110cf409d5",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.poll_winner_banner_description",
+      "fp": "48e2d2ef021ddfe42dc4577c3fc1fb27f8129f5d81824fdc2e88463d30bae898",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.poll_winner_banner_title",
+      "fp": "d8e276d0ec99009a8c4be9b0e92a53092853585b7206a889ad51ef3d6c6f99e0",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_link_about_app",
+      "fp": "be28fb3935c75829ddf012c2793b44abcd71661a757ec26b552e9b142b0d89c6",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_link_about_event",
+      "fp": "3281431d3202c0fbef2374e148e08694428797af84c378219b4b86d607d6b3ea",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_link_code_of_conduct",
+      "fp": "b12ce08d0740f91e12c26ca89ffffda782a7aba96cec5c5da0572a717c418daa",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_link_description_social",
+      "fp": "d35e8c0bdeac8741c3c706b4def47dfad72551a5cf4aa73b5ad70bc0158bb912",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_link_description_slack",
+      "fp": "eb0b318f4730f85e77266994a00641d7e7d0cf1631694b7e59272f180acba320",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_link_description_twitter",
+      "fp": "46d3ce683ac15d2729fc3313c29f47348536153f4df73541374a7d4d571f9186",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_link_how_to_find_venue",
+      "fp": "d0d97c3398104a0757556424072d9f246e1104b07d6ef329c802e2422e89869e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_link_partners",
+      "fp": "61e30a81637834c2c61f4e2e25b4c9b5f46b8dc1b14e8f11301a802b79610964",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_link_settings",
+      "fp": "c38df5242674ca05efcf50382fed03250897ef92985491fa713a7c6e58f4aaaa",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.info_title",
+      "fp": "360bbfb27ba6aa3176d7a199eb3541c402f74c7d3cceee38a35c3cec6867199f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.exampleapp_by_example_description",
+      "fp": "63c893d7f485e9d730406a6296cffd99578894a3e2867db5feb9b016fe2b1c56",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.licenses_title",
+      "fp": "391c27e4bab11e256797d9707b0287931dedb880d5ba4a71f3dc681a70280e2e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.map_error_no_data",
+      "fp": "e3e0ecb2023b545b0dfe41bf1e553736a0ee3fe2533ec53e2c8c02bb567f8285",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.map_first_floor",
+      "fp": "02321d015655fa14217129df54544d4dbafc7c41a7a50b83a3628ba89e326f19",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.map_ground_floor",
+      "fp": "33729e2b5e751e55b926eed442e52eacfb897b2a9b904a77f90192a774ce9489",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.map_how_to_find_venue",
+      "fp": "2eaec76cea8561808830c7f6d5a33c6e732408052fdd940baee152987a517dd3",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.map_title",
+      "fp": "548e10b9fc9f3e6a8a23dc36f4ccb07c3b10f39bb246078a388d5f9d7daa2857",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.map_zoom_in",
+      "fp": "ec53984b6373a3fa26d78d80d6bb7e08c84b93ef094ada3d1298da8857810f49",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.map_zoom_out",
+      "fp": "9b9d0c2a6e321f74b657db1632887eb0f0b87f658b9b9b95071047a8700d78d4",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.nav_destination_poll",
+      "fp": "d075d70535bce55edd21d6d4a24ad5dd291f9d53e2e2919b8a58278ac7257567",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.nav_destination_info",
+      "fp": "85a8389a3f8f68d774d131b05ee0ce6123e43f7d96f75d15df4370fa44704caa",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.nav_destination_map",
+      "fp": "59890751688cf32ca1311603595bec8d0336cafd07102dc490d91f0740d2f2fb",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.nav_destination_schedule",
+      "fp": "0fc376c5af91fbecf977b784473572e4896ec016316b214c07b5d210d89257e9",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.nav_destination_speakers",
+      "fp": "60fdf7c7e4d30757e33f3ce0b86ef9f1014ff02aa6cebee95263189b5d88c316",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.navigate_back",
+      "fp": "6e6296d18500d96ddb92a4cf9ad5694a6d4254838bf3f99fd20120047fca03e3",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.notifications_description",
+      "fp": "bf2229de6788d0b557c66ff73c3b004a8c433b64c53537c2c2f7fcb34ed0af37",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.notifications_lets_get_started",
+      "fp": "e2ee27db4c370b8a166de64d5725c7e0b2a9444c122e1ac55b550c7df951371e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.notifications_schedule_update_description",
+      "fp": "72a2cb90651eb0b6814d1c7a9b0202457d65e51ed5a95a38366230cc7c9c3018",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.notifications_schedule_update_title",
+      "fp": "b30b84cd73a4b01b2d902b28734116567da5f8247ace9fd46313ff4d001b6507",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.notifications_session_reminders_description",
+      "fp": "8c7173feddb8791badc5590e1d8af385f7f8d3fa1cbd51becffaeee797d2193e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.notifications_session_reminders_title",
+      "fp": "4c160563e2d0f60fa62a1afcc78e6efdbb45a542c90ec24b811e2522fe2a45a3",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.notifications_title",
+      "fp": "e5123f8bd16d4b019eac1a3fe958a634dff621b3dc2f3398c42ddc08d138444e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partner_detail_title",
+      "fp": "cac282865940d80fca1b014a2f1540f6ae087c401d1f986343e230e8fa4a531c",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partners_bronze",
+      "fp": "d9e62b3ba84a14ecd06d84c217a1a36e812e20a2ce4a1de7c1a3e4dda7a628ed",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partners_codelab",
+      "fp": "e0103f96d728ca7607c5cd5e04a4f81cbbcef6123873ec522f985879b6e6133a",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partners_digital",
+      "fp": "f79beae19c7bb8652156ed5cd765366ecb221631ba46aaa0733227c8e6330b21",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partners_error",
+      "fp": "67ec4d9f220e65cccc5dab7fc9221d023718555a305f2113097b929383525731",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partners_gold",
+      "fp": "c331190b2ba88a84c5217254d3624447a82128b3000963df45511c3c5b911ff2",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partners_media",
+      "fp": "094141faf56ac94bb46ea7ddeb02dcb230ef2450b639870078ce9f787dfa0cc8",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partners_platinum",
+      "fp": "698ef4c9b45db2eecfb0b244036e05e3b06ae1749735fbf4923c353b959e1b6f",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partners_silver",
+      "fp": "45a5fe908e33da86bbb7f6f9060f0cb77e5046a2b28a1ea83694d11e9a20821e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partners_swag",
+      "fp": "252ccb87337c4e0dc39c46e5e10b7565e8c6b7aa3cc92343dbd907c514125ee3",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partners_title",
+      "fp": "9577d65cf81c9b46dc8a2b02cf35d44c808463431156d4f78b0652eed834d998",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.partners_video",
+      "fp": "95bd365237d429f95c6ddbad1c957ce7a162b3a8e9f40c8e1ec6f122ce820938",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.privacy_notice_accept",
+      "fp": "083a6c41d2ae51191e8aa7c7e9416305cfc5ad353759cc1015701ab9862fae50",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.privacy_notice_back",
+      "fp": "1387937051d6a15beb001cbc3fbdd071704b72a41e64b800945c3c6c26d33412",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.privacy_notice_description",
+      "fp": "214c3e5a5b16bed2e4ea5918fe73cec0abd085f76fdd2e41f416c76b6d2577a6",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.privacy_notice_for_visitors",
+      "fp": "4104989fe893ccb5e4347e9862ac0768ec1a874aab091ff207ffbe79e8c37e67",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.privacy_notice_for_visitors_title",
+      "fp": "a24a15678a3c52e857700541f150b5685a7b971b7ad52617d88fda78104f0d70",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.privacy_notice_read_action",
+      "fp": "c7e7e28035d65b60d5b9d66b23c1aaa1f4a40e928477f3440ad398b4eb982e7b",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.privacy_notice_reject",
+      "fp": "17b64abde9ca75ff528a119c1bd47cc66be15e2e0f09dc6f6e9fcbe7d8a7dbc3",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.privacy_notice_title",
+      "fp": "81e56ebadebcb463fe9b3e8d2723a8ab3c450d0ca1b06b7de0225140f4b69f72",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.schedule_action_filter_bookmarked",
+      "fp": "16740527e5822d3fa29dfd64e8423b52be505993e1eed5786566ea7548371e0e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.schedule_action_search",
+      "fp": "fa4ca39be3036cf600bb2f4b1c7deaed8d5da4da5ae0dbed2a37c33e2663ac94",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.schedule_error_no_data",
+      "fp": "1932c8eea4d8b1f9cce23932ccdc5e9e796f2b489ad2063097860c02fff77809",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.schedule_error_no_results",
+      "fp": "1c792e44acd6af041f3cbf21786b52479cc1337aedfb5800b82b48dfabac6295",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.schedule_in_x_minutes",
+      "fp": "f22349e615d373b26d6207023b96fabc7071f14b67afd9b67718ad2e11b643bc",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.schedule_label_no_bookmarks",
+      "fp": "159ed22bf14b4fc25580c80954e29315c1fca899349fd835492e3130ce7a4966",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.session_room_state_description_collapsed",
+      "fp": "4c5bfda9a11c353d5dd2af0cf49fe086dcdde5a5dfcdbe3b22c2b51a98dec384",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.session_room_state_description_expanded",
+      "fp": "5cf4f23c4346519597076a05134a7de3ad663c6e9863b1dca4d7398215084b59",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.session_screen_error",
+      "fp": "65f76a8eafaa5dfd88f3c26414bcfea5e1b5fa4010c57c9fbe6ee429ad05ee83",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.session_title",
+      "fp": "25ec02d56bcbd42a67bc8db3e42cd74e7d5efff4b8053a91226b7bea21a6b577",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.session_watch_video",
+      "fp": "4bce0d2cee81802c4bb68cc025d5365a7fd6d29cefdc9a366b1cb58cfc232808",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.session_your_feedback",
+      "fp": "deda19b7624131ac807c75e4f265e53a5390c3b6a4474b510a6033f56940db5e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources._collectCommonMainString0Resources(kotlin.collections.MutableMap)",
+      "fp": "6e4feb7e69058044c91886ed0739e87d01f53e6807f113d058bcc517c170d8b2",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String0.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.MD",
+      "fp": "caf7269525fa3fb0e25191a605b8fd7c0dd135b8ffc841e96f3415664946b9ce",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.settings_notifications_title",
+      "fp": "b28dddafc6822cc16f2fa7ffd92debe3b4288ebac70606727d31671ae1968c5e",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.settings_theme_dark",
+      "fp": "3c9d3c76336d99d894e706f1b8db3e3d8f0e09b27fcc8670d711706c6b020568",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.settings_theme_light",
+      "fp": "fbf81d30778f9c5a2c997c52a19f8389fd2a6922f7a15c11aa0596286ebc4099",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.settings_theme_system",
+      "fp": "40e8ede5860b3814e9b44055bd8c4400b2ed131337d8d94b505ddb5f133a034c",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.settings_theme_title",
+      "fp": "4fe439ead76f21c96f53b52611a5ff330bbee255e4ee632686997147cc3a9d9a",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.settings_title",
+      "fp": "facefed85a6d753ce06f04003bf3b08ca463aebff35b33c7c518150a9515323b",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.speaker_detail_error_not_found",
+      "fp": "69b9b1aa901be3c54dc42e52e6b06efb1b7780fdfec70b1cf9de6e81bf31d8f9",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.speaker_detail_title",
+      "fp": "d98e390b41e01f1f7597bdd59438e11535088a674374dfc681c3fa33f15e3e90",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.speakers_error_no_data",
+      "fp": "724518188bac15e0275f955f5b5ad3834b96b4c785143b3c967f4314faacf87c",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.speakers_error_no_results",
+      "fp": "b5901637962e9bddbcda83f4f6eceb89d0e9fbdb8fafdfd0d0aa16c2e1d055e9",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.speakers_title",
+      "fp": "1d77827fe7bc50995ef7a4812057b3fb701ec43669bf133ba63b8e7c34de7927",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.visitors_terms_title",
+      "fp": "fc901525f63fe565048a677fab7d4747c7ba84c38d13fc60d289478ef4ae1f8d",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources._collectCommonMainString1Resources(kotlin.collections.MutableMap)",
+      "fp": "9eada1765f2279c87b4f37838a7da019d421b7993ca8e499864e98c75d3ea1c0",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonMainResourceAccessors/com/example/app/generated/resources/String1.commonMain.kt"
+    },
+    {
+      "key": "com.example.app.generated.resources.Res",
+      "fp": "0bfaa80b17bf118f91dfc8831ff9fa9ec368dc064704612c3f46940ae3a00940",
+      "covered": false,
+      "source": "app/shared/build/generated/compose/resourceGenerator/kotlin/commonResClass/com/example/app/generated/resources/Res.kt"
+    },
+    {
+      "key": "com.example.app.App(com.example.app.di.AppGraph,kotlin.Function1)",
+      "fp": "2a525d60f67de64a852c3e959cf2f20299224d05ede6e8dc27545194b934e918",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/App.kt"
+    },
+    {
+      "key": "com.example.app.LocalAppGraph",
+      "fp": "bf8bd2c880f8da13a02ca426846f45af22c9de427945cdb102ba4d4f9bf74813",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/App.kt"
+    },
+    {
+      "key": "com.example.app.initApp(com.example.app.di.AppGraph,com.example.app.utils.Logger)",
+      "fp": "9944535f5fbec284b25aabe355ea660ff2f5a2fb6a2a5d3960f7a8013fc208de",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/AppInit.kt"
+    },
+    {
+      "key": "com.example.app.initFlagsAndLogging(kotlinx.coroutines.CoroutineScope,com.example.app.utils.Logger,com.example.app.utils.BufferedDelegatingLogger,com.example.app.FlagsManager)",
+      "fp": "bc7afbb5964d70f2248044ef8cccc30c74ad66a8678e505a728908a00c0b9074",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/AppInit.kt"
+    },
+    {
+      "key": "com.example.app.initNotifier(com.example.notifier.notification.configuration.NotificationPlatformConfiguration,com.example.app.utils.Logger)",
+      "fp": "07510c8f047e214d955054bd37a70cbd0c85cb986e0ec10470a7f2c4dcedf47f",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/AppInit.kt"
+    },
+    {
+      "key": "com.example.app.ScreenWithTitle(kotlin.String,kotlin.Function0,androidx.compose.ui.Modifier,androidx.compose.foundation.ScrollState,kotlin.Function3)",
+      "fp": "d44117b8f65c09a034be5328cd735994c38f19b64351d97bf004989e5d4734ba",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/BaseScreens.kt"
+    },
+    {
+      "key": "com.example.app.MarkdownScreenWithTitle(kotlin.String,kotlin.String,com.example.app.utils.ErrorLoadingState,kotlin.Function0,kotlin.Function0,kotlin.Function1,kotlin.Function3)",
+      "fp": "0f1ca92f62fb8422961b848713d18d3227b33240d83a82a96987a9bdd30883d5",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/BaseScreens.kt"
+    },
+    {
+      "key": "com.example.app.EventService",
+      "fp": "45c142335a08eb0e434698a0a15ec938d266fd049d803d0a3c5e00aac3f0df18",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/EventService.kt"
+    },
+    {
+      "key": "com.example.app.Flags",
+      "fp": "6f4b6f291bb8b23a0155db0bb679fec7047d8e4c396a624e64f7771732f140ce",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/Flags.kt"
+    },
+    {
+      "key": "com.example.app.LocalFlags",
+      "fp": "e286535dd98e69430750406e1df589f65c4e2db00a025ade73acc30e04598e88",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/Flags.kt"
+    },
+    {
+      "key": "com.example.app.FlagsManager",
+      "fp": "910467c61ccb981e86dbecbe0a7772379e41788f39e13b8bb56a4f0320ae6dbd",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/FlagsManager.kt"
+    },
+    {
+      "key": "com.example.app.HideKeyboardOnDragHandler(androidx.compose.foundation.ScrollState)",
+      "fp": "cd8c4333d75510a47df167b12d34c5cb95bbd70b06f3b633265640b523f29894",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/HideKeyboardOnDragHandler.kt"
+    },
+    {
+      "key": "com.example.app.HideKeyboardOnDragHandler(androidx.compose.foundation.lazy.LazyListState)",
+      "fp": "29ccd4763383f98dedb543779cbcd44bfb5ab6eea263cccbe7773ad60c27fdce",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/HideKeyboardOnDragHandler.kt"
+    },
+    {
+      "key": "com.example.app.HideKeyboardOnDragHandler(androidx.compose.foundation.lazy.grid.LazyGridState)",
+      "fp": "23f99cedf403c8e938222f7a96963438bda6a19814d889970dfaa703c3b0506e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/HideKeyboardOnDragHandler.kt"
+    },
+    {
+      "key": "com.example.app.HideKeyboardOnDragHandlerImpl(androidx.compose.foundation.interaction.InteractionSource)",
+      "fp": "38bba056a327fdf3c23c9088cc241f0e08d7a2671689d29d03df071d23501d7d",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/HideKeyboardOnDragHandler.kt"
+    },
+    {
+      "key": "com.example.app.LocalNotificationId",
+      "fp": "e698a3e0454eb508ceb4e04a0a93dd5a1f302f933059a312cf37870e72c2df8d",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/LocalNotificationId.kt"
+    },
+    {
+      "key": "com.example.app.LocalNotificationService",
+      "fp": "7ca50661085fb7bf24d719aa06a4901be2d1311e22484748059046098be88542",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/LocalNotificationService.kt"
+    },
+    {
+      "key": "com.example.app.MapHandler",
+      "fp": "c9e125ffb1f18885bb4536041e3c386e2285ef0135395ce4a845923b3ab68e81",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/MapHandler.kt"
+    },
+    {
+      "key": "com.example.app.LocalMapHandler",
+      "fp": "19fb51149928387c952cdad5cda807f309e57123d3953567f9f5fc18b2d6f48d",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/MapHandler.kt"
+    },
+    {
+      "key": "com.example.app.Theme",
+      "fp": "07f5706dc5c3bc85e7a2bb616707778bab23db37595505cbbefde80a95626bcb",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/Model.kt"
+    },
+    {
+      "key": "com.example.app.NotificationSettings",
+      "fp": "563ad89f7a83f857956c78e7bb20531395a05fad35bcaf7e1a791bcf2e43977c",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/Model.kt"
+    },
+    {
+      "key": "com.example.app.PushNotificationConstants",
+      "fp": "b02e1f1cbaf672048fb806ade9aa1f9d6ddba428f2d222e1e8452d5aa20a5dc7",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/PushNotificationConstants.kt"
+    },
+    {
+      "key": "com.example.app.SessionCardView",
+      "fp": "baf7770c603373baae070f5112515db4953337b4bd881337969b4f3e839cedd0",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/SessionCardView.kt"
+    },
+    {
+      "key": "com.example.app.isLive",
+      "fp": "fc3a4a475030bc622436b15e58bec1a1a18ef9f47974369ed328a9b3df48f413",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/SessionCardView.kt"
+    },
+    {
+      "key": "com.example.app.isServiceEvent",
+      "fp": "eba57f0d56ced82481178246161a2dc98c5c75af51d7c9932e18265e1299476e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/SessionCardView.kt"
+    },
+    {
+      "key": "com.example.app.isLightning",
+      "fp": "c2f23f30d2bf0e1058cfd9b7414ba6f44a5c3e0b94d2167e4f28f437213f16d1",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/SessionCardView.kt"
+    },
+    {
+      "key": "com.example.app.LIGHTNING_TALK_LIMIT",
+      "fp": "8964b5ab712b68fd2ce9bcfd0b5f6bc181189c81e2065a394544f13977086fe4",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/SessionCardView.kt"
+    },
+    {
+      "key": "com.example.app.toEmotion(^ext:com.example.app.Score)",
+      "fp": "a1f63a75d999a616d90e31a53bbf3666c3096a24b0d9b3204b772f56cf986131",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/SessionCardView.kt"
+    },
+    {
+      "key": "com.example.app.SessionState",
+      "fp": "e94a6c887a2e0809c71eb6709210618a5dc035ca36e627b4eb403ce8c45ebb96",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/SessionState.kt"
+    },
+    {
+      "key": "com.example.app.ThemeChangeAnimation(kotlin.Boolean,kotlin.Boolean,kotlin.Function3)",
+      "fp": "c5bd60031d61fb8ded97848dcdc4fd1377eacb9d07587dda55c3954fb9af2af0",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/ThemeChangeAnimation.kt"
+    },
+    {
+      "key": "com.example.app.TimeProvider",
+      "fp": "abc0b4b17079fdae6020da73b3e9aa31a37554d49afeab6f52122c92da54b922",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/TimeProvider.kt"
+    },
+    {
+      "key": "com.example.app.minus(^ext:kotlinx.datetime.LocalDateTime,kotlinx.datetime.LocalDateTime)",
+      "fp": "61b2e570f499d7e5b64c76645fecccd56cd0b29cb0994130fb76ac7315a64e77",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/TimeProvider.kt"
+    },
+    {
+      "key": "com.example.app.minus(^ext:kotlinx.datetime.LocalDateTime,kotlin.time.Duration)",
+      "fp": "590aa1eda85b50fc0f195d67daa39950475f44292205d08ab553238fbd4175fa",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/TimeProvider.kt"
+    },
+    {
+      "key": "com.example.app.ServerBasedTimeProvider",
+      "fp": "a6fad1042b47417dabb31fdc12927db2f3cf2437f7e0c609fc614e6c68db7f86",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/TimeProvider.kt"
+    },
+    {
+      "key": "com.example.app.FakeTimeProvider",
+      "fp": "e4d874e152d40f5812aa5a87fda757ce11090c910be084c0d42abc4dddb920b1",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/TimeProvider.kt"
+    },
+    {
+      "key": "com.example.app.URLs",
+      "fp": "8ca157ba968941aa222482797349d8b9b5f3406aca0838cebd13faa598b29798",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/URLs.kt"
+    },
+    {
+      "key": "com.example.app.Day",
+      "fp": "5dd9818c01a2324efc6ea5d4888df804b75b9fd88731d615b2067a637936659a",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/View.kt"
+    },
+    {
+      "key": "com.example.app.TimeSlot",
+      "fp": "02e3ee6d9066b00e6503ff8c79e9e1c029c642fbe1f84105449855f7f457819e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/View.kt"
+    },
+    {
+      "key": "com.example.app.buildAgenda(^ext:com.example.app.Event,kotlin.collections.Set,kotlin.collections.List,kotlinx.datetime.LocalDateTime)",
+      "fp": "b705ea9303479398134724e965f89b9bd8945f6ead1af4f801dbb9afafdb8f6a",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/View.kt"
+    },
+    {
+      "key": "com.example.app.SlotTimes",
+      "fp": "596f3ae987296b91e13d64d053642195eb65eca0128294498fb21242d872abfc",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/View.kt"
+    },
+    {
+      "key": "com.example.app.groupByTime(^ext:kotlin.collections.List,com.example.app.Event,kotlinx.datetime.LocalDateTime,kotlin.collections.Set,kotlin.collections.Map)",
+      "fp": "b9c531de429e7ddccfcb5eee1a83b23d3525ca7b6fe9514f8c7ae4e67143cc01",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/View.kt"
+    },
+    {
+      "key": "com.example.app.asSessionCard(^ext:com.example.app.Session,com.example.app.Event,kotlinx.datetime.LocalDateTime,kotlin.collections.Set,com.example.app.VoteInfo)",
+      "fp": "ce1fbe8fc701c4d409d3a521f2d1d23aad2be4aa093f6537e4b8cbe3125bd9cd",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/View.kt"
+    },
+    {
+      "key": "com.example.app.speakerLine(^ext:com.example.app.Session,com.example.app.Event)",
+      "fp": "fe9bac84646696665e89bb3bae008a3e8311009f24c7fd0c155f2ffa2d824b2c",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/View.kt"
+    },
+    {
+      "key": "com.example.app.di.AppGraph",
+      "fp": "a823fb29a09bf24594ef2d1d4f004e2b3c0f0d676a0dde8964549c092ca78828",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/di/AppGraph.kt"
+    },
+    {
+      "key": "com.example.app.di.Year",
+      "fp": "6a1bfea1c31bc1721ee50313dbfacbca9a6d10cc7cac17a9aaa844c6f8b8c99e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/di/Qualifiers.kt"
+    },
+    {
+      "key": "com.example.app.di.FileStorageDir",
+      "fp": "eaa84e9be92fbdc4cec898c0d3bf2a9a157e6ee1308a71bd76bbb355cd026cfe",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/di/Qualifiers.kt"
+    },
+    {
+      "key": "com.example.app.di.YearGraph",
+      "fp": "e95ec3ac9955f434d10beba8be29ef815408c1021d7c63303307554d959de881",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/di/YearGraph.kt"
+    },
+    {
+      "key": "com.example.app.di.YearScope",
+      "fp": "b609c63a5b2ac607838cc8e3c7197de703ee8e00d1b2507f5c5bacf4e0f46a43",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/di/YearGraph.kt"
+    },
+    {
+      "key": "com.example.app.navigation.navigateByLocalNotificationId(kotlin.String)",
+      "fp": "43400505caf2461987ee783f3b28f3e6fc4ca0bcf0893380c245820da05a00d3",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavHost.kt"
+    },
+    {
+      "key": "com.example.app.navigation.navigateToSession(com.example.app.SessionId)",
+      "fp": "ca9ed77f1ccae0e629081591c9c99eb0de0cc0b78ac5161680e78165fe948818",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavHost.kt"
+    },
+    {
+      "key": "com.example.app.navigation.NavRequest",
+      "fp": "b0b4bb6475b3b800d8b21a2d540edbb07d7d244f5b4d095468ad05ffb2bf4da9",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavHost.kt"
+    },
+    {
+      "key": "com.example.app.navigation.notificationNavRequests",
+      "fp": "2fba85c696c479391cd256b9ec538f08b7f98918f774a8a744a2bde34222725b",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavHost.kt"
+    },
+    {
+      "key": "com.example.app.navigation.NotificationHandler(com.example.app.navigation.Navigator)",
+      "fp": "5f3643e326dc00147d920ff2e0856ac3eef29baff96d2845140a1d049bfba98d",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavHost.kt"
+    },
+    {
+      "key": "com.example.app.navigation.NavHost(kotlin.Boolean,kotlin.Boolean,kotlin.Function1)",
+      "fp": "2bd76739b36cd6d15e0ee3cf9ca1d6a8919a87597e8cd654e36307d0c654abb4",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavHost.kt"
+    },
+    {
+      "key": "com.example.app.navigation.noAnimationTransition",
+      "fp": "1dd072c758fc389ff8433abf376fe421283fc575a553440c20b018668cca0e88",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavHost.kt"
+    },
+    {
+      "key": "com.example.app.navigation.noAnimationMetadata",
+      "fp": "9c48846f7bef7b3c8fca6f432f2cd5d87eca623578d360b8e4355fd9332d826f",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavHost.kt"
+    },
+    {
+      "key": "com.example.app.navigation.screens(^ext:androidx.navigation3.runtime.EntryProviderScope,com.example.app.navigation.Navigator,kotlin.Function0)",
+      "fp": "66097db4f649a36c018ea5fcc558fe5f9234e7f3ac1e9b99c6bf2d526afd65c2",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavHost.kt"
+    },
+    {
+      "key": "com.example.app.navigation.bottomNavDestinations",
+      "fp": "8b61878f662f9b8ac73856a6702aca9bdcc8a677e92a1f6e668894094d9ce999",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavScaffold.kt"
+    },
+    {
+      "key": "com.example.app.navigation.NavScaffold(com.example.app.navigation.NavState,com.example.app.navigation.Navigator,kotlin.Boolean,kotlin.Function2)",
+      "fp": "4042b681edf580aaa4df6485a3446ac5e29aef45245d4cd9c8f237fdd7528f06",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavScaffold.kt"
+    },
+    {
+      "key": "com.example.app.navigation.isKeyboardOpen()",
+      "fp": "24aacf4cb9b6cf476bcde0ed305f53130d0ce1110d059359e005ab6e768ab4d4",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavScaffold.kt"
+    },
+    {
+      "key": "com.example.app.navigation.BottomNavigation(com.example.app.navigation.TopLevelRoute,kotlin.collections.List,kotlin.Function1)",
+      "fp": "5463059539fa7dbdc547246f440fb195cbf5621ab0ba651ab267986623fff5fb",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavScaffold.kt"
+    },
+    {
+      "key": "com.example.app.navigation.SideNavigation(com.example.app.navigation.TopLevelRoute,kotlin.collections.List,kotlin.Function1,kotlin.Boolean)",
+      "fp": "bdec52a207754654722810b9676685b9c4e7e3b50f3f1938e901d1e46e9dc696",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavScaffold.kt"
+    },
+    {
+      "key": "com.example.app.navigation.rememberNavState(com.example.app.navigation.AppRoute,com.example.app.navigation.TopLevelRoute,kotlin.collections.Set)",
+      "fp": "2d573fa72408fa72ade3c30c4d3446529f2f86f62d1ba6e4384b2d9c7f3717b4",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavState.kt"
+    },
+    {
+      "key": "com.example.app.navigation.NavState.toDecoratedEntries(kotlin.Function1)",
+      "fp": "62045fd403856e9da0f2dbf77cae36ec8e4f22ad427143c8784cde7cb5c0bd53",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavState.kt"
+    },
+    {
+      "key": "com.example.app.navigation.NavState",
+      "fp": "c5dcf6587ef992c122963abd35e37559f37ba712905938e938916ef91cda51c4",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/NavState.kt"
+    },
+    {
+      "key": "com.example.app.navigation.Navigator",
+      "fp": "8fc8cf8ae09f06638e9dab8d6c852d5e3fc8e42dafd65d3f43b60fac0c565606",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Navigator.kt"
+    },
+    {
+      "key": "com.example.app.navigation.AppRoute",
+      "fp": "8cd42412090f94f003d5e8b8efd2dd5fd7af7f5d55de01bb0fa30c2c4478527b",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.TopLevelRoute",
+      "fp": "d560ddc0d76320eb5ef4f32499479f608d026ac416a87232b49cc6a9aac00362",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.ScheduleScreen",
+      "fp": "0625e54f28ef194706a3d8ea0e4a272b5b93ab93a9726382da49335f1240ab06",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.SpeakersScreen",
+      "fp": "fa6f81c43a4ede4e07d05b2d770986fa2fe832e28e78e2d4af44dccfa324c5ec",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.MapScreen",
+      "fp": "8595e04318cb146a1c7288b5b0ce96d1989cc4f36eb5f0a80d36047d8ec0f49e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.PollScreen",
+      "fp": "13a4c0a27377e348cd53c227fc74bec594ca84d39e8eb9123434b271a6593164",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.InfoScreen",
+      "fp": "87adbb8e7902f29f60bdd69a0f6c82e357cae7bf653884c6ac09997800f0bced",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.AboutEventScreen",
+      "fp": "9f296d4c9d0dcdb4da37c3f17312111bd58ec854a3403980fb2276391978bbb8",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.CodeOfConductScreen",
+      "fp": "90624b4048c5e8473ac379ec102ef59e465c4db2555b5e48dba6212522157705",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.AboutAppScreen",
+      "fp": "31850d80618756eee65d7dcaf4be6627a40a6222bd6e4bcfce96088a2a751e6d",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.StartPrivacyNoticeScreen",
+      "fp": "4c6118069a66b3a0cd0ce2e495c4b218c27a3e08a49c5961eb8ba794b1495003",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.StartNotificationsScreen",
+      "fp": "4c7cf4fdd7fb97af290fe8d5417a98ba65595a28405c6b45229c4100d0fa1951",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.AppPrivacyNoticePrompt",
+      "fp": "1e3fcf580882d0504bd71da7ef7c89ed6db258f6f195d0fdb403f07c06bfa357",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.SettingsScreen",
+      "fp": "4f90961af00bb19fa9174eb985ab45a65ddab8ec623c88bec0a3556a52ac42a6",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.VisitorPrivacyNoticeScreen",
+      "fp": "4555edb66c80f84176f4d1a3939b0240fec49a3e981eab72203084cd0e685af5",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.AppPrivacyNoticeScreen",
+      "fp": "4069af61c4e01da36fd180088a09493ecf1aefdaac54c48df506071de2e55ed6",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.TermsOfUseScreen",
+      "fp": "5ad083d794f4444bf9dc623aab4ccb7bc949ec61895cc52b1e2b4a687038f3e6",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.AppTermsOfUseScreen",
+      "fp": "7dfa8a008098ac2c360bd7143622b20de6bd0a1c1c84b29b32af4507b02dc2d3",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.LicensesScreen",
+      "fp": "c51fa591313667398998a8a0abf8084c725c3dd2623146a3b5ffea4a03b258a6",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.SingleLicenseScreen",
+      "fp": "c9893e0d761100cd1257f1fbd58e4383ca6c3b9a5603bbdc9aa4a7a08647ebf9",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.PartnersScreen",
+      "fp": "4d4f2c5b563de885528e5307b292869a695f60c6e2042fb80933fe17e93bd443",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.PartnerDetailScreen",
+      "fp": "5acf798cb3a9f50e095f9ed7ac1b21864e95e36a94ad283ae82bcd598af4d364",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.SessionScreen",
+      "fp": "cc987647943df99d9218386d81384c6a7a7e4a0bcc4ed23913a76bcc72db61f3",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.SpeakerDetailScreen",
+      "fp": "d59e73bad7eb3c91cb52850d0a1a450268012e8c1016428dbd4016fd0aefae65",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.NestedMapScreen",
+      "fp": "c5e67a305660b3df75b0bb1e7d0dcebaaf1e092382476f64a52be0b42e703a08",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.PollTopicScreen",
+      "fp": "83227ad62ae193781cf7a6162c0e3a8d92da7cd7a682e7bd99bba2d399f9bd59",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.PollOptionScreen",
+      "fp": "36f12bebe36b546db25d940d3dbbc71a33fbd854086306e432986657eff24b86",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.navigation.DeveloperMenuScreen",
+      "fp": "d5a9a92a66f8e69d5d6f59fa98b4c846b2ac0b77eefff921c0ab2ea83d0cf202",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/navigation/Routes.kt"
+    },
+    {
+      "key": "com.example.app.network.ApplicationApi",
+      "fp": "bb8e3d1342b23c953af0b75fc85181feaf00dfff85be44243cf63999c13e0fc2",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/network/ApplicationApi.kt"
+    },
+    {
+      "key": "com.example.app.network.YearlyApi",
+      "fp": "76550e9b88936152b38bba928af93dd9c86bf11d3256a6b3bc886f87e46734b0",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/network/YearlyApi.kt"
+    },
+    {
+      "key": "com.example.app.screens.AboutAppScreen(kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Function0)",
+      "fp": "d2990d074b599c982c6311858b4c45bf9e33dda9662b5fe6ea20ef656596eabf",
+      "covered": true,
+      "sigFp": "7c15265876a0bea4fe310be0d0aa40b92262cf16b5cccfb4491b149343411a5d",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/AboutAppScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.AboutEvent(kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Function1,com.example.app.screens.AboutEventViewModel)",
+      "fp": "fc964da285d6e53e9370e7b2fabf5ac718cf171c7f3bc2758529b8e9347e536a",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/AboutEvent.kt"
+    },
+    {
+      "key": "com.example.app.screens.EventCard(kotlin.String,kotlin.String,kotlin.String,kotlin.String,kotlin.String,kotlin.collections.List,kotlin.String,kotlin.String,kotlin.String,kotlin.Function1,androidx.compose.ui.graphics.Color)",
+      "fp": "17aa651c7a76e1b902d2064139deed28e903908408dd55e658e4a4eb9d850b45",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/AboutEvent.kt"
+    },
+    {
+      "key": "com.example.app.screens.AboutEventAction",
+      "fp": "987a1772caf3102bcc180b60a674f852ae3713665ff569c5f124bd51ef0db8c9",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/AboutEventViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.AboutEventViewModel",
+      "fp": "ca6430e25b87c1dc41040ceeefa9650cc6062381e9d7563ab060cdd5db21d9eb",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/AboutEventViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.AppPrivacyNotice(kotlin.Function0,kotlin.Function0)",
+      "fp": "6fb99b1020aed7dc8ccdb8a27dc1b208675fd4746c664d0e67657d0850cce603",
+      "covered": true,
+      "sigFp": "81a30f83097178607fa5108b024412b344361e78f645f97f69f5f4f1201176a5",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/AppPrivacyNotice.kt"
+    },
+    {
+      "key": "com.example.app.screens.AppPrivacyNoticePrompt(kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Boolean,com.example.app.screens.PrivacyNoticeViewModel)",
+      "fp": "00ef691c37c245fc01a679279d1ede86fba13c46271037e93f70772f3a257daf",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/AppPrivacyNoticePrompt.kt"
+    },
+    {
+      "key": "com.example.app.screens.AppTermsOfUse(kotlin.Function0,kotlin.Function0)",
+      "fp": "3db40aa361dfb56afd7761035ddf3d88b7b604dfc3861ffb7a0a5693caccf7eb",
+      "covered": true,
+      "sigFp": "bb7dccac30dd04740c0c8a6d74f2ae5dd958b973ba8cd67f2a8a11973b1c40a3",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/AppTermsOfUse.kt"
+    },
+    {
+      "key": "com.example.app.screens.CodeOfConduct(kotlin.Function0)",
+      "fp": "bd38ce7cf33a9e90da29931beb54cd11f10c2715a8ed86d0cbeecc923c7a3844",
+      "covered": true,
+      "sigFp": "16b263d68ba60924dbf487419d67e8833a319ac673f6e0d98a103dee67f00c6f",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/CodeOfConduct.kt"
+    },
+    {
+      "key": "com.example.app.screens.DeveloperMenuScreen(kotlin.Function0)",
+      "fp": "fde24e1e9795658c311b46d22004ffc9b5706a0f66165077a8f8f129b53d58a1",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/DeveloperMenuScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.DocumentsViewModel",
+      "fp": "611fc2e56986d266c855f3362d5939e388709b4766c816c082e0c36eafda7c1e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/DocumentsViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.PollTopicScreen(com.example.app.PollTopicId,kotlin.Function0,kotlin.Function1)",
+      "fp": "3c43fcf482b877459df11a8152f9628b95c8f35b21b56aa015521484ef5bbd51",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollTopicScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.PollOptionCard(com.example.app.PollOption,kotlin.Function0,androidx.compose.ui.Modifier)",
+      "fp": "84d058549f6c569c787f812c911afba5877c5e3c2d17185633b5b00ae61ec9c5",
+      "covered": true,
+      "sigFp": "1a0aff5f2cce4ca22bab78c18e6e183a7f49df593f1c29780a947ca50196350e",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollTopicScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.PollTopicViewModel",
+      "fp": "2a6961b38de9d96baac454c08514e1fee1f4e8d26a43385a9d602fe3bc9e7288",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollTopicViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.PollOptionScreen(com.example.app.PollTopicId,com.example.app.PollOptionId,kotlin.Function0)",
+      "fp": "5f8fa73585656d767b2af50db3748982e25bcadf53578186d40d4aa201f39c48",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollOptionScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.WinnerBanner(kotlin.Boolean,androidx.compose.ui.Modifier)",
+      "fp": "dd013ed061182aeff66e61b1de70e5fccc1292bc13fdfae1e72097670bdf17e3",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollOptionScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.WinnerBannerNarrowPreview()",
+      "fp": "0e8a6d5d8d5179209886d5fa55a76982ab336f403d133b2b496d0d3c2acfb4fc",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollOptionScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.WinnerBannerWidePreview()",
+      "fp": "9630d657cf4e3edef0ab1660f78fedaf032b44371702e6267171cb33d8787ef8",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollOptionScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.PollOptionViewModel",
+      "fp": "8b7daaa57b15f4b62cbc867d310a4eee25464c21d46c90bbbce35fe2a174803b",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollOptionViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.PollScreen(kotlin.Function1)",
+      "fp": "2952ef5c02d7fd2dfbd7cad92023485838bfaf6b866f70a9a59420753d486d68",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.RadialBackdrop(androidx.compose.ui.Modifier)",
+      "fp": "5498e68f42f3a5eacba89c1fa91791f72e427ff000d0f07e0ff806bd3907ec28",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.PollTopicCard(com.example.app.PollTopic,kotlin.Function0,androidx.compose.ui.Modifier)",
+      "fp": "a0305c24a3ed2918c9be047df19c08b578727f57b5f2bb43a85f3cf0a29e1300",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.PollOptionCard(kotlin.String,kotlin.String,kotlin.String,kotlin.Boolean,kotlin.Function0,androidx.compose.ui.Modifier)",
+      "fp": "2ddcc85824ee999bd184b334b2305b0e7adaa8585cdbc36e999982b2123bf847",
+      "covered": true,
+      "sigFp": "0ee27b9b29624535bd6311af10de3d50ac0b803affeabbdac8bcf4a29ac038bc",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.PollViewModel",
+      "fp": "a388549ea5596075826b734dbdfb21fce55acf7f81b0204ab5295f7800f6a256",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PollViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.MemphisCream",
+      "fp": "7d5b6edea83984d17f169490f5fe87ef901bbcb938543afc391dfff5e5a02f38",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.MemphisCreamSoft",
+      "fp": "cbfbe0242527f59815a2ebec2453dd9628fd81532a62123b60632ac5ea3d0a08",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Coral",
+      "fp": "648bffb305686025f7960a18c6d2d344d0108739118b17b4a219e7897ac0f62c",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Mustard",
+      "fp": "964365db5ff4eeeee65c9065f060a742e6ce5f24095191f0471bc17e6f5561bf",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Teal",
+      "fp": "f613c4e284eceb34272f8aa433e2a413be0fba69f0656faa9a1bd534890ce3d2",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Lavender",
+      "fp": "4062f808e654a485c479b2da9a6ffb34bf3a693073afcf23547f47dbe7392d9a",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.HotPink",
+      "fp": "965a330483cdb571d24c89439b833eb898de4d2a9d2945badd78b16da0580379",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.MintFresh",
+      "fp": "f4a654aa2a9f5755a251f02d960cde6570b97183f3b9a70c73a8ac6677848a11",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Charcoal",
+      "fp": "03f35317d5a1315ce846c5cf6cba0a1ef4e972478b2f0b30ae98d3962c462a00",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CharcoalSoft",
+      "fp": "d9d08233ef2aab4acaf1cf5747b19d6925dd6c4cb646a8e5886ef7d96f28fc92",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.tileColors",
+      "fp": "ce5b5a5cf9d82c04d2ac64b341090dec528ce89e5c53684597cf289a8b68a0ed",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.InfoScreen(kotlin.Function0,kotlin.Function1,kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Function0,com.example.app.screens.InfoViewModel)",
+      "fp": "f4a25baba7d11087bdff252e608b7762f8b294c4fc89ff4899e319dda7f29006",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.MemphisHeader(kotlin.String)",
+      "fp": "7a0025fe5248f4f418fbc82b22944794e1bba0c2b1d911106c3063584ea77c50",
+      "covered": true,
+      "sigFp": "823dd9bb7406d3ea78f90e04b80c01fdcf0b8116d605954dd0fdbff9d55ba8c3",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.MemphisMenuTile(kotlin.String,androidx.compose.ui.graphics.Color,com.example.app.screens.Ornament,kotlin.Function0)",
+      "fp": "534f4ffa3ea2679bfa74f991f090447cfebc8100b47c173a23158a1d5b736554",
+      "covered": true,
+      "sigFp": "a31b7cb5ec781628c3bb9276fd19aa724fea057805b5fc0019a1235bc92a29d3",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.MemphisSocialTile(androidx.compose.ui.graphics.vector.ImageVector,kotlin.String,androidx.compose.ui.graphics.Color,kotlin.Function0,androidx.compose.ui.Modifier)",
+      "fp": "27fb49047f02d62f1f6909df0411bec4497ad2c85a0b6ae1e5cc9f0a9f08cb32",
+      "covered": true,
+      "sigFp": "3e3124b5b56b3451fba62ae0fef00517d06a08cec052c503be90c3cbb6bedb28",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Ornament",
+      "fp": "b705dc6087dcd470402e54c17d3ba1f4cb6a7201a18af6e74e5c9cb63249ca92",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.ornamentFor(kotlin.Int)",
+      "fp": "c0c9d33fb65a56396a8465592b1dc3cf583261695d67e0d17a82f35c071e0a52",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.OrnamentShape(com.example.app.screens.Ornament,androidx.compose.ui.graphics.Color)",
+      "fp": "64fa4a7703471c12c1410591f474f522c290d6f35b166a96b0ca8fe1a7c6471c",
+      "covered": true,
+      "sigFp": "96ca37a05b6fa448467df8303de66e54d37b29d389a842306ba25336963f60e9",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.MemphisDecorations()",
+      "fp": "77797d3dc9184be268f3cd901270974491fde1b7c70ccdded2db14a515fb6617",
+      "covered": true,
+      "sigFp": "1adc4bfcb0e78fdd75c7c2590a6d7c3c24f1a9aaab32d8163b8b74b98fa158e2",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.InfoViewModel",
+      "fp": "1fade9f81f37f8b7816a6042a8b5f8c1ddff9535c7a8f2edf22c1b56cb341328",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/InfoViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.asSvgOffset(^ext:androidx.compose.ui.geometry.Offset,com.example.app.screens.Svg)",
+      "fp": "d57d7184caf63f6fec5afd8117edd349ac2b9ab2acdcf1ff73d79d040a7a0732",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.NestedMapScreen(kotlin.String,kotlin.Function0,com.example.app.screens.MapViewModel)",
+      "fp": "4f416da422c51f1b1142398c7d62c9439745bfdacca29c059e7e5b234966a6b9",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.MapScreen(kotlin.Function1,com.example.app.screens.MapViewModel)",
+      "fp": "249c5b11b2f08394346626ef561a15e0ce9c5bf3335b2da4b8ba017d31b1b3bb",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.MapScreenImpl(kotlin.String,kotlin.Function0,com.example.app.screens.MapViewModel,kotlin.Function1,androidx.compose.ui.Modifier)",
+      "fp": "753c0c7c13cae464efa3949247a506e242f9df5b9d9ba339cd5bcc6c4eadb64b",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.StaticMap(androidx.compose.ui.Modifier,com.example.app.MapData,com.example.app.RoomData,kotlin.collections.Map)",
+      "fp": "25bebbe7a3b66ecb9168ba74c49b18d22f3d251a86582d1f73ba35fc94a3ed60",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.MapState",
+      "fp": "386c3c8e3505ee8e56a54bbba6d1c734306bd39e61cd7396cf90d96e3033c409",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.mapStateSaver",
+      "fp": "8f4abc0e9bb9cd27f6d859db41dfdde1f24c46c22a663c92bae91fc0df823505",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.rememberMapState(kotlin.Float,androidx.compose.ui.geometry.Offset)",
+      "fp": "b632d8df7be8ed22493579b49c5206fe43f79f9b1d87b680f4cf6ffa6ca19b6f",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.MapWithControls(com.example.app.screens.Svg,kotlin.Float,androidx.compose.ui.geometry.Offset,kotlin.ranges.ClosedFloatingPointRange,kotlin.Function0)",
+      "fp": "0c373bfe041475b6ce41b0d4475ed88c3436a792955d7a52ddce2516cfde66e8",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Map(com.example.app.screens.Svg,com.example.app.screens.MapState,androidx.compose.ui.Modifier,kotlin.ranges.ClosedFloatingPointRange,kotlin.Boolean)",
+      "fp": "5f685c3d974e30b16dda9bc2cd587b7ea0b37cd00039c3c404268b9eeccafc5f",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.MapContent",
+      "fp": "2fe4757889830bc89f1548f84e6a39e2f53a639972e110d4da6c8c852b105f6b",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.MapViewModel",
+      "fp": "71fbec1585a7283befc656076c94769e7231f19450144482730f61180a54c5ff",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/MapViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.NotificationSettings(com.example.app.NotificationSettings,kotlin.Function1)",
+      "fp": "fd0cf8fb104237172ae6cd4b34ef54f000241ddb97f6a16a82bf418e9f1119f6",
+      "covered": true,
+      "sigFp": "214085541239b018fdf88c75e4ef794ca7b5b0434bf74a1743e33231f23298e4",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/NotificationSettings.kt"
+    },
+    {
+      "key": "com.example.app.screens.PartnerDetailScreen(com.example.app.PartnerId,kotlin.Function0,com.example.app.screens.PartnerDetailViewModel)",
+      "fp": "39f90d73010ee529fd3268600e4fe9707a1038774fea12c3bb66274a287b777a",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PartnerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.PartnerDetailViewModel",
+      "fp": "d8c9f493db8dea43aa981a66f60b907898dd533c8f5b1a47f6662adb4c758c96",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PartnerDetailViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.PartnersScreen(kotlin.Function0,kotlin.Function1,com.example.app.screens.PartnersViewModel)",
+      "fp": "d1b9a3afe4a32f07a60f2712251d7c0b9df39f404c1839fe6712a5828cf33b08",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PartnersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.PartnersViewModel",
+      "fp": "c1cadebd75fd4754ba01242f5514ab14f43a24d5afe7740a56fbacebc5675fee",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PartnersViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.PrivacyNoticeState",
+      "fp": "857b6a71342e47687cd5c057956864b29848b487c81419358036f60a8c7ef521",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PrivacyNoticeViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.PrivacyNoticeViewModel",
+      "fp": "03610820439b0d28a169e2be233dc53febb6aa9ec78dae3796a4bdf7c9eedbd0",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/PrivacyNoticeViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.InkBorder",
+      "fp": "1d3b751e007d8dccf8ab8eda4c063b2e7bd96d35cd10d99c55adcf00a7f0c45b",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SkyTop",
+      "fp": "0c95cb5704eb38d6d4484de53c4246dd4d93cf27381c7ded9e0ed79f071a880e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SkyBottom",
+      "fp": "46a349d10475c0659185f2b33ef15327c6fabfcccdea8651bbd15563f4e82b2e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.PaperCream",
+      "fp": "5c328ea69b05fb1eb2a42db6497d386d239ffa3ed27c43e8756d0f037cf53064",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CloudWhite",
+      "fp": "d4fb0c5e1f1c1e049c8572a0336ab34b7691ec2a71f1b752cb7892a497be0edf",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.InkText",
+      "fp": "19f5e3474d9da181575509211674942de1e0f0034b3f377b76ac11ac7222c71a",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SubtleInk",
+      "fp": "d9189194ca0aa081ea162e5264234f3a43fe87e79aaca2df5165a85c5e220d35",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CartoonSky",
+      "fp": "3c3be096ffa4bd3b5156ca776730ee42fb16539480eabb0860803f61294b91ee",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CartoonPink",
+      "fp": "d349040d49243147f1b6e4c0865fad1625494d91bce14a46787862c5a454df64",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CartoonMint",
+      "fp": "811f2ebc475a73da13d1d183201c97235ba4fa160e62476243f11991e491b7a4",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CartoonYellow",
+      "fp": "f2683e1bd95af08477c713bee372d8e66da7cad32e8be373d467063edf0e61a8",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.AccentPurple",
+      "fp": "571080a74f131e15113e8aab5a725c3391ea1c92357d3ed9abfe61ee147bc527",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.AccentOrange",
+      "fp": "551ed7eba2c1f6336f298fdc50d2fc8ec2ad3e1ad19ef30b759f113a2208c586",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SkyColors",
+      "fp": "e957ace04d49a4ae2e1e3695d11e1fa09eb9b30333db3511eaa91c9240b8e945",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.ScheduleScreen(kotlin.Function1,kotlin.Function0,com.example.app.screens.ScheduleViewModel)",
+      "fp": "503938c710c9255b373df657845bf630fe940d811eff525e706f9f53c9d1b0f1",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.ScheduleScreenContent(kotlin.Function1,kotlin.Function0,com.example.app.screens.ScheduleViewModel)",
+      "fp": "96dcbceb96bc358c6f795b3c489c783773efafcee8d4318a6004e2b235bcd053",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SessionDivider()",
+      "fp": "3408a21b45f9a718ba57a72dfc43ae6a6a785747d92e9690bc08380bec70be19",
+      "covered": true,
+      "sigFp": "0d5e1905ce7c0c3b557d4d3aa67a3f35305aa86b8e891780f016600fd4dde3f1",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SkyBackdrop()",
+      "fp": "ff13d2e01d22524b8d2e3b11e49be8af8f8134e39c11710ecd13999e24ba985a",
+      "covered": true,
+      "sigFp": "ac564ea24940ce7ec271a41ddf8442c4b442eab182b63267770543abef2c4130",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SkyCloud(androidx.compose.ui.Modifier,androidx.compose.ui.unit.Dp,androidx.compose.ui.unit.Dp)",
+      "fp": "f1cdb2594f1a6d98d92533442d30cb7dca1e6920e3f1631e1d439f92f748646b",
+      "covered": true,
+      "sigFp": "201503c9e950b34cb97ae4bac957855ee62b1b6881950f65b6f1cd10c1715ab3",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SparkleSticker(androidx.compose.ui.graphics.Color,androidx.compose.ui.Modifier,androidx.compose.ui.unit.Dp)",
+      "fp": "e3d39db5105c47397b3a7cb70b330af18ca540251eb9fc8e4a833dbf24ca9039",
+      "covered": true,
+      "sigFp": "c3347ab7f86e1d77a2bec0d75e77dad5423ef56ce270c1a362e47d63797fc017",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.ConfettiDot(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.unit.Dp)",
+      "fp": "4110c0b0d23a66bf53e1098ab8276b55fd00e0469d4bb45b6fd98522adcdfdb1",
+      "covered": true,
+      "sigFp": "d79b16198799ce69c6c49c919dc50587aba32e76df08410e59d3deb37f8b6f0a",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.StickerFrame(androidx.compose.ui.Modifier,androidx.compose.foundation.shape.RoundedCornerShape,androidx.compose.ui.graphics.Color,kotlin.Function2)",
+      "fp": "94cb85cd5ea6586e38d9f6a3611ab3bbde09f96cd5c50f9a20afeb8dc1e94480",
+      "covered": true,
+      "sigFp": "db374dffd046361d4c2c7f49ac9b05b3b285b9e09f1cdcfb9e14808119368bfc",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.NowButtonContent(com.example.app.screens.ScheduleContent,androidx.compose.foundation.lazy.LazyListState)",
+      "fp": "4ed08d8d2866fc80107bca6a1291f1385b9d8c8ec5d5b75914e05fbdd5a8fe7d",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.computeNowButtonState(com.example.app.screens.ScheduleContent,androidx.compose.foundation.lazy.LazyListState,kotlin.Boolean)",
+      "fp": "621050caf0f3d5599a9bf43fcb80683f09af31d10242205aa64b0144e0834435",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.lastVisibleItemIndex",
+      "fp": "039a11e8bfe410eb5e5c2b91360f51bddc8f98a3488c1f868d4835625766fc4e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Header(kotlin.Function3,com.example.app.ui.components.MainHeaderContainerState,kotlin.Function1,kotlin.Boolean,kotlin.Function1,kotlin.String,kotlin.Function1,kotlin.Function0,com.example.app.screens.ScheduleViewModel)",
+      "fp": "c2762a73485d8c271b0ed457227d448a0254bfc5256f9fab700740c44af1d05c",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.ScheduleList(kotlin.collections.List,kotlin.Function1,androidx.compose.foundation.lazy.LazyListState,kotlin.Boolean,kotlin.collections.Map,kotlin.Function2,kotlin.Function3,kotlin.Function2,kotlin.collections.List,kotlin.Function2,androidx.compose.ui.Modifier)",
+      "fp": "078d15126034ed9c405dfd5c4cc0433483a541307ab3a4f07d878ab60800167e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SessionCard(com.example.app.SessionCardView,kotlin.Function2,kotlin.Function2,kotlin.Function3,kotlin.Function1,kotlin.Boolean,androidx.compose.ui.Modifier,kotlin.collections.List,kotlin.collections.List,kotlin.collections.List)",
+      "fp": "80ee37dfb20dd4e2f21838349582423b2f12ef364f5ad6334f06e5b74e9c7461",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.ScheduleListItem",
+      "fp": "5eea5b4ec0d1b4dcb2fba4b7a3ecad2235d49a3dbc7474f567e32978cf39582e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.DaySeparatorItem",
+      "fp": "c7967c34e15b5446ec8fa8073cc041d2f803e29aaa9f0a723d86ca4254e92d9d",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.DayHeaderItem",
+      "fp": "a6b355bff82e04007a616128b1b4c718c5f25db6234231f0dbf11ba7484beb0e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.TimeSlotTitleItem",
+      "fp": "5d84b4349cfda2943ded1b185b3e5883b7c27974b2d701a1bb6a0f2cd7c923ce",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.NoBookmarksItem",
+      "fp": "af5bffcf7df0fc70c365e95d20d1484a9e20464e140d1d8f9657957fd3520dd1",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.SessionItem",
+      "fp": "e584e75c81c381fe5a0928a1982fecf199887354d9b8e91c0f291f4f9f05a2e9",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.ServiceEventItem",
+      "fp": "271e49e3782a7a9d276acf0a30f1fe50b40687720a3e41ece80880b6b0febe0b",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.ServiceEventGroupItem",
+      "fp": "cf639410c204029f651a0566870bca9a938f17c0001bf55c6463383329029d7a",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.ScheduleSearchParams",
+      "fp": "88b40fb56afd09185825102e5fbf200ffdc53574b731ba3192e4b9a7d3d15372",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.ScheduleContent",
+      "fp": "056702f8709440970f8b68ac608f37f652aba99349ec7ead6405e8754aa398ed",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.ScheduleViewModel",
+      "fp": "3796af4e945fbab44266814eec0d941b5a1fefa7c69c4270e2549619ad2a7f89",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.SessionScreen(com.example.app.SessionId,kotlin.Function0,kotlin.Function1,kotlin.Function0,kotlin.Function1,kotlin.Function1,com.example.app.screens.SessionViewModel)",
+      "fp": "10d999b1d26bf7ba37793983fc8031cdceedc2a8103f4ab168a2faba4b3533c0",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SessionScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.FeedbackPanel(kotlin.Function1,kotlin.Function2,androidx.compose.ui.Modifier,com.example.app.ui.components.Emotion,kotlin.String)",
+      "fp": "0f7696a62c035d8420f3e6e0999a70b05ef356e861b0b9b8e851f813c844f2af",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SessionScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.RoomSection(kotlin.String,kotlin.Function1,androidx.compose.ui.Modifier)",
+      "fp": "0dabfd9214cfa80361b504a43c2564c8589c2e3384f2d3e1704696ed74ac0b3e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SessionScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SessionViewModel",
+      "fp": "0f507f2fafdf585528b9e220f821d8c0af4ac96fd317e0083d07410b9a1062d5",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SessionViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.SettingsScreen(kotlin.Function0,com.example.app.screens.SettingsViewModel)",
+      "fp": "6501c0e30c116246fed17e01f3e2d1c730946c7bb80fc35230e97bf438a31c2b",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SettingsScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SectionHeading(kotlin.String,androidx.compose.ui.Modifier)",
+      "fp": "2fae37ceca296d9f107bc44edba554713ad75b3ab11ac0f877250cdbbcc51add",
+      "covered": true,
+      "sigFp": "6861da135e6df48562bd823ddd945742d68ab3ca878925da2fec13d2b36f7544",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SettingsScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.themes",
+      "fp": "d01b0c43d281f9227d57f815fd4efdff94ccadcee8ec16d500296084c3d95eb6",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SettingsScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.ThemeSelector(com.example.app.Theme,kotlin.Function1,androidx.compose.ui.Modifier)",
+      "fp": "bd7a7134d751cb7835da81e1824498a716d0d3383bc2aa3dec956b958752c7f0",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SettingsScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.ThemeBox(com.example.app.Theme,kotlin.Boolean,kotlin.Function0,androidx.compose.ui.Modifier)",
+      "fp": "dc6ac6e9be2b295018292a59244195e6b0941749c97bc79939b31aa239dcd843",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SettingsScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SettingsViewModel",
+      "fp": "ec2c1dbe3d31aa926b84904b37203c4634ebd8ceb042165230324358adc08006",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SettingsViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.Onyx",
+      "fp": "c9a0dc96578e284da775d6e5a0e7263a8e78de2c2c11be0925d64a13f09e0d64",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Charcoal",
+      "fp": "5864242465b83886d752b503944a7f261592257006d78189f53982469dd5681f",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Graphite",
+      "fp": "23ee4eb940dcd0092da8a605f777e6ffebddb2b81ca494f205a11b3dfe9197d0",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Gold",
+      "fp": "2f7697e32db7fd545222752dfd38a551e70a061315e52b2fd9239509d893bd43",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.GoldSoft",
+      "fp": "cec82ebb13f3847869451d8788b4c2fb42b745940b1cb802a96b9a7a3f265161",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Crimson",
+      "fp": "2db0bb79c5aa9a6819f108ad248ba24cadf4cbc4dcf5c778b1d70d764b622bd8",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.Ivory",
+      "fp": "08e9ecd0846220fdf3914c227bcbb05be3bb5cad90c32fde0d5c86ec132d10bc",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.IvoryMuted",
+      "fp": "b5949e515a5e937f6e05e606356528416b3230a3d66b97e48cd0e49e84674ba6",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.IvoryDim",
+      "fp": "00e14adab955c29ddf9993076ce263fc303839d9343dbcee9fa19431caa04024",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CinemaColors",
+      "fp": "a431c1bb29755ea83ded9b957735c132825f026b537d5e8e6206ae566cce9839",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SpeakerDetailScreen(com.example.app.SpeakerId,kotlin.Function0,kotlin.Function1,com.example.app.screens.SpeakerDetailViewModel)",
+      "fp": "b3741b61820bce5f336439cdca395293ba7dc509330579c3bc0e3cf558f64861",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SpeakerDetailContent(kotlin.Function0,kotlin.Function1,com.example.app.screens.SpeakerDetailViewModel)",
+      "fp": "b111fd4b54da38774231f1c29e59a244f91ae067dee6ae27d59c32d5865b76f5",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SectionLabel(kotlin.String)",
+      "fp": "a2cfa86a699062f31ac67ce203dae96629de95e7b51608337f47e71a480ce618",
+      "covered": true,
+      "sigFp": "624e84b651fe8298e662a26dcc5fd7f864de0a856c796849132f6b594f59e839",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SpeakerDetailViewModel",
+      "fp": "8c159cadbfbbb9a90ac1f6090d15f3b3e3784665e96af60ab92aec34f45d12b9",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakerDetailViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.InkBorder",
+      "fp": "08f32ac6561da98fa34b81720976f8968a31c820ffa9e684f6ddc83ec8fb3990",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.InkText",
+      "fp": "0990656ddf503203ad9e05715e0e5a6ec698c7f1a8bf8583f4fe3a74b6b7730c",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SubtleInk",
+      "fp": "0721e4f395be4ec39300494acef8d1f0f074b75fec91d3f0f6a6812458bca97e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.PaperCream",
+      "fp": "931e3348c51fb28ceeaa2eed8da88f4b621c2a2ea3fca40d4b20fcb1ef10db32",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CloudWhite",
+      "fp": "d4fb0c5e1f1c1e049c8572a0336ab34b7691ec2a71f1b752cb7892a497be0edf",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SkyTop",
+      "fp": "5e356bb7c77cc92d058102b81cd199710576ad86c694ebf930ac0d7e43711ee8",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SkyBottom",
+      "fp": "dc328303082ad5ff3fbf3bdc348314639ab8128e14baf49a334df20eb6dfa623",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CartoonSky",
+      "fp": "8fc94b716182938902edb9003d8185db51d76000466365b4f3a715b2e5f7761f",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CartoonPink",
+      "fp": "721a6325fe2cb77623ce2b60cbd37062c665b75ba13910a8352d77c43e3103fe",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CartoonYellow",
+      "fp": "6178ebaca28a65a19354702ae9c2b8c8252520870544b4c3cf182599006c6b19",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CartoonMint",
+      "fp": "1891bd88a8fb2079cfa2fd8dfabb0dde7a034350e4d5203ca937a9fa503e1b07",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SpeakersScreen(kotlin.Function1,com.example.app.screens.SpeakersViewModel)",
+      "fp": "c299a5cba039b3ea76bd9fe1c2a58de4076dc094715aeba01baaeac7190b7f15",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CartoonBackdrop()",
+      "fp": "1d67f766cfb56c5d57b55116141d097f6a8c6af84641dbe24e5f5ce8b2599219",
+      "covered": true,
+      "sigFp": "283d1271e50143c1c5626520afa12ea85cf82ffe264efe11106d04e32c916081",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CartoonCloud(androidx.compose.ui.Modifier,androidx.compose.ui.unit.Dp,androidx.compose.ui.unit.Dp)",
+      "fp": "4862fdbbe95cf032bf6c56af14ed88dba39d7d522b5eb1b926a797d81088c50d",
+      "covered": true,
+      "sigFp": "1e24eebf84bb47a78b10cf705a57dd83637ecba3eee1d3ebcf80271443ff90f2",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CountPill(kotlin.String,androidx.compose.ui.Modifier)",
+      "fp": "ac4c6c972187884c9e4f3543d9c44e5c7673f49fe99d4a2bea06dd3b677084cd",
+      "covered": true,
+      "sigFp": "d402c4595697dadf8fbdb0a38e4aa321926b5382e6b77da2f536a26382c086a1",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.CartoonSpeakerCard(kotlin.String,kotlin.String,kotlin.String,kotlin.Function0,androidx.compose.ui.Modifier,kotlin.collections.List,kotlin.collections.List)",
+      "fp": "4e5896c113f4cf88f8b060d103a4b6023a7395242b11fb2b1efa1ea52b7f50f7",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.buildCartoonHighlights(kotlin.String,kotlin.collections.List)",
+      "fp": "4658c0cc6441f4b61ce881d52f1ecb84afd9cae28d6b4b6ab9162e1c1c500124",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.SpeakerWithHighlights",
+      "fp": "93ddcc5d70498e03d1a047382becf785e48c986294a2c14fdb5d13c979d163c6",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.SpeakersViewModel",
+      "fp": "9189149898bc3db2d60aa2282473b9d4df3e648c298db8ad0dcb2e94990a0683",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/SpeakersViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.StartNotificationsScreen(kotlin.Function0,com.example.app.screens.StartNotificationsViewModel)",
+      "fp": "a33caa7bfc12c24bfc88bcc8f6bfd145e228a4d7fb904c2a5ed4e029451a24ad",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/StartNotificationsScreen.kt"
+    },
+    {
+      "key": "com.example.app.screens.StartNotificationsViewModel",
+      "fp": "857060104f3b44718940a37ec6bbe8c799ebb97442b81fbf7fc71630af6b4ef9",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/StartNotificationsViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.VisitorPrivacyNotice(kotlin.Function0)",
+      "fp": "64e3b05a78d8aeae0553229010555c02b41792e651bd9aa43ec0b840cc153ed6",
+      "covered": true,
+      "sigFp": "c273823e014461598caeb2e2433963f1252dda02b3eaa7c1d26fbb576f27a08c",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/VisitorPrivacyNotice.kt"
+    },
+    {
+      "key": "com.example.app.screens.VisitorTermsOfUse(kotlin.Function0,kotlin.Function0,kotlin.Function0)",
+      "fp": "057cfe0bb118f686e3e78ee87ca6fa1efb9c4dffc7b111dfb76121c0a18b560a",
+      "covered": true,
+      "sigFp": "80a2d297ca424e63254cb1fe0402a795c2d61b92573e2673f6c4512026cac363",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/VisitorTermsOfUse.kt"
+    },
+    {
+      "key": "com.example.app.screens.licenses.author",
+      "fp": "d3fd672d19da7d7f7e834fa251c1cb8727085c6fe22714b8e03e99af03d01ae0",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/licenses/LibraryExtensions.kt"
+    },
+    {
+      "key": "com.example.app.screens.licenses.licenseName",
+      "fp": "8cdac53703f36396f695ba1e1a37955e9c61ef948ebea320a59ab3655b4f1143",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/licenses/LibraryExtensions.kt"
+    },
+    {
+      "key": "com.example.app.screens.licenses.licenseContent",
+      "fp": "14f31910f33956e563d4071afc65ec2e72e08b9323dcf46815d0de2a12c0811c",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/licenses/LicenseScreens.kt"
+    },
+    {
+      "key": "com.example.app.screens.licenses.LicensesScreen(kotlin.Function2,kotlin.Function0,com.example.app.screens.licenses.LicensesViewModel)",
+      "fp": "c610ced35c098874eb803cce4a61976a64ba40dd0a35973c907d9509d14d1625",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/licenses/LicenseScreens.kt"
+    },
+    {
+      "key": "com.example.app.screens.licenses.SingleLicenseScreen(kotlin.String,kotlin.String,kotlin.Function0)",
+      "fp": "9c1811b1fe04a98160d25d7793c7a6e853be7cdae6de8d58e69ff6ccca544951",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/licenses/LicenseScreens.kt"
+    },
+    {
+      "key": "com.example.app.screens.licenses.LibraryList(kotlin.collections.List,kotlin.Function1,androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.foundation.lazy.LazyListState)",
+      "fp": "24aa332b0c4a06841f01ef386c5865996cccaa9ead4b24cd4137be63e3a98e5d",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/licenses/LicenseScreens.kt"
+    },
+    {
+      "key": "com.example.app.screens.licenses.LibraryItem(com.example.licenses.entity.Library,kotlin.Function0,androidx.compose.ui.Modifier,kotlin.collections.List,kotlin.collections.List,kotlin.collections.List)",
+      "fp": "2a038aeae121d598064ec1ca8bdd08dba17d20049c30c417cc88cb452e9b064d",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/licenses/LicenseScreens.kt"
+    },
+    {
+      "key": "com.example.app.screens.licenses.highlightText(kotlin.String,kotlin.collections.List)",
+      "fp": "621f02721426618292a7b2406016e5b9a1834fe9efca7736be5fff4a54faab1a",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/licenses/LicenseScreens.kt"
+    },
+    {
+      "key": "com.example.app.screens.licenses.LibraryWithHighlights",
+      "fp": "7cd3aeaa93e47615d3d9e271611cf5eb0497c4ad83618930ad5de52c8c4094a4",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/licenses/LicensesViewModel.kt"
+    },
+    {
+      "key": "com.example.app.screens.licenses.LicensesViewModel",
+      "fp": "44f887156b70225b15907844e9879cbe34be53bea773fd3f8cac196beabe277f",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/screens/licenses/LicensesViewModel.kt"
+    },
+    {
+      "key": "com.example.app.storage.ApplicationStorage",
+      "fp": "63ce09761a501ffa6b6ed0b249767f59f7346b8f8cdfff15a1c8e8f3db8b7a77",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/storage/ApplicationStorage.kt"
+    },
+    {
+      "key": "com.example.app.storage.ApplicationStorageImpl",
+      "fp": "2cdbc68204e67c8a53b5d15b684389a1f866e687dcd8e054bcf39e675ed93ca5",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/storage/ApplicationStorageImpl.kt"
+    },
+    {
+      "key": "com.example.app.storage.AssetStorage",
+      "fp": "a98b8f32e33affe1b12454ebff00c589016697fe5af146cd56202d103d95c6bc",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/storage/AssetStorage.kt"
+    },
+    {
+      "key": "com.example.app.storage.DEFAULT_CONFIG",
+      "fp": "9e22910b9674e7b672864ab41d87a3944428ef56c52f4c41b2218cca3720e241",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/storage/DefaultValues.kt"
+    },
+    {
+      "key": "com.example.app.storage.YearlyStorage",
+      "fp": "4d8c468fd0ff5b1c9d891bc33f35ecddb5e2e0b831473fec289e716f48516e1d",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/storage/YearlyStorage.kt"
+    },
+    {
+      "key": "com.example.app.storage.YearlyStorageImpl",
+      "fp": "b403afe57b4d59e486e0c21ac7518a5c749ad82ce5fc8774ed93fb0a9355b54b",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/storage/YearlyStorageImpl.kt"
+    },
+    {
+      "key": "com.example.app.utils.FadingAnimationSpec",
+      "fp": "483f11aa2d856fc318383e0238d117159c1c66ab910f02b026ece9f1e983bdaa",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/AnimatedContentSpec.kt"
+    },
+    {
+      "key": "com.example.app.utils.BufferedDelegatingLogger",
+      "fp": "d9ae16e9ab55163e92dc538989f66811f826aaec7e6de624b09222ebdcd02ffc",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/BufferedDelegatingLogger.kt"
+    },
+    {
+      "key": "com.example.app.utils.DateTimeFormatting",
+      "fp": "1065991d02c1d1c45fb780e6320ed2c465d1dc95957e99fd6303b6c561fbd142",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/DateTimeFormatting.kt"
+    },
+    {
+      "key": "com.example.app.utils.DebugLogger",
+      "fp": "3527c77711711aab0ffb75086c1d84a22ae445a965c127a5f4bb660adea77cc9",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/DebugLogger.kt"
+    },
+    {
+      "key": "com.example.app.utils.toScore(^ext:com.example.app.ui.components.Emotion)",
+      "fp": "026d5723a2e35041881ac4e9443c6aa855293070cc30012d82d6e7159f69b80f",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/EmotionMapping.kt"
+    },
+    {
+      "key": "com.example.app.utils.ErrorLoadingState",
+      "fp": "373f161c4e7f022c05a864d975be7520e8778522de3951f3a6942827461be2b4",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/ErrorLoadingContent.kt"
+    },
+    {
+      "key": "com.example.app.utils.ErrorLoadingContent(com.example.app.utils.ErrorLoadingState,kotlin.String,kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Function3)",
+      "fp": "84aa035f61c06da25c9a9e830cbd232258b7629471f5d8b1a71a9159286c9326",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/ErrorLoadingContent.kt"
+    },
+    {
+      "key": "com.example.app.utils.Logger",
+      "fp": "fb2f17c1e849be8323cdaa4cf98b52c5b98f885d09474a2f3ca06c0088a50efa",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/Logger.kt"
+    },
+    {
+      "key": "com.example.app.utils.tagged(^ext:com.example.app.utils.Logger,kotlin.String)",
+      "fp": "92e032d195d47527fc57527acd548725ea79b46cb2c5ffc0f8b0a075c6cda674",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/Logger.kt"
+    },
+    {
+      "key": "com.example.app.utils.TaggedLogger",
+      "fp": "73631a73475c8d4ca5a0a404dee5a7fce44da3186291cfb6de152781bff7dea1",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/Logger.kt"
+    },
+    {
+      "key": "com.example.app.utils.NoopProdLogger",
+      "fp": "13d9970a4ac8cb3de1384fd11a8374645922bf6b8c34c0bb595318181ec48a04",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/Logger.kt"
+    },
+    {
+      "key": "com.example.app.utils.LogExporter",
+      "fp": "c9e11fa587e773e4efa5ab2b000f7805ac92671bc46d70d9fde6e25e46edc6bd",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/Logger.kt"
+    },
+    {
+      "key": "com.example.app.utils.MAX_LOG_MESSAGES_IN_MEMORY",
+      "fp": "454fa6c6a2e8008022462476f7acfa07ba44ce8dc921edda70f9126bcb8cbbbb",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/Logger.kt"
+    },
+    {
+      "key": "com.example.app.utils.bottomInsetPadding()",
+      "fp": "4fda87efe643fe9a49be5c1e4a44c41cad938b9b30b73f8dcea0d8a5c5200109",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/PaddingValues.kt"
+    },
+    {
+      "key": "com.example.app.utils.topInsetPadding()",
+      "fp": "6a0cd973bd428c38f2994f1387d9b96c59e0bb2e00f56d0b2301be5ab849225e",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/PaddingValues.kt"
+    },
+    {
+      "key": "com.example.app.utils.plus(^ext:androidx.compose.foundation.layout.PaddingValues,androidx.compose.foundation.layout.PaddingValues)",
+      "fp": "278987ffc9ab3e1dc6b354625cf9af4d40cdb1d9fe8a6bd227f1f8d03715e1a2",
+      "covered": true,
+      "sigFp": "31eab45f1f23efc431982152e02368e95da539a3fc485ccdb4898f3e4b90eb8a",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/PaddingValues.kt"
+    },
+    {
+      "key": "com.example.app.utils.performSearch(^ext:kotlin.collections.List,kotlin.String,kotlin.Function2,kotlin.collections.List)",
+      "fp": "d3183de4c6c4f27e3f3e1922f441505f02f252ad3df503ecfa797eb0ac701231",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/Search.kt"
+    },
+    {
+      "key": "com.example.app.utils.diacriticsRegex",
+      "fp": "cb61ad2ccfb74c1dd0928d2be71bcbe8866a9846572d113a08cc0fd29f1d4014",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/TextUtils.kt"
+    },
+    {
+      "key": "com.example.app.utils.containsDiacritics(^ext:kotlin.String)",
+      "fp": "207bab53859d22867a44013e1f75057a16bf1049c34f21202e497d38b2d9f7c7",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/TextUtils.kt"
+    },
+    {
+      "key": "com.example.app.utils.removeDiacritics(^ext:kotlin.String)",
+      "fp": "1f7515edcaf16e797a56ced284f2476ab999571e86752be0ccb962736490dedf",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/TextUtils.kt"
+    },
+    {
+      "key": "com.example.app.utils.normalizeNfd(^ext:kotlin.String)",
+      "fp": "127cb78550cb0ca39c3213928a4cb0e067892df79c49da8f16dcd32aa6c08228",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/TextUtils.kt"
+    },
+    {
+      "key": "com.example.app.utils.WindowSize",
+      "fp": "28c6ed51fc30aad4c1bd21f2259242093ddb4a432fef92e99706ab967dbff35a",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/WindowSize.kt"
+    },
+    {
+      "key": "com.example.app.utils.LocalWindowSize",
+      "fp": "cc4fa12d816e8300ac400d503222550ff5749c97744de45f3c24205859568335",
+      "covered": false,
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/WindowSize.kt"
+    },
+    {
+      "key": "com.example.app.utils.windowSize()",
+      "fp": "db7b51d398910005119a1ebad481db46f0f986cf47a4db938c636fff5e5cb284",
+      "covered": true,
+      "sigFp": "d2e581c2ca2e4931397e2e6038c41d03ed9950eff4b0ad3fa003dbde5ee0e724",
+      "source": "app/shared/src/commonMain/kotlin/com/example/app/utils/WindowSize.kt"
+    }
+  ]
+}

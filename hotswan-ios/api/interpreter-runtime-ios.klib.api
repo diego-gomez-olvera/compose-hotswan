@@ -1,0 +1,178 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.github.skydoves.compose.hotswan:interpreter-runtime-ios>
+final enum class com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict : kotlin/Enum<com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict> { // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict|null[0]
+    enum entry CONSUMED // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.CONSUMED|null[0]
+    enum entry EMBED_FAILED // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.EMBED_FAILED|null[0]
+    enum entry ENTRY_MISSING // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.ENTRY_MISSING|null[0]
+    enum entry ENTRY_THREW // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.ENTRY_THREW|null[0]
+    enum entry NAME_COLLISION // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.NAME_COLLISION|null[0]
+    enum entry NO_CONTAINER // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.NO_CONTAINER|null[0]
+    enum entry STALE_DELIVERY // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.STALE_DELIVERY|null[0]
+
+    final val entries // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict> // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val token // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.token|{}token[0]
+        final fun <get-token>(): kotlin/String // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.token.<get-token>|<get-token>(){}[0]
+
+    final fun valueOf(kotlin/String): com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict> // com.skydoves.compose.hotswan.ios/HotSwanDeliveryVerdict.values|values#static(){}[0]
+}
+
+final enum class com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict : kotlin/Enum<com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict> { // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict|null[0]
+    enum entry DUPLICATE // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.DUPLICATE|null[0]
+    enum entry ENTRY_MISSING // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.ENTRY_MISSING|null[0]
+    enum entry ENTRY_THREW // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.ENTRY_THREW|null[0]
+    enum entry INSTALLED // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.INSTALLED|null[0]
+    enum entry MALFORMED // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.MALFORMED|null[0]
+    enum entry OFF // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.OFF|null[0]
+    enum entry REVERTED // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.REVERTED|null[0]
+    enum entry STALE // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.STALE|null[0]
+    enum entry SUPERSEDED // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.SUPERSEDED|null[0]
+    enum entry UNRELOCATED // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.UNRELOCATED|null[0]
+    enum entry ZERO_INSTALL // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.ZERO_INSTALL|null[0]
+
+    final val entries // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict> // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val token // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.token|{}token[0]
+        final fun <get-token>(): kotlin/String // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.token.<get-token>|<get-token>(){}[0]
+
+    final fun valueOf(kotlin/String): com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict> // com.skydoves.compose.hotswan.ios/HotSwanDeltaVerdict.values|values#static(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchApplication { // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchApplication|null[0]
+    constructor <init>(kotlin/Int, kotlin/Long) // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchApplication.<init>|<init>(kotlin.Int;kotlin.Long){}[0]
+
+    final val generation // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchApplication.generation|{}generation[0]
+        final fun <get-generation>(): kotlin/Long // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchApplication.generation.<get-generation>|<get-generation>(){}[0]
+    final val patched // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchApplication.patched|{}patched[0]
+        final fun <get-patched>(): kotlin/Int // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchApplication.patched.<get-patched>|<get-patched>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchLiveness { // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchLiveness|null[0]
+    constructor <init>(kotlin/Long, kotlin/Int, kotlin/Int) // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchLiveness.<init>|<init>(kotlin.Long;kotlin.Int;kotlin.Int){}[0]
+
+    final val generation // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchLiveness.generation|{}generation[0]
+        final fun <get-generation>(): kotlin/Long // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchLiveness.generation.<get-generation>|<get-generation>(){}[0]
+    final val keysObserved // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchLiveness.keysObserved|{}keysObserved[0]
+        final fun <get-keysObserved>(): kotlin/Int // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchLiveness.keysObserved.<get-keysObserved>|<get-keysObserved>(){}[0]
+    final val keysPatched // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchLiveness.keysPatched|{}keysPatched[0]
+        final fun <get-keysPatched>(): kotlin/Int // com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchLiveness.keysPatched.<get-keysPatched>|<get-keysPatched>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.ios/HotSwanObjCPrefixMarker { // com.skydoves.compose.hotswan.ios/HotSwanObjCPrefixMarker|null[0]
+    constructor <init>() // com.skydoves.compose.hotswan.ios/HotSwanObjCPrefixMarker.<init>|<init>(){}[0]
+}
+
+final class com.skydoves.compose.hotswan.ios/SlotWalkResult { // com.skydoves.compose.hotswan.ios/SlotWalkResult|null[0]
+    constructor <init>(kotlin/Int, kotlin.collections/List<kotlin/String>) // com.skydoves.compose.hotswan.ios/SlotWalkResult.<init>|<init>(kotlin.Int;kotlin.collections.List<kotlin.String>){}[0]
+
+    final val groupCount // com.skydoves.compose.hotswan.ios/SlotWalkResult.groupCount|{}groupCount[0]
+        final fun <get-groupCount>(): kotlin/Int // com.skydoves.compose.hotswan.ios/SlotWalkResult.groupCount.<get-groupCount>|<get-groupCount>(){}[0]
+    final val slots // com.skydoves.compose.hotswan.ios/SlotWalkResult.slots|{}slots[0]
+        final fun <get-slots>(): kotlin.collections/List<kotlin/String> // com.skydoves.compose.hotswan.ios/SlotWalkResult.slots.<get-slots>|<get-slots>(){}[0]
+    final val stateLikeSlots // com.skydoves.compose.hotswan.ios/SlotWalkResult.stateLikeSlots|{}stateLikeSlots[0]
+        final fun <get-stateLikeSlots>(): kotlin.collections/List<kotlin/String> // com.skydoves.compose.hotswan.ios/SlotWalkResult.stateLikeSlots.<get-stateLikeSlots>|<get-stateLikeSlots>(){}[0]
+
+    final fun toString(): kotlin/String // com.skydoves.compose.hotswan.ios/SlotWalkResult.toString|toString(){}[0]
+}
+
+final object com.skydoves.compose.hotswan.interpreter.runtime/Interpreter { // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter|null[0]
+    final const val NO_LITERAL_PATCH_GENERATION // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.NO_LITERAL_PATCH_GENERATION|{}NO_LITERAL_PATCH_GENERATION[0]
+        final fun <get-NO_LITERAL_PATCH_GENERATION>(): kotlin/Long // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.NO_LITERAL_PATCH_GENERATION.<get-NO_LITERAL_PATCH_GENERATION>|<get-NO_LITERAL_PATCH_GENERATION>(){}[0]
+
+    final val hasLiteralPatches // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.hasLiteralPatches|{}hasLiteralPatches[0]
+        final fun <get-hasLiteralPatches>(): kotlin/Boolean // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.hasLiteralPatches.<get-hasLiteralPatches>|<get-hasLiteralPatches>(){}[0]
+
+    final fun applyLiteralPatch(kotlin.collections/Map<kotlin/String, kotlin/Any?>): kotlin/Int // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.applyLiteralPatch|applyLiteralPatch(kotlin.collections.Map<kotlin.String,kotlin.Any?>){}[0]
+    final fun applyLiteralPatchWithGeneration(kotlin.collections/Map<kotlin/String, kotlin/Any?>): com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchApplication // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.applyLiteralPatchWithGeneration|applyLiteralPatchWithGeneration(kotlin.collections.Map<kotlin.String,kotlin.Any?>){}[0]
+    final fun dropLiteralOverlayKeys(kotlin/String): kotlin/Int // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.dropLiteralOverlayKeys|dropLiteralOverlayKeys(kotlin.String){}[0]
+    final fun forgetLiteralSites(kotlin.collections/Collection<kotlin/String>) // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.forgetLiteralSites|forgetLiteralSites(kotlin.collections.Collection<kotlin.String>){}[0]
+    final fun literalBoolean(kotlin/String, kotlin/Boolean): kotlin/Boolean // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.literalBoolean|literalBoolean(kotlin.String;kotlin.Boolean){}[0]
+    final fun literalChar(kotlin/String, kotlin/Char): kotlin/Char // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.literalChar|literalChar(kotlin.String;kotlin.Char){}[0]
+    final fun literalDouble(kotlin/String, kotlin/Double): kotlin/Double // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.literalDouble|literalDouble(kotlin.String;kotlin.Double){}[0]
+    final fun literalFloat(kotlin/String, kotlin/Float): kotlin/Float // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.literalFloat|literalFloat(kotlin.String;kotlin.Float){}[0]
+    final fun literalInt(kotlin/String, kotlin/Int): kotlin/Int // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.literalInt|literalInt(kotlin.String;kotlin.Int){}[0]
+    final fun literalLong(kotlin/String, kotlin/Long): kotlin/Long // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.literalLong|literalLong(kotlin.String;kotlin.Long){}[0]
+    final fun literalPatchLiveness(): com.skydoves.compose.hotswan.interpreter.runtime/LiteralPatchLiveness? // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.literalPatchLiveness|literalPatchLiveness(){}[0]
+    final fun literalString(kotlin/String, kotlin/String): kotlin/String // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.literalString|literalString(kotlin.String;kotlin.String){}[0]
+    final fun parseLiteralPatchValues(kotlin.collections/Map<kotlin/String, kotlin/String>, kotlin.collections/Map<kotlin/String, kotlin/String>): kotlin.collections/Map<kotlin/String, kotlin/Any?> // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.parseLiteralPatchValues|parseLiteralPatchValues(kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
+    final fun prime() // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.prime|prime(){}[0]
+    final fun resetForWarmRestart(): kotlin/Int // com.skydoves.compose.hotswan.interpreter.runtime/Interpreter.resetForWarmRestart|resetForWarmRestart(){}[0]
+}
+
+final object com.skydoves.compose.hotswan.ios/HotSwanReloadServer { // com.skydoves.compose.hotswan.ios/HotSwanReloadServer|null[0]
+    final fun ensureStarted() // com.skydoves.compose.hotswan.ios/HotSwanReloadServer.ensureStarted|ensureStarted(){}[0]
+    final fun stop() // com.skydoves.compose.hotswan.ios/HotSwanReloadServer.stop|stop(){}[0]
+}
+
+final const val com.skydoves.compose.hotswan.ios/HOTSWAN_CONTAINER_ACK_NAME // com.skydoves.compose.hotswan.ios/HOTSWAN_CONTAINER_ACK_NAME|{}HOTSWAN_CONTAINER_ACK_NAME[0]
+    final fun <get-HOTSWAN_CONTAINER_ACK_NAME>(): kotlin/String // com.skydoves.compose.hotswan.ios/HOTSWAN_CONTAINER_ACK_NAME.<get-HOTSWAN_CONTAINER_ACK_NAME>|<get-HOTSWAN_CONTAINER_ACK_NAME>(){}[0]
+final const val com.skydoves.compose.hotswan.ios/HOTSWAN_CONTAINER_MARKER_NAME // com.skydoves.compose.hotswan.ios/HOTSWAN_CONTAINER_MARKER_NAME|{}HOTSWAN_CONTAINER_MARKER_NAME[0]
+    final fun <get-HOTSWAN_CONTAINER_MARKER_NAME>(): kotlin/String // com.skydoves.compose.hotswan.ios/HOTSWAN_CONTAINER_MARKER_NAME.<get-HOTSWAN_CONTAINER_MARKER_NAME>|<get-HOTSWAN_CONTAINER_MARKER_NAME>(){}[0]
+
+final val com.skydoves.compose.hotswan.interpreter.runtime/com_skydoves_compose_hotswan_interpreter_runtime_Interpreter$stableprop // com.skydoves.compose.hotswan.interpreter.runtime/com_skydoves_compose_hotswan_interpreter_runtime_Interpreter$stableprop|#static{}com_skydoves_compose_hotswan_interpreter_runtime_Interpreter$stableprop[0]
+final val com.skydoves.compose.hotswan.interpreter.runtime/com_skydoves_compose_hotswan_interpreter_runtime_LiteralPatchApplication$stableprop // com.skydoves.compose.hotswan.interpreter.runtime/com_skydoves_compose_hotswan_interpreter_runtime_LiteralPatchApplication$stableprop|#static{}com_skydoves_compose_hotswan_interpreter_runtime_LiteralPatchApplication$stableprop[0]
+final val com.skydoves.compose.hotswan.interpreter.runtime/com_skydoves_compose_hotswan_interpreter_runtime_LiteralPatchLiveness$stableprop // com.skydoves.compose.hotswan.interpreter.runtime/com_skydoves_compose_hotswan_interpreter_runtime_LiteralPatchLiveness$stableprop|#static{}com_skydoves_compose_hotswan_interpreter_runtime_LiteralPatchLiveness$stableprop[0]
+final val com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_Adopt$stableprop // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_Adopt$stableprop|#static{}com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_Adopt$stableprop[0]
+final val com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_BaseIsNewer$stableprop // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_BaseIsNewer$stableprop|#static{}com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_BaseIsNewer$stableprop[0]
+final val com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_ForeignBase$stableprop // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_ForeignBase$stableprop|#static{}com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_ForeignBase$stableprop[0]
+final val com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_Adopt$stableprop // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_Adopt$stableprop|#static{}com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_Adopt$stableprop[0]
+final val com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_BaseIsNewer$stableprop // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_BaseIsNewer$stableprop|#static{}com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_BaseIsNewer$stableprop[0]
+final val com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_ClosureMoved$stableprop // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_ClosureMoved$stableprop|#static{}com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_ClosureMoved$stableprop[0]
+final val com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_ForeignBase$stableprop // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_ForeignBase$stableprop|#static{}com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_ForeignBase$stableprop[0]
+final val com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanObjCPrefixMarker$stableprop // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanObjCPrefixMarker$stableprop|#static{}com_skydoves_compose_hotswan_ios_HotSwanObjCPrefixMarker$stableprop[0]
+final val com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanReloadServer$stableprop // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanReloadServer$stableprop|#static{}com_skydoves_compose_hotswan_ios_HotSwanReloadServer$stableprop[0]
+final val com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_PeriodicSaveDecider_Plan$stableprop // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_PeriodicSaveDecider_Plan$stableprop|#static{}com_skydoves_compose_hotswan_ios_PeriodicSaveDecider_Plan$stableprop[0]
+final val com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_SlotWalkResult$stableprop // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_SlotWalkResult$stableprop|#static{}com_skydoves_compose_hotswan_ios_SlotWalkResult$stableprop[0]
+
+final fun <#A: kotlin/Any> com.skydoves.compose.hotswan.ios/hotSwanRegisterDomainType(kotlin.reflect/KClass<#A>, kotlinx.serialization/KSerializer<#A>) // com.skydoves.compose.hotswan.ios/hotSwanRegisterDomainType|hotSwanRegisterDomainType(kotlin.reflect.KClass<0:0>;kotlinx.serialization.KSerializer<0:0>){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any> com.skydoves.compose.hotswan.ios/hotSwanRegisterDomainType(kotlinx.serialization/KSerializer<#A>) // com.skydoves.compose.hotswan.ios/hotSwanRegisterDomainType|hotSwanRegisterDomainType(kotlinx.serialization.KSerializer<0:0>){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> com.skydoves.compose.hotswan.ios/hotswanSnapshotStateMapSaver(kotlin.reflect/KClass<*>, kotlin.reflect/KClass<*>): androidx.compose.runtime.saveable/Saver<androidx.compose.runtime.snapshots/SnapshotStateMap<#A, #B>, kotlin/Any> // com.skydoves.compose.hotswan.ios/hotswanSnapshotStateMapSaver|hotswanSnapshotStateMapSaver(kotlin.reflect.KClass<*>;kotlin.reflect.KClass<*>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> com.skydoves.compose.hotswan.ios/hotswanRemember(kotlin/String, kotlin/Function0<#A>, androidx.compose.runtime/Composer?, kotlin/Int): #A // com.skydoves.compose.hotswan.ios/hotswanRemember|hotswanRemember(kotlin.String;kotlin.Function0<0:0>;androidx.compose.runtime.Composer?;kotlin.Int){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> com.skydoves.compose.hotswan.ios/hotswanSerializableListSaver(kotlinx.serialization/KSerializer<#A>): androidx.compose.runtime.saveable/Saver<kotlin.collections/List<#A>, kotlin/Any> // com.skydoves.compose.hotswan.ios/hotswanSerializableListSaver|hotswanSerializableListSaver(kotlinx.serialization.KSerializer<0:0>){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> com.skydoves.compose.hotswan.ios/hotswanSerializableSaver(kotlinx.serialization/KSerializer<#A>): androidx.compose.runtime.saveable/Saver<#A, kotlin/Any> // com.skydoves.compose.hotswan.ios/hotswanSerializableSaver|hotswanSerializableSaver(kotlinx.serialization.KSerializer<0:0>){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> com.skydoves.compose.hotswan.ios/hotswanSerializableStateSaver(kotlinx.serialization/KSerializer<#A>): androidx.compose.runtime.saveable/Saver<androidx.compose.runtime/MutableState<#A>, kotlin/Any> // com.skydoves.compose.hotswan.ios/hotswanSerializableStateSaver|hotswanSerializableStateSaver(kotlinx.serialization.KSerializer<0:0>){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> com.skydoves.compose.hotswan.ios/hotswanSnapshotStateListSaver(kotlin.reflect/KClass<*>): androidx.compose.runtime.saveable/Saver<androidx.compose.runtime.snapshots/SnapshotStateList<#A>, kotlin/Any> // com.skydoves.compose.hotswan.ios/hotswanSnapshotStateListSaver|hotswanSnapshotStateListSaver(kotlin.reflect.KClass<*>){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Enum<#A>> com.skydoves.compose.hotswan.ios/hotswanEnumSaver(kotlin/Array<#A>): androidx.compose.runtime.saveable/Saver<#A, kotlin/Any> // com.skydoves.compose.hotswan.ios/hotswanEnumSaver|hotswanEnumSaver(kotlin.Array<0:0>){0§<kotlin.Enum<0:0>>}[0]
+final fun <#A: kotlin/Enum<#A>> com.skydoves.compose.hotswan.ios/hotswanEnumSetSaver(kotlin/Array<#A>): androidx.compose.runtime.saveable/Saver<kotlin.collections/Set<#A>, kotlin/Any> // com.skydoves.compose.hotswan.ios/hotswanEnumSetSaver|hotswanEnumSetSaver(kotlin.Array<0:0>){0§<kotlin.Enum<0:0>>}[0]
+final fun <#A: kotlin/Enum<#A>> com.skydoves.compose.hotswan.ios/hotswanEnumSetStateSaver(kotlin/Array<#A>): androidx.compose.runtime.saveable/Saver<androidx.compose.runtime/MutableState<kotlin.collections/Set<#A>>, kotlin/Any> // com.skydoves.compose.hotswan.ios/hotswanEnumSetStateSaver|hotswanEnumSetStateSaver(kotlin.Array<0:0>){0§<kotlin.Enum<0:0>>}[0]
+final fun <#A: kotlin/Enum<#A>> com.skydoves.compose.hotswan.ios/hotswanEnumStateSaver(kotlin/Array<#A>): androidx.compose.runtime.saveable/Saver<androidx.compose.runtime/MutableState<#A>, kotlin/Any> // com.skydoves.compose.hotswan.ios/hotswanEnumStateSaver|hotswanEnumStateSaver(kotlin.Array<0:0>){0§<kotlin.Enum<0:0>>}[0]
+final fun com.skydoves.compose.hotswan.interpreter.runtime/com_skydoves_compose_hotswan_interpreter_runtime_Interpreter$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.interpreter.runtime/com_skydoves_compose_hotswan_interpreter_runtime_Interpreter$stableprop_getter|com_skydoves_compose_hotswan_interpreter_runtime_Interpreter$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.interpreter.runtime/com_skydoves_compose_hotswan_interpreter_runtime_LiteralPatchApplication$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.interpreter.runtime/com_skydoves_compose_hotswan_interpreter_runtime_LiteralPatchApplication$stableprop_getter|com_skydoves_compose_hotswan_interpreter_runtime_LiteralPatchApplication$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.interpreter.runtime/com_skydoves_compose_hotswan_interpreter_runtime_LiteralPatchLiveness$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.interpreter.runtime/com_skydoves_compose_hotswan_interpreter_runtime_LiteralPatchLiveness$stableprop_getter|com_skydoves_compose_hotswan_interpreter_runtime_LiteralPatchLiveness$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.ios/HotSwanReloadableRoot(kotlin/String?, kotlin/Long, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.skydoves.compose.hotswan.ios/HotSwanReloadableRoot|HotSwanReloadableRoot(kotlin.String?;kotlin.Long;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_Adopt$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_Adopt$stableprop_getter|com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_Adopt$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_BaseIsNewer$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_BaseIsNewer$stableprop_getter|com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_BaseIsNewer$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_ForeignBase$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_ForeignBase$stableprop_getter|com_skydoves_compose_hotswan_ios_HotSwanDeliveryProvenance_ForeignBase$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_Adopt$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_Adopt$stableprop_getter|com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_Adopt$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_BaseIsNewer$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_BaseIsNewer$stableprop_getter|com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_BaseIsNewer$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_ClosureMoved$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_ClosureMoved$stableprop_getter|com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_ClosureMoved$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_ForeignBase$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_ForeignBase$stableprop_getter|com_skydoves_compose_hotswan_ios_HotSwanDeltaProvenance_ForeignBase$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanObjCPrefixMarker$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanObjCPrefixMarker$stableprop_getter|com_skydoves_compose_hotswan_ios_HotSwanObjCPrefixMarker$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanReloadServer$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_HotSwanReloadServer$stableprop_getter|com_skydoves_compose_hotswan_ios_HotSwanReloadServer$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_PeriodicSaveDecider_Plan$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_PeriodicSaveDecider_Plan$stableprop_getter|com_skydoves_compose_hotswan_ios_PeriodicSaveDecider_Plan$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_SlotWalkResult$stableprop_getter(): kotlin/Int // com.skydoves.compose.hotswan.ios/com_skydoves_compose_hotswan_ios_SlotWalkResult$stableprop_getter|com_skydoves_compose_hotswan_ios_SlotWalkResult$stableprop_getter(){}[0]
+final fun com.skydoves.compose.hotswan.ios/defaultHotSwanStateFilePath(): kotlin/String // com.skydoves.compose.hotswan.ios/defaultHotSwanStateFilePath|defaultHotSwanStateFilePath(){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanComposeUIViewController(kotlin/Function1<androidx.compose.ui.uikit/ComposeUIViewControllerConfiguration, kotlin/Unit>, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>): platform.UIKit/UIViewController // com.skydoves.compose.hotswan.ios/hotSwanComposeUIViewController|hotSwanComposeUIViewController(kotlin.Function1<androidx.compose.ui.uikit.ComposeUIViewControllerConfiguration,kotlin.Unit>;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanComposeUIViewController(kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>): platform.UIKit/UIViewController // com.skydoves.compose.hotswan.ios/hotSwanComposeUIViewController|hotSwanComposeUIViewController(kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanContainEntryBodyThrow(kotlin/Throwable): platform.UIKit/UIViewController // com.skydoves.compose.hotswan.ios/hotSwanContainEntryBodyThrow|hotSwanContainEntryBodyThrow(kotlin.Throwable){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanContainerAckPath(): kotlin/String? // com.skydoves.compose.hotswan.ios/hotSwanContainerAckPath|hotSwanContainerAckPath(){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanContainerMarkerPath(): kotlin/String? // com.skydoves.compose.hotswan.ios/hotSwanContainerMarkerPath|hotSwanContainerMarkerPath(){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanDeltaAckPath(): kotlin/String? // com.skydoves.compose.hotswan.ios/hotSwanDeltaAckPath|hotSwanDeltaAckPath(){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanHostInReloadContainer(platform.UIKit/UIViewController, kotlin/String): platform.UIKit/UIViewController // com.skydoves.compose.hotswan.ios/hotSwanHostInReloadContainer|hotSwanHostInReloadContainer(platform.UIKit.UIViewController;kotlin.String){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanHostInReloadContainer(platform.UIKit/UIViewController, kotlin/String, kotlin/String): platform.UIKit/UIViewController // com.skydoves.compose.hotswan.ios/hotSwanHostInReloadContainer|hotSwanHostInReloadContainer(platform.UIKit.UIViewController;kotlin.String;kotlin.String){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanPortFilePath(): kotlin/String // com.skydoves.compose.hotswan.ios/hotSwanPortFilePath|hotSwanPortFilePath(){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanReloadContainerViewController(kotlin/String = ...): platform.UIKit/UIViewController // com.skydoves.compose.hotswan.ios/hotSwanReloadContainerViewController|hotSwanReloadContainerViewController(kotlin.String){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanReloadContainerViewController(kotlin/String, kotlin/Function0<platform.UIKit/UIViewController>?): platform.UIKit/UIViewController // com.skydoves.compose.hotswan.ios/hotSwanReloadContainerViewController|hotSwanReloadContainerViewController(kotlin.String;kotlin.Function0<platform.UIKit.UIViewController>?){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanReloadContainerViewController(kotlin/String, kotlin/String, kotlin/Function0<platform.UIKit/UIViewController>?): platform.UIKit/UIViewController // com.skydoves.compose.hotswan.ios/hotSwanReloadContainerViewController|hotSwanReloadContainerViewController(kotlin.String;kotlin.String;kotlin.Function0<platform.UIKit.UIViewController>?){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotSwanWarmRestartMarkerPath(): kotlin/String? // com.skydoves.compose.hotswan.ios/hotSwanWarmRestartMarkerPath|hotSwanWarmRestartMarkerPath(){}[0]
+final fun com.skydoves.compose.hotswan.ios/hotswanStateKey(kotlin/Int, kotlin/Int, androidx.compose.runtime/Composer?, kotlin/Int): kotlin/String // com.skydoves.compose.hotswan.ios/hotswanStateKey|hotswanStateKey(kotlin.Int;kotlin.Int;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun com.skydoves.compose.hotswan.ios/rememberCompositionRoot(androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.runtime.tooling/CompositionData // com.skydoves.compose.hotswan.ios/rememberCompositionRoot|rememberCompositionRoot(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun com.skydoves.compose.hotswan.ios/walkComposition(androidx.compose.runtime.tooling/CompositionData): com.skydoves.compose.hotswan.ios/SlotWalkResult // com.skydoves.compose.hotswan.ios/walkComposition|walkComposition(androidx.compose.runtime.tooling.CompositionData){}[0]

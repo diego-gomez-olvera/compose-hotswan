@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Designed and developed by 2026 skydoves (Jaewoong Eum)
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+         Required for the reload socket: without INTERNET the runtime cannot call `socket()` at all
+         (EPERM before any bind), and the push path goes inert.
+
+         This never reaches a release build: with `debugOnly = true` (the default) the plugin links
+         this AAR through `debugImplementation`, so the whole manifest is absent from a release
+         merge. With `debugOnly = false` the consumer has chosen to ship HotSwan, and the permission
+         is no broader than the socket it exists to open.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application>
+        <!--
+             Bootstraps `Application.installInterpreterBaseline()` through androidx.startup's
+             `InitializationProvider`, which runs after `Application.attachBaseContext` and before
+             `Application.onCreate`, so the baseline is registered before any Activity or injected
+             ViewModel runs a dispatch-rewritten body.
+
+             Debug-only by link scope, not by manifest splitting: with
+             `hotSwanCompiler { debugOnly = true }` (the default) the Gradle plugin adds
+             `:interpreter-runtime` through `debugImplementation`, so this provider never reaches a
+             release APK's manifest merge. It lives in `src/main` because the AAR is published as a
+             single `release` variant; a `src/debug` provider would never reach consumers of the
+             published artifact.
+
+             Keeping it out of release builds matters: the baseline install looks up
+             `androidx.compose.runtime.Composer` by name to check the boundary API, and R8 renames
+             that class, so a minified build carrying this initializer would crash at launch.
+
+             `tools:node="merge"` contributes to the app's existing `InitializationProvider` entry
+             (WorkManager and ProfileInstaller register their own initializers there) instead of
+             replacing it.
+
+             Opt out by declaring the same <provider> in the app's own manifest with
+             `<meta-data android:name="…HotSwanV2Initializer" tools:node="remove" />`.
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="com.skydoves.compose.hotswan.interpreter.runtime.HotSwanV2Initializer"
+                android:value="androidx.startup" />
+        </provider>
+    </application>
+</manifest>

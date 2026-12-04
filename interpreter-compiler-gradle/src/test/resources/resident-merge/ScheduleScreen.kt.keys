@@ -1,0 +1,38 @@
+# HotSwan v2 literal key manifest
+version: 1
+source: /app/app/shared/src/commonMain/kotlin/com/example/app/screens/ScheduleScreen.kt
+sourceHash: a0cc9c38c6150a465c1a3d7fbe49677d482905fcd0fcf479f984707cea8dec5a
+count: 33
+ScheduleScreen.kt:10132
+ScheduleScreen.kt:10178
+ScheduleScreen.kt:10262
+ScheduleScreen.kt:10268
+ScheduleScreen.kt:10297
+ScheduleScreen.kt:10474
+ScheduleScreen.kt:11227
+ScheduleScreen.kt:11353
+ScheduleScreen.kt:11403
+ScheduleScreen.kt:12977
+ScheduleScreen.kt:12995
+ScheduleScreen.kt:14149
+ScheduleScreen.kt:14167
+ScheduleScreen.kt:14223
+ScheduleScreen.kt:14339
+ScheduleScreen.kt:14532
+ScheduleScreen.kt:14669
+ScheduleScreen.kt:14775
+ScheduleScreen.kt:14884
+ScheduleScreen.kt:14989
+ScheduleScreen.kt:15098
+ScheduleScreen.kt:15206
+ScheduleScreen.kt:15366
+ScheduleScreen.kt:17508
+ScheduleScreen.kt:17697
+ScheduleScreen.kt:17901
+ScheduleScreen.kt:18468
+ScheduleScreen.kt:7263
+ScheduleScreen.kt:9402
+ScheduleScreen.kt:9726
+ScheduleScreen.kt:9810
+ScheduleScreen.kt:9816
+ScheduleScreen.kt:9844
