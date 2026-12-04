@@ -3193,7 +3193,7 @@ internal class StackInterpreter(
         return
       }
     }
-    artBridge.putStaticField(node.owner, node.name, node.desc, value)
+    artBridge.putStaticField(node.owner, node.name, node.desc, coerceForArtField(node.desc, value))
   }
 
   private fun getField(node: FieldInsnNode, frame: Frame) {
@@ -3245,11 +3245,20 @@ internal class StackInterpreter(
         receiver.fields[node.name] = value
         return
       }
-      artBridge.putInstanceField(node.owner, raw, node.name, node.desc, value)
+      artBridge.putInstanceField(node.owner, raw, node.name, node.desc, coerceForArtField(node.desc, value))
       return
     }
-    artBridge.putInstanceField(node.owner, receiver, node.name, node.desc, value)
+    artBridge.putInstanceField(node.owner, receiver, node.name, node.desc, coerceForArtField(node.desc, value))
   }
+
+  /**
+   * [value] as an ART field typed [desc] can hold it. A carrier has no supertype but `Object`, so any other field type
+   * takes its proxy, as a call argument does: `callback = object : ComponentCallbacks { … }` stored the carrier itself,
+   * and `Field.set` threw (#49). An `Object` field keeps the carrier, like AASTORE into an `Object[]`, so
+   * what it held before is unchanged.
+   */
+  private fun coerceForArtField(desc: String, value: Any?): Any? =
+    if (value is InterpreterInstance && desc != "Ljava/lang/Object;") coerceForArtBoundary(value) else value
 
   /**
    * Pops one value as descriptor [desc] says, for call arguments ([popArgsBoxed]) and
