@@ -59,6 +59,7 @@ import org.jetbrains.kotlin.ir.expressions.IrBlock
 import org.jetbrains.kotlin.ir.expressions.IrBlockBody
 import org.jetbrains.kotlin.ir.expressions.IrBody
 import org.jetbrains.kotlin.ir.expressions.IrCall
+import org.jetbrains.kotlin.ir.expressions.IrCallableReference
 import org.jetbrains.kotlin.ir.expressions.IrDelegatingConstructorCall
 import org.jetbrains.kotlin.ir.expressions.IrExpression
 import org.jetbrains.kotlin.ir.expressions.IrExpressionBody
@@ -1093,6 +1094,14 @@ internal class ClassSplitter(
         // `ComposableSingletons$…Kt` lambda holders; reporting them would add noise to every reload.
         if (!hasCopiedMembers) {
           droppedEmpty += 1
+          continue
+        }
+        // Fail-safe guard, part 1c: a local class the sibling copied out of the constructor that no copy can
+        // compile to the APK's class; see [uncopyableLocalClassIn].
+        val uncopyable = if (uncopyableLocalClassGuardEnabled()) uncopyableLocalClassIn(userClass, sibling) else null
+        if (uncopyable != null) {
+          restoreOriginalBodies(userClass)
+          recordSkip(userClass, uncopyable)
           continue
         }
         // Fail-safe guard, part 1b: the sibling built without throwing, but the backend may still reject
@@ -2641,6 +2650,95 @@ internal class ClassSplitter(
   }
 
   /**
+   * A [SkipReasonCode.UNCOPYABLE_LOCAL_CLASS] refusal when [sibling] holds a copy of a local class from [userClass]'s
+   * constructor code (a property initializer, an `init` block, a constructor default) that cannot compile to the
+   * APK's class, else `null`.
+   *
+   * Such a copy keeps the original's attribute owner on purpose, so it compiles under the original's name and the
+   * helper builds the class the APK has (see `ownAttributes`); the last copy compiled then owns that class file.
+   * Two things inside it break that, and only a copy the sibling really holds is refused, so a constructor HotSwan
+   * does not copy (an external super, state set only in `init`, an initializer reading `this`) keeps its sibling:
+   *  - A suspend function: the JVM backend keys its lowered form on the attribute owner, so every copy writes its
+   *    state machine into one continuation class, which D8 rejects (#39).
+   *  - From Kotlin 2.4, a suspend lambda or a callable reference: it lowers to a class named after the copy's own
+   *    path (`Foo_INTERP$hotswanInit$1$…`), which the APK strips, so the method that uses it throws
+   *    `NoClassDefFoundError`. Kotlin 2.3 names it after the original, so it is left alone there.
+   */
+  private fun uncopyableLocalClassIn(userClass: IrClass, sibling: IrClass): SkipDecision? {
+    val lambdasNamedPerCopy = COMPILER_NAMES_COPIED_LAMBDAS_APART
+    val originals = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<IrElement, Boolean>())
+    userClass.acceptChildrenVoid(object : IrVisitorVoid() {
+      override fun visitElement(element: IrElement) {
+        if (element is IrClass && compilesApartPerCopy(element, lambdasNamedPerCopy)) originals += element.attributeOwnerId
+        element.acceptChildrenVoid(this)
+      }
+    })
+    if (originals.isEmpty()) return null
+    var copied: IrClass? = null
+    sibling.acceptChildrenVoid(object : IrVisitorVoid() {
+      override fun visitElement(element: IrElement) {
+        if (copied != null) return
+        if (element is IrClass && element.attributeOwnerId in originals) {
+          copied = element
+          return
+        }
+        element.acceptChildrenVoid(this)
+      }
+    })
+    if (copied == null) return null
+    val fqn = userClass.fqNameWhenAvailable?.asString() ?: userClass.name.asString()
+    return SkipDecision(
+      SkipReasonCode.UNCOPYABLE_LOCAL_CLASS,
+      detail = "'$fqn' creates a local class or anonymous object in its constructor code (a property " +
+        "initializer, an init block or a constructor default) that holds a suspend function or, from Kotlin " +
+        "2.4, a coroutine lambda or a function reference. HotSwan reruns constructor code after a reload from a " +
+        "copy, and a copy of such an object cannot compile to the class the app already has, so '$fqn' stays " +
+        "native: it runs as usual, and edits to it need a rebuild. Declaring the object as a named nested class " +
+        "makes it hot-reloadable.",
+      stage = "validation",
+      exceptionClass = null,
+    )
+  }
+
+  /**
+   * `true` if [cls] holds a construct the JVM backend compiles differently in each copy; see [uncopyableLocalClassIn].
+   *
+   * A lambda or reference passed to an inline function is inlined into the copy's own (shared) class, and a reference
+   * converted to a SAM type compiles to invokedynamic, so neither gets a class of its own and both are left alone
+   * (measured: no dangling class without the guard). A suspend function that only tail-calls is refused although its
+   * continuation class is never written, because tail calls are decided in bytecode, after this pass.
+   */
+  private fun compilesApartPerCopy(cls: IrClass, lambdasNamedPerCopy: Boolean): Boolean {
+    val inlinedOrSam = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<IrElement, Boolean>())
+    var found = false
+    cls.acceptChildrenVoid(object : IrVisitorVoid() {
+      override fun visitElement(element: IrElement) {
+        if (found) return
+        if (element is IrCall && element.symbol.owner.isInline) {
+          val parameters = element.symbol.owner.parameters
+          element.arguments.forEachIndexed { index, argument ->
+            if (argument != null && parameters.getOrNull(index)?.isNoinline == false) inlinedOrSam += argument
+          }
+        }
+        if (element is IrTypeOperatorCall && element.operator == IrTypeOperator.SAM_CONVERSION &&
+          element.argument is IrCallableReference<*>
+        ) {
+          inlinedOrSam += element.argument
+        }
+        found = when {
+          element is IrFunctionExpression -> lambdasNamedPerCopy && element.function.isSuspend && element !in inlinedOrSam
+          element is IrSimpleFunction ->
+            element.isSuspend && element.body != null && element.origin != IrDeclarationOrigin.LOCAL_FUNCTION_FOR_LAMBDA
+          element is IrCallableReference<*> -> lambdasNamedPerCopy && element !in inlinedOrSam
+          else -> false
+        }
+        if (!found) element.acceptChildrenVoid(this)
+      }
+    })
+    return found
+  }
+
+  /**
    * Whether [cls]'s constructors are copied into its sibling as `hotswanInit` static helpers; the
    * compile-time mirror of the runtime `ClassTable.isInstanceShadowEligibleClass`. With a helper, the
    * runtime's `<init>` intercept in `StackInterpreter.invokeWithReceiver` can run the interpreted
@@ -3614,6 +3712,26 @@ internal class ClassSplitter(
 
     private fun splitSuperDelegationEnabled(): Boolean =
       System.getProperty(SPLIT_SUPER_DELEGATION_OVERRIDE_PROPERTY) != "false"
+
+    /**
+     * Test-only A/B switch for the [SkipReasonCode.UNCOPYABLE_LOCAL_CLASS] refusal; `"false"` keeps the sibling.
+     * Read at call time; absent in every real build.
+     */
+    private fun uncopyableLocalClassGuardEnabled(): Boolean =
+      System.getProperty("hotswan.test.uncopyableLocalClassGuard") != "false"
+
+    /**
+     * From Kotlin 2.4, `JvmUpgradeCallableReferences` runs before the local class names are invented and builds a
+     * new reference node without the original's attribute owner, so a lambda class or reference class in a copy is
+     * named after the copy. Kotlin 2.3 copied the owner over.
+     */
+    private val COMPILER_NAMES_COPIED_LAMBDAS_APART: Boolean = run {
+      // An unstamped compiler reports "@snapshot@": read it as the newer behavior, which only refuses more.
+      val parts = org.jetbrains.kotlin.config.KotlinCompilerVersion.VERSION.split('.', '-').map { it.toIntOrNull() }
+      val major = parts.getOrNull(0) ?: return@run true
+      val minor = parts.getOrNull(1) ?: return@run true
+      major > 2 || (major == 2 && minor >= 4)
+    }
 
     /**
      * Suffix appended to a user class name to form its sibling class name. Must match the default
