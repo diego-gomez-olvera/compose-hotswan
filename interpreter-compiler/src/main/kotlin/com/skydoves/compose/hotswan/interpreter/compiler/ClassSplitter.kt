@@ -46,6 +46,7 @@ import org.jetbrains.kotlin.ir.declarations.IrConstructor
 import org.jetbrains.kotlin.ir.declarations.IrDeclaration
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationContainer
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
+import org.jetbrains.kotlin.ir.declarations.IrDeclarationWithVisibility
 import org.jetbrains.kotlin.ir.declarations.IrField
 import org.jetbrains.kotlin.ir.declarations.IrFile
 import org.jetbrains.kotlin.ir.declarations.IrFunction
@@ -286,6 +287,13 @@ internal class ClassSplitter(
               // One super-chain walk per class, hoisted out of the member loop. It is `null` for almost
               // every class, which keeps [viewReceiverMemberHazard]'s body traversals off the hot path.
               val externalSuper = firstExternalNonAnyClassSupertype(declaration)
+              // [admitAccessor] refuses such an accessor before this loop sees it; it is reported here, once.
+              if (externalSuper == null) {
+                for (accessor in declaration.declarations.filterIsInstance<IrProperty>().flatMap { listOfNotNull(it.getter, it.setter) }) {
+                  if (accessor.origin != IrOrigins.DEFINED) continue
+                  protectedSuperMemberAcrossPackage(accessor, declaration)?.let { recordProtectedAcrossPackageSkip(internalName, accessor, it) }
+                }
+              }
               for (member in splittableFunctionsOf(declaration.declarations, declaration)) {
                 seenMethods += 1
                 if (!shouldRewrite(member)) {
@@ -299,20 +307,24 @@ internal class ClassSplitter(
                 // member native (no stub, and `copyMethodsToSibling` skips it because it never enters
                 // `originalBodies`) while the rest of the class keeps its sibling. See
                 // [viewReceiverMemberHazard].
-                val hazard =
-                  if (externalSuper == null) {
-                    null
-                  } else {
-                    viewReceiverMemberHazard(member, declaration, externalSuper)
+                // With only user supers, the one access the sibling cannot make is to a `protected` member
+                // declared in another package; see [protectedSuperMemberAcrossPackage].
+                if (externalSuper == null) {
+                  val declaring = protectedSuperMemberAcrossPackage(member, declaration)
+                  if (declaring != null) {
+                    skippedMethods += 1
+                    recordProtectedAcrossPackageSkip(internalName, member, declaring)
+                    continue
                   }
+                }
+                val hazard = externalSuper?.let { viewReceiverMemberHazard(member, declaration, it) }
                 if (hazard != null) {
                   skippedMethods += 1
                   recordViewReceiverMemberSkip(
                     ownerInternalName = internalName,
                     member = member,
                     why = hazard,
-                    superFqn = externalSuper!!.fqNameWhenAvailable?.asString()
-                      ?: externalSuper.name.asString(),
+                    superFqn = externalSuper.fqNameWhenAvailable?.asString() ?: externalSuper.name.asString(),
                   )
                   continue
                 }
@@ -521,7 +533,7 @@ internal class ClassSplitter(
   private fun admitAccessor(fn: IrSimpleFunction, owner: IrClass?): Boolean {
     if (fn.origin != IrOrigins.DEFINED) return false
     if (owner == null) return true
-    if (firstExternalNonAnyClassSupertype(owner) == null) return true
+    if (firstExternalNonAnyClassSupertype(owner) == null) return protectedSuperMemberAcrossPackage(fn, owner) == null
     val body = originalBodies[fn] ?: fn.body ?: return true
     return !bodyIssuesSuperCall(body) && !bodyAccessesNonPublicInheritedMember(body, owner)
   }
@@ -1414,6 +1426,87 @@ internal class ClassSplitter(
   }
 
   /**
+   * The superclass whose `protected` member [fn]'s body reaches from another package in a way the sibling cannot carry,
+   * for a class whose supertypes are all user classes, or `null`. The sibling is in [userClass]'s package but extends
+   * `Any`, so such a member is not accessible to it, and `SyntheticAccessorLowering` would build an `access$` accessor
+   * whose receiver is the sibling, not a subtype of the declaring class: "Dispatch receiver type …_INTERP is not a
+   * subtype of …" (#50; a Kotlin daemon runs with `-ea`, so the assertion fires there). The backend's own
+   * rule: the fake override resolved to its declaration, and that declaration's package against the calling class's.
+   * In the same package `protected` is also package access, so the sibling reaches it directly.
+   *
+   * A call is not counted: [SiblingBodyRetargeter] casts its receiver to [userClass] ([protectedAcrossPackage]), so the
+   * accessor lands in [userClass], and the method stays hot-reloadable. A function or property reference (kotlinc types
+   * its receiver with the class holding it, the sibling) and a field access are counted, and the method stays native.
+   *
+   * The external-super counterpart is [bodyAccessesNonPublicInheritedMember], which refuses every non-public
+   * inherited access because a framework class's package-private and `protected static` members follow other rules.
+   * Test-only A/B: `-Dhotswan.test.protectedAcrossPackageGuard=false` turns this refusal and the cast off.
+   */
+  @OptIn(UnsafeDuringIrConstructionAPI::class)
+  private fun protectedSuperMemberAcrossPackage(fn: IrSimpleFunction, userClass: IrClass): IrClass? {
+    val reach = protectedAcrossPackage(userClass) ?: return null
+    val body = originalBodies[fn] ?: fn.body ?: return null
+    var found: IrClass? = null
+    body.acceptChildrenVoid(object : IrVisitorVoid() {
+      override fun visitElement(element: IrElement) {
+        if (found != null) return
+        found = when (element) {
+          // A reference names its target as a symbol (the accessors of `this::prop` are not children a visit reaches),
+          // in the shape before Kotlin 2.5 and in the rich one 2.5 hands plugins.
+          is IrFunctionReference -> (element.symbol.owner as? IrSimpleFunction)?.let { reach(it) }
+          is IrRichFunctionReference -> (element.reflectionTargetSymbol?.owner as? IrSimpleFunction)?.let { reach(it) }
+          is org.jetbrains.kotlin.ir.expressions.IrPropertyReference -> (element.getter ?: element.setter)?.owner?.let { reach(it) }
+          is org.jetbrains.kotlin.ir.expressions.IrRichPropertyReference ->
+            (element.reflectionTargetSymbol?.owner as? IrProperty)?.let { p -> (p.getter ?: p.setter)?.let { reach(it) } }
+          is org.jetbrains.kotlin.ir.expressions.IrFieldAccessExpression -> reachDeclaration(element.symbol.owner, userClass)
+          else -> null
+        }
+        if (found == null) element.acceptChildrenVoid(this)
+      }
+    })
+    return found
+  }
+
+  /**
+   * For [userClass], the function giving the superclass whose `protected` member a callee is, when that superclass is
+   * in another package (so the sibling cannot reach it), or `null` when [userClass] has no superclass in another
+   * package. A callee's fake override is resolved to its declaration first, as the backend does.
+   */
+  private fun protectedAcrossPackage(userClass: IrClass): ((IrSimpleFunction) -> IrClass?)? {
+    if (System.getProperty("hotswan.test.protectedAcrossPackageGuard") == "false") return null
+    // A class extending only `Any`, or supers all in its own package, has no such member: no body walk, so this stays
+    // off the path of almost every class.
+    if (!hasSuperclassInAnotherPackage(userClass, userClass.fileOrNull?.packageFqName)) return null
+    return { callee ->
+      val seen = HashSet<IrSimpleFunction>()
+      var root = callee
+      while (root.isFakeOverride && seen.add(root)) root = root.overriddenSymbols.firstOrNull()?.owner ?: break
+      reachDeclaration(root, userClass)
+    }
+  }
+
+  private fun reachDeclaration(declaration: IrDeclarationWithVisibility, userClass: IrClass): IrClass? {
+    if (declaration.visibility != DescriptorVisibilities.PROTECTED) return null
+    val declaring = declaration.parent as? IrClass ?: return null
+    if (!isStrictSupertypeOfUser(declaring, userClass)) return null
+    val ownPackage = userClass.fileOrNull?.packageFqName ?: return declaring
+    return declaring.takeIf { it.fileOrNull?.packageFqName != ownPackage }
+  }
+
+  @OptIn(UnsafeDuringIrConstructionAPI::class)
+  private fun hasSuperclassInAnotherPackage(cls: IrClass, ownPackage: FqName?): Boolean {
+    val seen = HashSet<IrClassSymbol>()
+    var current = cls
+    while (seen.add(current.symbol)) {
+      val superClass = current.superTypes.firstNotNullOfOrNull { it.classOrNull?.owner?.takeIf { c -> c.kind == ClassKind.CLASS } }
+      if (superClass == null || superClass.symbol == pluginContext.irBuiltIns.anyClass) return false
+      if (ownPackage == null || superClass.fileOrNull?.packageFqName != ownPackage) return true
+      current = superClass
+    }
+    return false
+  }
+
+  /**
    * `true` if [body] contains a super-qualified call (`super.foo(...)`), hazard (a) of
    * [wouldTripViewReceiverSubtype].
    *
@@ -2190,6 +2283,27 @@ internal class ClassSplitter(
     )
   }
 
+  /** A [SkipReasonCode.PROTECTED_ACROSS_PACKAGE] refusal of [member], keyed `<owner>.<method>`; [declaring] is named. */
+  private fun recordProtectedAcrossPackageSkip(ownerInternalName: String?, member: IrSimpleFunction, declaring: IrClass) {
+    val ownerFqn = ownerInternalName?.replace('/', '.') ?: "<unknown>"
+    val methodName = JvmDescriptors.jvmNameOf(member)
+    val declaringFqn = declaring.fqNameWhenAvailable?.asString() ?: declaring.name.asString()
+    skipRecords += SkipRecord(
+      fqClassName = "$ownerFqn.$methodName",
+      reasonCode = SkipReasonCode.PROTECTED_ACROSS_PACKAGE,
+      detail = "method '$methodName' on '$ownerFqn' references (or reads the field of) a protected member of " +
+        "'$declaringFqn', which is in another package; the '${INTERP_SUFFIX.trimStart('_')}' sibling shares " +
+        "'$ownerFqn''s package but does not extend '$declaringFqn', so it cannot reach that member. Calls to it are " +
+        "fine; this reference is not. Skipping this METHOD (left native): it keeps working, but " +
+        "edits to its body need a full build. Making that member `internal` or `public`, or putting both classes in " +
+        "one package, makes it hot-reloadable. The REST of '$ownerFqn' still hot-reloads.",
+      sourceFile = runCatching { member.fileOrNull?.fileEntry?.name }.getOrNull(),
+      superClass = declaringFqn,
+      stage = "validation",
+      exceptionClass = null,
+    )
+  }
+
   /**
    * Records a per-method [SkipReasonCode.INVALID_SIBLING_NAME] refusal. Unlike [recordSkip] and
    * [recordFacadeSkip], which key a whole class or facade, this keys the method that stayed native as
@@ -2258,6 +2372,7 @@ internal class ClassSplitter(
     stats: CopyMethodStats,
   ) {
     val dstThisReceiver = sibling.thisReceiver
+    val protectedReach = (srcClassThisReceiver?.parent as? IrClass)?.let { protectedAcrossPackage(it) }
 
     for (member in members) {
       val originalBody = originalBodies[member] ?: continue
@@ -2289,7 +2404,11 @@ internal class ClassSplitter(
 
       // No dispatch receiver means a static method (top-level function). `addFunction(isStatic = false)`
       // would add a dispatch receiver typed to `sibling`; `isStatic = true` matches the facade's shape.
-      val isStaticMethod = member.parameters.none { it.kind == IrParameterKind.DispatchReceiver }
+      // An object's `@JvmStatic` member still has its receiver here, but kotlinc lowers the original to a
+      // static method later, so the copy is static too: an `INVOKESTATIC` from interpreted code finds
+      // it with no receiver (#48).
+      val staticInObject = JvmDescriptors.isJvmStaticInObject(member)
+      val isStaticMethod = staticInObject || member.parameters.none { it.kind == IrParameterKind.DispatchReceiver }
       val copy = sibling.addFunction(
         // The JVM spelling, not the IR one: an accessor's IR name `<get-x>` is not a valid method name.
         // [JvmDescriptors.jvmNameOf] also builds the dispatch key, so the two cannot disagree.
@@ -2351,6 +2470,9 @@ internal class ClassSplitter(
         srcThisReceiver = srcClassThisReceiver,
         dstThisReceiver = dstThisReceiver,
         paramMap = paramMap,
+        objectReceiver = member.parameters.firstOrNull { it.kind == IrParameterKind.DispatchReceiver }
+          ?.takeIf { staticInObject },
+        reachedThroughUserClass = protectedReach?.let { reach -> { callee -> reach(callee) != null } },
         // Rewrite `super.foo(...)` into a `super#`-keyed dispatch.
         superCallRewriter = { superCall ->
           dispatchBuilder.buildSuperDispatchExpression(

@@ -1231,10 +1231,10 @@ class FailSafeGuardTest {
 
   /**
    * Not over-skip: a user-only supertype chain (the supertype is a user-source class in this
-   * module, itself sibled). Reading an inherited `protected` member from a user super does not
-   * crash (it compiles and the sibling links), because the user super gets its own `_INTERP` and
-   * the cross-sibling access resolves. The detector must not fire: only an external super is the
-   * trigger. Same "user-only supertype must stay sibled" guard as the RadialEmitter test.
+   * module, itself sibled). Reading an inherited `protected` member from a user super in the same
+   * package does not crash (it compiles and the sibling links): the sibling shares the package, and
+   * on the JVM `protected` includes package access, so no accessor is built. The detector must not
+   * fire here; the same read from another package is the issue #50 test below.
    */
   @Test fun `NOT over-skip user-only supertype chain reading inherited protected stays sibled`() {
     val sink = mutableListOf<SkipRecord>()
@@ -1257,6 +1257,120 @@ class FailSafeGuardTest {
     assertEquals("user-only supertype chain must NOT be skipped: $sink", 0, sink.size)
     assertNotNull("UserBase_INTERP must be emitted", r.bytesOf("demo/UserBase_INTERP"))
     assertNotNull("Sub_INTERP (user-only super) must stay sibled", r.bytesOf("demo/Sub_INTERP"))
+  }
+
+  private val crossPackageStore = mapOf(
+    "BaseStore.kt" to """
+      package com.example.common
+      class Key<T>(val name: String)
+      open class BaseStore(val storeName: String) {
+        private val values = HashMap<String, Any?>()
+        @Suppress("UNCHECKED_CAST")
+        protected fun <T> getValue(key: Key<T>): T? = values[key.name] as T?
+        protected fun <T> setValue(key: Key<T>, value: T) { values[key.name] = value }
+        fun clear() { values.clear() }
+      }
+    """,
+    "ChannelStore.kt" to """
+      package com.example.feature
+      import com.example.common.BaseStore
+      import com.example.common.Key
+      class ChannelStore(val user: String) : BaseStore("channel") {
+        private val initial: Long? = getValue(Keys.syncTime)
+        init { setValue(Keys.syncTime, 0L) }
+        fun syncTime(): Long? = getValue(Keys.syncTime)
+        fun updateSyncTime(time: Long) { setValue(Keys.syncTime, time) }
+        val lastSync: Long? get() = getValue(Keys.syncTime)
+        fun label(): String = "store:" + user + storeName
+        private object Keys { val syncTime = Key<Long>("sync_time") }
+      }
+    """,
+  )
+
+  /**
+   * The issue #50 shapes the method test does not reach: a super with no field initializer, so the subclass's `init`
+   * and property initializer are copied into the constructor helper, and a `protected` property read through a
+   * reference.
+   */
+  private val crossPackageHelperStore = mapOf(
+    "BaseStore.kt" to """
+      package com.example.common
+      class Key<T>(val name: String)
+      open class BaseStore(val storeName: String, private val values: HashMap<String, Any?> = HashMap()) {
+        @Suppress("UNCHECKED_CAST")
+        protected fun <T> getValue(key: Key<T>): T? = values[key.name] as T?
+        protected fun <T> setValue(key: Key<T>, value: T) { values[key.name] = value }
+        protected val size: Int get() = values.size
+      }
+    """,
+    "ChannelStore.kt" to """
+      package com.example.feature
+      import com.example.common.BaseStore
+      import com.example.common.Key
+      class ChannelStore(val user: String) : BaseStore("channel") {
+        var seen: Long = 0L
+        init { setValue(Key<Long>("sync_time"), 0L); seen = getValue(Key<Long>("sync_time")) ?: -1L }
+        fun sizeRef(): Int = this::size.get()
+        fun label(): String = "store:" + user + storeName
+      }
+    """,
+  )
+
+  /**
+   * Issuetracker #50: a `protected` member inherited from a user super in ANOTHER package. The
+   * sibling is in the subclass's package but does not extend the super, so with the sibling as the
+   * receiver the backend's accessor asserts "…_INTERP is not a subtype of …BaseStore" (a Kotlin
+   * daemon runs with `-ea`; this test JVM does too). The call's receiver is cast back to the
+   * subclass, as for its own private members, so the accessor lands there and every method,
+   * the getter included, keeps its copy: nothing is refused.
+   */
+  @Test fun `issue 50 - calls to a protected member of a user super in another package keep their copies`() {
+    val sink = mutableListOf<SkipRecord>()
+    val r = compileMulti("user-super-xpkg", crossPackageStore, sink)
+    assertTrue("build must succeed: ${r.messages}", r.success)
+    assertEquals(emptyList<SkipRecord>(), sink.filter { it.fqClassName.startsWith("com.example.feature.ChannelStore") })
+    val sib = siblingMethodsOf(r, "com/example/feature/ChannelStore_INTERP")
+    listOf("label", "syncTime", "updateSyncTime", "getLastSync").forEach { assertTrue("$it not copied: $sib", it in sib) }
+    assertEquals(
+      "no orphan stub",
+      sib.filterNot { it == "<init>" || it == "<clinit>" || it.startsWith(ClassSplitter.CTOR_STATIC_HELPER_NAME) }.sorted(),
+      stubbedMethodsOf(r, "com/example/feature/ChannelStore").sorted(),
+    )
+    // The accessors the casts made live on the subclass, where the build that ships the class merges them in.
+    val accessors = siblingMethodsOf(r, "com/example/feature/ChannelStore").filter { it.startsWith("access\$") }
+    assertTrue("accessors on the subclass: $accessors", accessors.any { "getValue" in it } && accessors.any { "setValue" in it })
+  }
+
+  @Test fun `issue 50 - constructor code and a property reference reaching the same members build`() {
+    val sink = mutableListOf<SkipRecord>()
+    val r = compileMulti("user-super-xpkg-helper", crossPackageHelperStore, sink)
+    assertTrue("build must succeed: ${r.messages}", r.success)
+    val rows = sink.filter { it.fqClassName.startsWith("com.example.feature.ChannelStore") }
+    assertEquals(listOf("com.example.feature.ChannelStore.sizeRef"), rows.map { it.fqClassName }.sorted())
+    assertTrue("$rows", rows.all { it.reasonCode == SkipReasonCode.PROTECTED_ACROSS_PACKAGE })
+    val sib = siblingMethodsOf(r, "com/example/feature/ChannelStore_INTERP")
+    assertTrue("the clean member keeps the class reloadable: $sib", "label" in sib)
+    assertTrue("the constructor code was copied: $sib", sib.any { it.startsWith(ClassSplitter.CTOR_STATIC_HELPER_NAME) })
+  }
+
+  /** The A/B for the tests above: without the cast and the refusal the backend rejects the sibling, as the issue reports. */
+  @Test fun `issue 50 - without the guard the backend asserts on the sibling's accessor`() {
+    val previous = System.setProperty("hotswan.test.protectedAcrossPackageGuard", "false")
+    try {
+      // The backend's assertion escapes the compile, as it fails the Kotlin daemon.
+      val error = runCatching { compileMulti("user-super-xpkg-off", crossPackageStore) }.exceptionOrNull()
+      val messages = generateSequence(error) { it.cause }.map { it.message.orEmpty() }.toList()
+      assertTrue(
+        "$error",
+        messages.any { "ChannelStore_INTERP is not a subtype of com.example.common.BaseStore" in it },
+      )
+    } finally {
+      if (previous == null) {
+        System.clearProperty("hotswan.test.protectedAcrossPackageGuard")
+      } else {
+        System.setProperty("hotswan.test.protectedAcrossPackageGuard", previous)
+      }
+    }
   }
 
   // ── `instrumentObjects` object-shape admission ──────────────────────────────
