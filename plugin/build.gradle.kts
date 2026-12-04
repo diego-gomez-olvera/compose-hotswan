@@ -81,7 +81,7 @@ intellijPlatform {
         <li><b>Honest reporting</b>: a reload that did not reach the screen says so, by name, instead of reporting a green</li>
         <li><b>Screenshot Snapshot</b>: captures device screenshots after each reload with code diff tracking and a visual gallery</li>
         <li><b>Multi-Module Support</b>: works across all Gradle modules in your project automatically, Gradle isolated projects included</li>
-        <li><b>Command line</b>: the <code>hotswan</code> CLI runs the same reload without the IDE, for you or a coding agent</li>
+        <li><b>Command line</b>: the <code>hotswan</code> CLI sets HotSwan up and runs the same reload without the IDE, for you or a coding agent</li>
         <li><b>One-Click Setup</b>: add the Gradle plugin, press Start, and you're ready to go</li>
       </ul>
     """.trimIndent()
@@ -90,6 +90,28 @@ intellijPlatform {
     // heading stops naming `VERSION_NAME`. `patchPluginXml` writes `<change-notes>` from here, so plugin.xml
     // carries no copy.
     changeNotes = """
+      <h3>2.4.1</h3>
+      <p>2.4.1 adds <code>hotswan setup</code>, which applies the HotSwan Gradle plugin to your project for you, and
+      fixes the build failures, crashes and wrong reload results reported on 2.4.0.</p>
+      <ul>
+      <li><b>Update the IDE plugin and the Gradle plugin together,</b> then run your app once before your first
+      save. With Gradle isolated projects, update the settings plugin too.</li>
+      <li><b>New: <code>hotswan setup</code>.</b> It adds the plugin to your version catalog and build scripts and
+      checks that Gradle applies it. <code>hotswan agent init</code> also writes a Claude Code skill that sets
+      HotSwan up.</li>
+      <li><b>Fixed build failures:</b> modules using kapt, an anonymous object with a suspend function in a property
+      initializer (D8), Gradle isolated projects on Gradle 9.7 and newer, Android KMP libraries with
+      <code>debugOnly = false</code>, and <code>protected</code> calls into a superclass in another package.</li>
+      <li><b>Fixed crashes:</b> an inline function with a <code>crossinline suspend</code> block called from another
+      module, a <code>@JvmStatic</code> function on an <code>object</code>, and an anonymous object stored in a field
+      typed with an interface.</li>
+      <li><b>An edit inside a declaration HotSwan does not hot reload is no longer reported as applied,</b> and the
+      IDE names only the declarations the edit changed.</li>
+      <li><b>In the IDE:</b> the application ID is found when the build computes it, and the save watchdog no longer
+      warns after a successful reload on Windows.</li>
+      <li><b>Command line:</b> UTF-8 output on Windows, Compose Multiplatform resource edits named instead of "no
+      change", no missed compile right after a build, and the installer works on macOS.</li>
+      </ul>
       <h3>2.4.0</h3>
       <p>2.4.0 adds <code>hotswan</code>, a command line that hot reloads your app without the IDE, and supports
       Kotlin 2.5.0 and Gradle isolated projects. It also fixes the build failures, launch crashes and blank screens
