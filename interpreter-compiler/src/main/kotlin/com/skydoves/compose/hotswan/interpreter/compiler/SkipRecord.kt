@@ -414,6 +414,10 @@ internal data class AdapterExclusionRecord(
  *   (rejected before being added).
  * @property exceptionClass the thrown exception's class name when [stage] is `"extension"`, else
  *   null.
+ * @property sourceRanges where the refused code sits in [sourceFile] (one range for a declaration, one per top-level
+ *   declaration for a file facade), or empty when there is no user-written text to compare; [SkipManifest]
+ *   fingerprints it, so a reload can tell an edit inside the declaration from one beside it. Not in
+ *   `skipped-patterns.json`.
  */
 internal data class SkipRecord(
   val fqClassName: String,
@@ -423,4 +427,5 @@ internal data class SkipRecord(
   val superClass: String?,
   val stage: String,
   val exceptionClass: String?,
+  val sourceRanges: List<IntRange> = emptyList(),
 )

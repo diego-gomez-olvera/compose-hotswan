@@ -62,12 +62,16 @@ internal object SkipManifest {
   /** Written in the supertype column when the refusal is not about a supertype. */
   const val NO_SUPER: String = "-"
 
-  /** One refused declaration, flattened to what a consumer can render without HotSwan internals. */
+  /**
+   * One refused declaration, flattened to what a consumer can render without HotSwan internals. [sourceRanges] locate
+   * its code for its fingerprint ([FINGERPRINT_SUFFIX]); they are not in the row.
+   */
   data class Refusal(
     val fqName: String,
     val reasonCode: String,
     val superClass: String,
     val why: String,
+    val sourceRanges: List<IntRange> = emptyList(),
   ) {
     /** One tab-separated manifest row. Tabs and newlines in any field are neutralized. */
     fun render(): String =
@@ -133,11 +137,14 @@ internal object SkipManifest {
       } catch (_: Exception) {
         continue
       }
-      val hash = sourceHash(String(bytes, Charsets.UTF_8))
+      val text = String(bytes, Charsets.UTF_8)
+      val hash = sourceHash(text)
       val target = File(dir, fileNameFor(sourcePath))
       try {
         target.parentFile?.mkdirs()
         target.writeText(render(sourcePath, hash, refusals))
+        // Beside it, not in it: a reader that predates the fingerprints requires the row to have four columns.
+        File(dir, fileNameFor(sourcePath) + FINGERPRINT_SUFFIX).writeText(renderFingerprints(text, refusals))
         written++
       } catch (_: Exception) {
         // Best effort: a diagnostic artifact must never break a build.
@@ -145,6 +152,37 @@ internal object SkipManifest {
     }
     return written
   }
+
+  /**
+   * Appended to a manifest's file name for its fingerprints: one `<fqName>\t<sha256>` row per refusal whose source range
+   * is known, the hash of that declaration's own text ([fingerprintOf]). A reload compares them with the ones the
+   * installed app was built from, so it names the refused declarations an edit changed (#41), and not the
+   * ones beside it: an edit above a declaration moves it but leaves its text as it was.
+   */
+  const val FINGERPRINT_SUFFIX: String = ".fp"
+
+  /**
+   * The fingerprint of the code at [ranges] in [text], or null when none of them is inside it. [text] is the file as read
+   * from disk; the compiler's offsets index it without a BOM and with `\r\n` and `\r` turned into `\n` (measured:
+   * `RefusedFingerprintTest`), so it is converted the same way first, or every line above a declaration on a Windows
+   * checkout would shift its slice.
+   */
+  fun fingerprintOf(text: String, ranges: List<IntRange>): String? {
+    val indexed = normalize(text)
+    val slices = ranges.filter { it.first >= 0 && it.last < indexed.length && !it.isEmpty() }.sortedBy { it.first }
+      .map { indexed.substring(it.first, it.last + 1) }
+    if (slices.isEmpty()) return null
+    return sha256Hex(slices.joinToString("\u0000").toByteArray(Charsets.UTF_8))
+  }
+
+  /**
+   * One `<fqName>\t<fingerprint>` row per name. Overloads share a name (`Owner.method`), so their ranges are
+   * fingerprinted together: an edit to any of them changes the row.
+   */
+  internal fun renderFingerprints(text: String, refusals: Collection<Refusal>): String =
+    refusals.groupBy { it.fqName }
+      .mapNotNull { (name, rows) -> fingerprintOf(text, rows.flatMap { it.sourceRanges })?.let { flatten(name) + "\t" + it } }
+      .toSortedSet().joinToString("") { it + "\n" }
 
   /** The single place the manifest's bytes are produced. */
   private fun renderRows(sourcePath: String, sourceHash: String, rows: Collection<String>): String {
@@ -183,6 +221,7 @@ internal object SkipManifest {
       reasonCode = record.reasonCode.code,
       superClass = superFqn ?: NO_SUPER,
       why = whyOf(record.reasonCode, superFqn),
+      sourceRanges = record.sourceRanges,
     )
   }
 
