@@ -169,9 +169,9 @@ public abstract class InterpreterExtension @Inject constructor(objects: ObjectFa
    *    for `release`);
    *  - registers the per-variant `transform<V>HotswanClasses` / `package<V>InterpAssets` tasks only for debuggable
    *    variants;
-   *  - adds `:interpreter-runtime` via `debugImplementation` (an Android KMP library, which has one Android compilation
-   *    for every variant, via `androidMainImplementation` in a build that asked for debug work only), so the runtime
-   *    and its `HotSwanV2Initializer` `androidx.startup` provider never link into release.
+   *  - adds `:interpreter-runtime` via `debugImplementation` (an Android KMP library, which has one main Android
+   *    compilation for every variant, via `androidMainImplementation` in a build that asked for debug work only), so
+   *    the runtime and its `HotSwanV2Initializer` `androidx.startup` provider never link into release.
    *
    * A `release` build therefore carries no HotSwan code: no instrumented bytecode, no `Interpreter.dispatch(...)` call
    * sites, no `assets/hotswan-v2/`, and no startup initializer. This matters because the initializer's

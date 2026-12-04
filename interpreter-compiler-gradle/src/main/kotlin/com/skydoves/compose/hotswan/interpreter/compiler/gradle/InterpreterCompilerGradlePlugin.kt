@@ -215,10 +215,10 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
         // With `debugOnly` (default), the runtime and the `HotSwanV2Initializer` startup provider it ships
         // link into debug builds only: a plain Android module gets it on `debugImplementation`.
         //
-        // An AGP-KMP module (`com.android.kotlin.multiplatform.library`) has one Android compilation, which reads
-        // `androidMainImplementation`, so the runtime goes there in either mode. Not the first of a list of names
-        // that exists: another plugin can give such a module an `implementation` or `debugImplementation` that
-        // feeds none of its compilations, and the instrumented `compileAndroidMain` then failed with
+        // An AGP-KMP module (`com.android.kotlin.multiplatform.library`) has one main Android compilation, which
+        // reads `androidMainImplementation`, so the runtime goes there in either mode. Not the first of a list of
+        // names that exists: another plugin can give such a module an `implementation` or `debugImplementation`
+        // that feeds none of its compilations, and the instrumented `compileAndroidMain` then failed with
         // "Interpreter.dispatch not found" (#55).
         //
         // An AGP-KMP library is built once for every consumer variant, so its `androidMainImplementation` also

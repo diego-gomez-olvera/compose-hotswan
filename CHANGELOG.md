@@ -69,9 +69,9 @@
   still cannot find it say how to set it.
 - **An Android KMP library compiles with `debugOnly = false` when another plugin gave it an
   `implementation` configuration.** `compileAndroidMain` failed with "Interpreter.dispatch not found":
-  HotSwan added its runtime to the first configuration name it found, which there was one that feeds
-  none of the library's compilations. The runtime now goes on `androidMainImplementation`, the one its
-  Android compilation reads, in either mode.
+  HotSwan added its runtime to the first configuration name it found, there `implementation`, which
+  feeds none of the library's compilations. The runtime now goes on `androidMainImplementation`, the
+  one its main Android compilation reads, in either mode.
 - **An edit inside a declaration HotSwan does not hot reload is no longer reported as applied.** A
   generic function, for example, stays a regular compiled function; an edit inside one compiled, the
   rest of the reload applied, and `hotswan reload` answered `APPLIED` while the app kept running the
