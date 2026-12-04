@@ -113,6 +113,51 @@ class SkipManifestReaderTest {
     assertEquals(emptyList<SkipManifestReader.Refusal>(), SkipManifestReader.refusalsFor(path, source))
   }
 
+  // ── #41: only the refusals the edit changed ──
+
+  @Test
+  fun `a reload that says which refusals its edit changed narrows the notice to those it could compare`() {
+    val path = layout(
+      rows = listOf(
+        vmRow,
+        "demo.HomeScreenKt.sectionItems\tGENERIC_DECLARATION\t-\tit is generic",
+        "demo.HomeScreenKt.other\tGENERIC_DECLARATION\t-\tit is generic",
+      ),
+    )
+    // The compiler fingerprinted the two generic functions only, so a reload could compare those and not the class.
+    val manifest = File(SkipManifestReader.manifestDirFor(path), SkipManifestReader.fileNameFor(path))
+    File(manifest.path + SkipManifestReader.FINGERPRINT_SUFFIX).writeText("demo.HomeScreenKt.other\tf1\ndemo.HomeScreenKt.sectionItems\tf2\n")
+    fun narrowed(only: Set<String>?) =
+      SkipManifestReader.refusalNoticeFor(listOf(path), only = only) { File(it).takeIf { f -> f.isFile }?.readText() }
+    val line = narrowed(setOf("demo.HomeScreenKt.sectionItems"))!!
+    assertTrue(line, line.startsWith("2 declarations") && line.contains("sectionItems") && line.contains("HomeViewModel"))
+    assertFalse("a compared, unedited refusal beside it is not named: $line", line.contains("HomeScreenKt.other"))
+    val clean = narrowed(emptySet())!!
+    assertTrue("what could not be compared is still named: $clean", clean.startsWith("1 declaration") && clean.contains("HomeViewModel"))
+    assertTrue("no word from the build: every refusal, as before", narrowed(null)!!.startsWith("3 declarations"))
+  }
+
+  @Test
+  fun `the refused-edits lines are read back, and anything short of a full comparison is not a zero`() {
+    assertEquals(
+      setOf("demo.HomeScreenKt.sectionItems", "demo.Vm", "demo.Lib"),
+      SkipManifestReader.refusedEditsIn(
+        "> Task :app:hotReloadDebug\nhotswan: refused-edits=2 modules=2/2 [demo.HomeScreenKt.sectionItems; demo.Vm]: " +
+          "demo.HomeScreenKt.sectionItems (it is generic); demo.Vm (why). The app keeps running their installed code; " +
+          "rebuild and reinstall to run the edit.\nhotReload: applied — reloadedCount=3\n" +
+          "hotswan: refused-edits=1 modules=1/1 [demo.Lib]: demo.Lib (why).\n",
+      ),
+    )
+    assertEquals(emptySet<String>(), SkipManifestReader.refusedEditsIn("hotswan: refused-edits=0 modules=3/3\n"))
+    assertNull("a module the install did not describe", SkipManifestReader.refusedEditsIn("hotswan: refused-edits=0 modules=1/2\n"))
+    assertNull(SkipManifestReader.refusedEditsIn("hotswan: refused-edits=unchecked (no data)\n"))
+    assertNull(SkipManifestReader.refusedEditsIn("hotswan: refused-edits=0 modules=1/1\nhotswan: refused-edits=unchecked (x)\n"))
+    assertNull(SkipManifestReader.refusedEditsIn("hotReload: applied — reloadedCount=3\n"))
+    // The Gradle plugin's `HotReloadMarkers.REFUSED_EDITS_HEAD` and the compiler's `SkipManifest.FINGERPRINT_SUFFIX`.
+    assertEquals("hotswan: refused-edits=", SkipManifestReader.REFUSED_EDITS_HEAD)
+    assertEquals(".fp", SkipManifestReader.FINGERPRINT_SUFFIX)
+  }
+
   // ── the plus-only gate: the reason this cannot spam a healthy reload ──
 
   @Test

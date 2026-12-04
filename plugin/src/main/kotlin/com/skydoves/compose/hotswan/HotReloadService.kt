@@ -172,12 +172,19 @@ class HotReloadService(private val project: Project) {
     if (modules.isEmpty() && desktopModules.isEmpty() && iosModules.isEmpty()) {
       return Result(false, null, noReloadModuleMessage(desktopOnly))
     }
+    lastRefusedEdits = null
     val result = run(modules, desktopModules, iosModules, changedFiles, log)
     // Not gated on `result.ok`: a reload that applied nothing because the edited file held only a refused
     // class is also `ok = false`, and that is exactly when the explanation is needed.
     reportRefusedClasses(changedFiles, log)
     return result
   }
+
+  /**
+   * The refused declarations the last reload's build said the edit changed ([SkipManifestReader.refusedEditsIn]), or
+   * `null` when it said nothing (an older Gradle plugin, or no Gradle build ran).
+   */
+  @Volatile private var lastRefusedEdits: Set<String>? = null
 
   /**
    * Logs which classes in [changedFiles] the compiler plugin left non-reloadable. `ClassSplitter` keeps a
@@ -194,7 +201,8 @@ class HotReloadService(private val project: Project) {
    */
   private fun reportRefusedClasses(changedFiles: List<String>, log: (String) -> Unit) {
     runCatching {
-      val notice = SkipManifestReader.refusalNoticeFor(changedFiles) { path ->
+      // Named only when the build said the edit changed them; the rest of a changed file's refusals were not edited.
+      val notice = SkipManifestReader.refusalNoticeFor(changedFiles, only = lastRefusedEdits) { path ->
         val f = File(path)
         if (f.isFile) f.readText() else null
       }
@@ -1253,6 +1261,9 @@ class HotReloadService(private val project: Project) {
       // The join catches output the process printed just before exiting.
       reader.join(3000)
       val output = synchronized(outputBuf) { outputBuf.toString() }
+      // Android only: the check runs on the Android leg, so its `0` says nothing about code only a desktop or iOS
+      // leg compiled.
+      lastRefusedEdits = if (androidInvolved && !desktopInvolved && !iosInvolved) SkipManifestReader.refusedEditsIn(output) else null
       val exit = process.exitValue()
       // Diagnostic only: `output` is drained and `gradleLaunchedAtMs` is the reference the task's `start=`
       // is measured against. A throwing observer must never fail a reload that worked.
