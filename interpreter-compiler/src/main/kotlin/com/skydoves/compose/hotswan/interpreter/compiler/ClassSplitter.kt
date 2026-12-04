@@ -728,6 +728,7 @@ internal class ClassSplitter(
       superClass = null,
       stage = "validation",
       exceptionClass = null,
+      sourceRanges = sourceRangesOf(member),
     )
   }
 
@@ -2045,6 +2046,7 @@ internal class ClassSplitter(
         superClass = null,
         stage = "filter",
         exceptionClass = null,
+        sourceRanges = facadeRangesOf(file),
       )
     }
   }
@@ -2159,6 +2161,7 @@ internal class ClassSplitter(
         ?.classFqName?.asString(),
       stage = decision.stage,
       exceptionClass = decision.exceptionClass,
+      sourceRanges = listOf(userClass.startOffset until userClass.endOffset),
     )
     skipRecords += record
   }
@@ -2185,6 +2188,7 @@ internal class ClassSplitter(
       superClass = null,
       stage = decision.stage,
       exceptionClass = decision.exceptionClass,
+      sourceRanges = facadeRangesOf(file),
     )
   }
 
@@ -2246,6 +2250,7 @@ internal class ClassSplitter(
       superClass = null,
       stage = "validation",
       exceptionClass = null,
+      sourceRanges = sourceRangesOf(member),
     )
   }
 
@@ -2280,6 +2285,7 @@ internal class ClassSplitter(
       superClass = superFqn,
       stage = "validation",
       exceptionClass = null,
+      sourceRanges = sourceRangesOf(member),
     )
   }
 
@@ -2301,8 +2307,27 @@ internal class ClassSplitter(
       superClass = declaringFqn,
       stage = "validation",
       exceptionClass = null,
+      sourceRanges = sourceRangesOf(member),
     )
   }
+
+  /**
+   * The text a reload compares for a refused [member] (#41): its own range when the user wrote it. Not an
+   * `inline` function, whose edit reaches the callers it is copied into, nor compiler-made members (a data class's
+   * `copy` spans the class, so any edit there would read as an edit of it).
+   */
+  private fun sourceRangesOf(member: IrSimpleFunction): List<IntRange> =
+    if (member.isInline || member.origin != IrOrigins.DEFINED || member.startOffset < 0) {
+      emptyList()
+    } else {
+      listOf(member.startOffset until member.endOffset)
+    }
+
+  /** A refused file facade's top-level functions and properties: the file minus its classes, which still reload. */
+  private fun facadeRangesOf(file: IrFile): List<IntRange> =
+    file.declarations.filter { it is IrSimpleFunction || it is IrProperty }
+      .filter { it.startOffset >= 0 }
+      .map { it.startOffset until it.endOffset }
 
   /**
    * Records a per-method [SkipReasonCode.INVALID_SIBLING_NAME] refusal. Unlike [recordSkip] and
@@ -2325,6 +2350,7 @@ internal class ClassSplitter(
       superClass = null,
       stage = "validation",
       exceptionClass = null,
+      sourceRanges = sourceRangesOf(member),
     )
   }
 

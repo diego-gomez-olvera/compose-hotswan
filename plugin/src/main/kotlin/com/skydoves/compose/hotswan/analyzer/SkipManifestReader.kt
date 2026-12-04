@@ -101,10 +101,13 @@ internal object SkipManifestReader {
    * the user just changed. A healthy reload edits a `@Composable` file whose manifest lists no refusals,
    * and a file HotSwan never compiled reads as `null`, so neither produces a notice.
    *
-   * [readText] is injected so the decision is a pure function in tests.
+   * [only], when set, keeps of the refusals a reload could compare (the ones with a fingerprint beside the manifest) the
+   * ones it said its edit changed ([refusedEditsIn]); an edit beside a refused declaration leaves it out. A refusal it
+   * could not compare is named as before. [readText] is injected so the decision is a pure function in tests.
    */
   fun refusalNoticeFor(
     changedFiles: List<String>,
+    only: Set<String>? = null,
     readText: (String) -> String?,
   ): String? {
     val all = ArrayList<Refusal>()
@@ -116,9 +119,11 @@ internal object SkipManifestReader {
         null
       } ?: continue
       val refusals = refusalsFor(path, text) ?: continue
+      val compared = if (only == null) emptySet() else fingerprintedNamesFor(path)
       // The same file can arrive twice (Android and Desktop legs, or a symlinked root), so dedupe. Key on
       // the whole row, not the name: a KMP `expect/actual` pair puts `demo.Vm` in two source sets.
-      refusals.filter { seen.add("${it.fqName} ${it.reasonCode} ${it.superClass}") }
+      refusals.filter { only == null || it.fqName !in compared || it.fqName in only }
+        .filter { seen.add("${it.fqName} ${it.reasonCode} ${it.superClass}") }
         .forEach { all.add(it) }
     }
     if (all.isEmpty()) return null
@@ -142,6 +147,41 @@ internal object SkipManifestReader {
     val more = all.size - NOTICE_NAME_CAP
     return if (more > 0) "$head $shown; and $more more" else "$head $shown"
   }
+
+  /**
+   * The declarations a reload's `hotswan: refused-edits=` lines name: the refused ones whose code the edit changed
+   * (#41). Empty when every line says 0, and `null` when there is no line (a Gradle plugin that predates
+   * the check), a line says `unchecked`, or a line compared fewer modules than the reload built: then
+   * [refusalNoticeFor] keeps naming every refusal in the changed files, as before.
+   */
+  fun refusedEditsIn(output: String): Set<String>? {
+    val lines = output.lineSequence().map { it.trim() }.filter { it.startsWith(REFUSED_EDITS_HEAD) }.toList()
+    if (lines.isEmpty()) return null
+    val names = HashSet<String>()
+    for (line in lines) {
+      val head = Regex("""^${Regex.escape(REFUSED_EDITS_HEAD)}(\d+) modules=(\d+)/(\d+)""").find(line) ?: return null
+      val (count, compared, modules) = head.destructured
+      if (compared != modules) return null
+      if (count.toInt() == 0) continue
+      line.substringAfter('[', "").substringBefore(']', "").split("; ").filter { it.isNotBlank() }.forEach { names += it }
+    }
+    return names
+  }
+
+  /** The names the compiler fingerprinted for [sourceFilePath] (`<manifest>.fp`), the ones a reload can compare. */
+  private fun fingerprintedNamesFor(sourceFilePath: String): Set<String> = try {
+    val manifest = manifestDirFor(sourceFilePath)?.let { locate(it, sourceFilePath) }
+    File(manifest!!.path + FINGERPRINT_SUFFIX).takeIf { it.isFile }?.readLines().orEmpty()
+      .mapNotNull { it.substringBefore('\t', "").ifBlank { null } }.toSet()
+  } catch (_: Exception) {
+    emptySet()
+  }
+
+  /** The compiler plugin's `SkipManifest.FINGERPRINT_SUFFIX`. */
+  internal const val FINGERPRINT_SUFFIX: String = ".fp"
+
+  /** The Gradle plugin's `HotReloadMarkers.REFUSED_EDITS_HEAD`. */
+  internal const val REFUSED_EDITS_HEAD: String = "hotswan: refused-edits="
 
   /** How many refused classes the notice names before it says "and N more". */
   internal const val NOTICE_NAME_CAP: Int = 3

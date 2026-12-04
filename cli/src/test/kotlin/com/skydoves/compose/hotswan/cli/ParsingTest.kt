@@ -144,6 +144,21 @@ class ParsingTest {
   }
 
   @Test
+  fun receiptNotReloadableParses() {
+    fun legWith(field: String) = Receipt.parse(
+      """{"schema":1,"legs":[{"leg":"android","outcome":"APPLIED","module":":app","task":":app:hotReloadDebug"$field}]}""",
+    ).legs.single()
+    assertEquals(
+      listOf("demo.AKt.a" to "it is generic"),
+      legWith(""","notReloadable":[{"declaration":"demo.AKt.a","reason":"it is generic"}]""").notReloadable,
+    )
+    assertEquals(emptyList<Pair<String, String>>(), legWith(""","notReloadable":null""").notReloadable)
+    assertEquals(emptyList<Pair<String, String>>(), legWith("").notReloadable)
+    assertEquals(listOf("demo.AKt.a"), legWith(""","pendingRebuild":["demo.AKt.a"]""").pendingRebuild)
+    assertEquals(emptyList<String>(), legWith(""","pendingRebuild":null""").pendingRebuild)
+  }
+
+  @Test
   fun reportSanitizerHidesTheProjectAndHome() {
     val home = Platform.userHome
     val root = java.io.File(home, "work/app")

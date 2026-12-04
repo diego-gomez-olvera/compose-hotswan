@@ -7,6 +7,8 @@ public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/B
 	public abstract fun getInterpClassSuffix ()Lorg/gradle/api/provider/Property;
 	public abstract fun getMergeCacheDir ()Lorg/gradle/api/file/DirectoryProperty;
 	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getRefusedManifestDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getRefusedModuleKey ()Lorg/gradle/api/provider/Property;
 	public abstract fun getShapeFingerprintFile ()Lorg/gradle/api/file/RegularFileProperty;
 	public abstract fun getSourceClassDirs ()Lorg/gradle/api/file/ConfigurableFileCollection;
 	public abstract fun getVersionName ()Lorg/gradle/api/provider/Property;
@@ -104,10 +106,12 @@ public abstract class com/skydoves/compose/hotswan/interpreter/compiler/gradle/H
 	public abstract fun getGroupKeys ()Lorg/gradle/api/provider/Property;
 	public abstract fun getHandOffNote ()Lorg/gradle/api/provider/Property;
 	public abstract fun getHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInstalledAssetsDir ()Lorg/gradle/api/file/DirectoryProperty;
 	public abstract fun getLateAndroidModules ()Lorg/gradle/api/provider/ListProperty;
 	public abstract fun getPort ()Lorg/gradle/api/provider/Property;
 	public abstract fun getReadTimeoutMs ()Lorg/gradle/api/provider/Property;
 	public abstract fun getReceiptRecorder ()Lorg/gradle/api/provider/Property;
+	public abstract fun getRefusedSeenFile ()Lorg/gradle/api/file/RegularFileProperty;
 	public abstract fun getRestartMarkerFile ()Lorg/gradle/api/file/RegularFileProperty;
 	public abstract fun getSessionCache ()Lorg/gradle/api/provider/Property;
 	public abstract fun getUseAdbForwarding ()Lorg/gradle/api/provider/Property;

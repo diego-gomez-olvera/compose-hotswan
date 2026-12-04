@@ -40,6 +40,10 @@ internal data class ReceiptLeg(
   val message: String,
   val stages: Map<String, Long>,
   val failure: String?,
+  /** Declarations this edit changed and the leg did not reload, name to why (#41); empty when none. */
+  val notReloadable: List<Pair<String, String>> = emptyList(),
+  /** Declarations an earlier edit changed, still running their installed code; empty when none. */
+  val pendingRebuild: List<String> = emptyList(),
 )
 
 internal data class Receipt(
@@ -87,6 +91,12 @@ internal data class Receipt(
           message = l.str("message").orEmpty(),
           stages = parseStages(l.str("stages")),
           failure = l.str("failure"),
+          notReloadable = (l["notReloadable"] as? JsonArray).orEmpty().mapNotNull { n ->
+            val o2 = n as? JsonObject ?: return@mapNotNull null
+            val name = o2.str("declaration") ?: return@mapNotNull null
+            name to o2.str("reason").orEmpty()
+          },
+          pendingRebuild = (l["pendingRebuild"] as? JsonArray).orEmpty().mapNotNull { it.jsonPrimitive.contentOrNull },
         )
       }
       return Receipt(

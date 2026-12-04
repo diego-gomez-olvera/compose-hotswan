@@ -129,6 +129,15 @@ class ReloadReceiptWriterTest {
     assertNull("unknown must be null, never false — `the app did not say` is not `the app said no`", screen(null))
   }
 
+  @Test fun `notReloadable is null when unchecked, empty when checked clean, and names each edited declaration`() {
+    assertNull(legsOf(render(leg())).single()["notReloadable"])
+    assertEquals(emptyList<Any>(), legsOf(render(leg().copy(notReloadable = emptyList()))).single()["notReloadable"])
+    val named = legsOf(render(leg().copy(notReloadable = listOf("demo.DemoKt.generic" to "it is \"generic\"")))).single()
+    assertEquals(listOf(mapOf("declaration" to "demo.DemoKt.generic", "reason" to "it is \"generic\"")), named["notReloadable"])
+    assertNull(legsOf(render(leg())).single()["pendingRebuild"])
+    assertEquals(listOf("a.BKt.c"), legsOf(render(leg().copy(pendingRebuild = listOf("a.BKt.c")))).single()["pendingRebuild"])
+  }
+
   // ── (2) the exit code ──────────────────────────────────────────────────────────────────────────
 
   @Test fun `exitCode is 1 only for legs that really did abort the build`() {

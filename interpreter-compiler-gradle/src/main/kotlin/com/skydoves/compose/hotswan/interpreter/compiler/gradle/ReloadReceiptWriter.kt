@@ -197,6 +197,10 @@ internal data class ReceiptLeg(
   val message: String = "",
   val stages: String? = null,
   val failure: String? = null,
+  /** Declarations this leg's edit changed and did not reload (#41): name to why. Null when not checked. */
+  val notReloadable: List<Pair<String, String>>? = null,
+  /** Declarations an earlier edit changed, still running their installed code. Null when not checked. */
+  val pendingRebuild: List<String>? = null,
 )
 
 /**
@@ -227,6 +231,12 @@ internal class ReloadReceiptLegDraft(
    */
   var stages: String? = null
   var failure: String? = null
+
+  /** See [ReceiptLeg.notReloadable]. */
+  var notReloadable: List<Pair<String, String>>? = null
+
+  /** See [ReceiptLeg.pendingRebuild]. */
+  var pendingRebuild: List<String>? = null
 
   /** `:app:hotReloadDebug` becomes `:app`; a root-project task (`:hotReloadDebug`) becomes `:`. */
   val module: String get() = taskPath.substringBeforeLast(':').ifEmpty { ":" }
@@ -261,6 +271,8 @@ internal class ReloadReceiptLegDraft(
     message = message,
     stages = stages?.takeIf { it.isNotBlank() },
     failure = failure?.takeIf { it.isNotBlank() },
+    notReloadable = notReloadable,
+    pendingRebuild = pendingRebuild,
   )
 }
 
@@ -335,7 +347,17 @@ internal fun renderReloadReceipt(
     append("      \"stages\": ")
       .append(leg.stages?.let { HotReloadTask.jsonString(it) } ?: "null").append(",\n")
     append("      \"failure\": ")
-      .append(leg.failure?.let { HotReloadTask.jsonString(it) } ?: "null").append('\n')
+      .append(leg.failure?.let { HotReloadTask.jsonString(it) } ?: "null").append(",\n")
+    // Additive, under the rule at `stages`: edited declarations this leg did not reload (#41), `null` when
+    // the leg did not check, `[]` when it checked and found none.
+    append("      \"notReloadable\": ")
+    append(
+      leg.notReloadable?.joinToString(", ", "[", "]") { (name, why) ->
+        "{\"declaration\": ${HotReloadTask.jsonString(name)}, \"reason\": ${HotReloadTask.jsonString(why)}}"
+      } ?: "null",
+    ).append(",\n")
+    append("      \"pendingRebuild\": ")
+      .append(leg.pendingRebuild?.joinToString(", ", "[", "]") { HotReloadTask.jsonString(it) } ?: "null").append('\n')
     append("    }")
   }
   if (legs.isNotEmpty()) append('\n').append("  ")

@@ -288,7 +288,7 @@ class SkipManifestTest {
   @Test
   fun `the recorded sourceHash is the hash of the source the compiler actually read`() {
     val r = compileMixed("hash")
-    val f = r.refusalManifestDir.listFiles()!!.first { it.name.startsWith("HomeViewModel.kt-") }
+    val f = r.refusalManifestDir.listFiles()!!.first { it.name.startsWith("HomeViewModel.kt-") && it.name.endsWith(SkipManifest.FILE_SUFFIX) }
     val lines = f.readLines()
     val source = lines.first { it.startsWith("source: ") }.removePrefix("source: ")
     val hash = lines.first { it.startsWith("sourceHash: ") }.removePrefix("sourceHash: ")

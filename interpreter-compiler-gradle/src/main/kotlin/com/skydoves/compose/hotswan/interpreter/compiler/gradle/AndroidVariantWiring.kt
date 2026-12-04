@@ -207,6 +207,14 @@ internal object AndroidVariantWiring {
             CrossModuleArtifacts.onClasspath(project, variant.runtimeConfiguration, CrossModuleArtifacts.Channel.ANDROID_BASELINE),
           )
         }
+        // The app's last merged assets hold every module's install-time refused declarations, so the reload can name
+        // an edit it leaves out (#41). The reload task only reads them: `@Internal`, so no asset merge
+        // joins a reload. An AGP without the artifact leaves it unset, and the reload skips the check.
+        runCatching { variant.artifacts.get(com.android.build.api.artifact.SingleArtifact.ASSETS) }.getOrNull()?.let { merged ->
+          project.tasks.withType(HotReloadTask::class.java).configureEach { task ->
+            if (task.name == "hotReload$compilationCap") task.installedAssetsDir.set(merged)
+          }
+        }
       }
       // Local JVM unit tests (`test<Variant>UnitTest`) run the instrumented debug classes on a plain host JVM, with no
       // Android process and no APK assets. The same packaged baseline directory is shared with the unit-test
