@@ -43,13 +43,18 @@ class KmpLibraryHotSwanGateTest {
 
   private class Outcome(val instrumentsMain: Boolean, val runtimeConfigs: List<String>, val recorded: String?)
 
-  private fun kmpLibraryBuild(tasks: List<String>, gradleProperties: String? = null): Outcome {
+  private fun kmpLibraryBuild(
+    tasks: List<String>,
+    gradleProperties: String? = null,
+    otherConfigurations: List<String> = emptyList(),
+  ): Outcome {
     val dir = kotlin.io.path.createTempDirectory("kmp-gate").toFile().apply { deleteOnExit() }
     gradleProperties?.let { File(dir, "gradle.properties").writeText(it) }
     val lib = ProjectBuilder.builder().withName("shared").withProjectDir(dir).build()
     lib.gradle.startParameter.setTaskNames(tasks)
     lib.pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
     lib.configurations.create("androidMainImplementation")
+    otherConfigurations.forEach { lib.configurations.create(it) }
     lib.pluginManager.apply("com.android.kotlin.multiplatform.library")
     runCatching { InterpreterCompilerGradlePlugin().apply(lib) }
     runCatching { (lib as ProjectInternal).evaluate() }
@@ -91,6 +96,29 @@ class KmpLibraryHotSwanGateTest {
         else -> throw UnsupportedOperationException(m.name)
       }
     } as KotlinCompilation<*>
+  }
+
+  /**
+   * Issue #55: the runtime went on the first of a list of configuration names that existed, `implementation` with
+   * `debugOnly = false`, and another plugin can give an Android KMP library that configuration, which feeds no
+   * compilation of it; `compileAndroidMain` then failed with "Interpreter.dispatch not found". The library's one Android
+   * compilation reads `androidMainImplementation`, so the runtime goes there whatever else exists. The rows without
+   * another configuration are the control.
+   */
+  @Test
+  fun `the runtime goes on the configuration the library's Android compilation reads, whatever else exists`() {
+    val rows = listOf(
+      Triple("hotswan.debugOnly=false\n", listOf(":app:assembleRelease"), emptyList<String>()),
+      Triple("hotswan.debugOnly=false\n", listOf(":app:assembleRelease"), listOf("implementation")),
+      Triple(null, listOf(":app:assembleDebug"), emptyList()),
+      Triple(null, listOf(":app:assembleDebug"), listOf("debugImplementation")),
+      Triple(null, listOf(":app:assembleDebug"), listOf("androidDebugImplementation", "implementation")),
+    )
+    for ((properties, tasks, others) in rows) {
+      val outcome = kmpLibraryBuild(tasks, properties, others)
+      assertTrue("instrumented for $properties $tasks $others", outcome.instrumentsMain)
+      assertEquals("$properties $tasks $others", listOf("androidMainImplementation"), outcome.runtimeConfigs)
+    }
   }
 
   /**
