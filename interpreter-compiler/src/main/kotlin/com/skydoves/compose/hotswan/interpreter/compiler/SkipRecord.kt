@@ -87,6 +87,16 @@ internal enum class SkipReasonCode(val code: String, val reportedToUser: Boolean
   HELPER_SUPER_CTOR_COROUTINE_ANALYSED("HELPER_SUPER_CTOR_COROUTINE_ANALYSED", reportedToUser = true),
 
   /**
+   * The class's constructor code (a property initializer, an `init` block, a constructor default) creates a local
+   * class or anonymous object HotSwan copies for the constructor helper or the sibling's fields, and the copy cannot
+   * compile to the class the APK has: it holds a suspend function (one continuation class gets a state machine per
+   * copy, which D8 rejects, #39) or, from Kotlin 2.4, a suspend lambda or callable reference (named
+   * after the copy, which the APK strips: `NoClassDefFoundError`). See `ClassSplitter.uncopyableLocalClassIn`.
+   * Reported: declaring the object as a named nested class makes the class hot-reloadable.
+   */
+  UNCOPYABLE_LOCAL_CLASS("UNCOPYABLE_LOCAL_CLASS", reportedToUser = true),
+
+  /**
    * A `SyntheticAccessorLowering` assertion the sibling's `IMPLICIT_CAST` cannot prevent: a
    * synthesized `access$<member>` whose receiver is `<Class>_INTERP` (which extends `Any`) for a
    * member inherited from an external framework or library supertype ("Dispatch receiver type
