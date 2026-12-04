@@ -192,4 +192,46 @@ class ShapeFingerprintTest {
     assertNull(ShapeFingerprint.parseMarkerReason(""))
     assertNull(ShapeFingerprint.parseMarkerReason("# HotSwan v2 #67 restart-required marker\n"))
   }
+
+  // ---- object members turning static or instance (`@JvmStatic`, #48) ----
+
+  private fun objectBytes(statics: Map<String, Boolean>): ByteArray {
+    val cw = ClassWriter(0)
+    cw.visit(Opcodes.V17, Opcodes.ACC_PUBLIC or Opcodes.ACC_FINAL, "demo/Flags", null, "java/lang/Object", null)
+    cw.visitField(Opcodes.ACC_PUBLIC or Opcodes.ACC_STATIC or Opcodes.ACC_FINAL, "INSTANCE", "Ldemo/Flags;", null, null).visitEnd()
+    for ((name, static) in statics) {
+      val mv = cw.visitMethod(Opcodes.ACC_PUBLIC or (if (static) Opcodes.ACC_STATIC else 0), name, "()Z", null, null)
+      mv.visitCode()
+      mv.visitInsn(Opcodes.ICONST_1)
+      mv.visitInsn(Opcodes.IRETURN)
+      mv.visitMaxs(1, 1)
+      mv.visitEnd()
+    }
+    cw.visitEnd()
+    return cw.toByteArray()
+  }
+
+  private fun objectShape(statics: Map<String, Boolean>) =
+    ShapeFingerprint.Shape("java/lang/Object", emptyList(), ClassFileAsmUtils.readObjectMethodStatics(objectBytes(statics)))
+
+  @Test fun `an object method turning static or instance is a restart, a new or removed one is not`() {
+    val prior = mapOf("demo/Flags" to objectShape(mapOf("enabled" to false, "gone" to true)))
+    val flipped = ShapeFingerprint.diff(prior, mapOf("demo/Flags" to objectShape(mapOf("enabled" to true, "added" to true))))
+    assertEquals(listOf("demo/Flags"), flipped.map { it.className })
+    assertTrue(flipped.single().reason, "enabled()Z" in flipped.single().reason)
+    val kept = ShapeFingerprint.diff(prior, mapOf("demo/Flags" to objectShape(mapOf("enabled" to false, "added" to true))))
+    assertEquals(emptyList<ShapeFingerprint.RestartFinding>(), kept)
+  }
+
+  @Test fun `the object method column round-trips, and a file without it parses as before`() {
+    val shapes = mapOf("demo/Flags" to objectShape(mapOf("enabled" to true, "factor" to false)))
+    assertEquals(shapes, ShapeFingerprint.parse(ShapeFingerprint.serialize(shapes)))
+    assertEquals(mapOf("enabled()Z" to true, "factor()Z" to false), shapes.getValue("demo/Flags").objectMethods)
+    val old = "# HotSwan v2 #67 original-shape fingerprint v1\ndemo/Flags\tjava/lang/Object\t\n"
+    assertEquals(mapOf("demo/Flags" to S("java/lang/Object")), ShapeFingerprint.parse(old))
+  }
+
+  @Test fun `a class that is not an object records no methods`() {
+    assertEquals(emptyMap<String, Boolean>(), ClassFileAsmUtils.readObjectMethodStatics(classBytes("demo/Plain", "java/lang/Object", emptyArray(), extraMethod = true)))
+  }
 }
