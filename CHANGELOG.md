@@ -27,6 +27,18 @@
   ended and skip the compile; the CLI now runs Gradle with `--no-watch-fs`.
 - **`curl -fsSL https://hotswan.dev/install.sh | sh` works on macOS.** The installer stopped with
   "unbound variable" under macOS's `/bin/sh`.
+- **Modules that use kapt build again.** With kapt in the same module (`org.jetbrains.kotlin.kapt` or
+  `com.android.legacy-kapt`), `kaptGenerateStubs…Kotlin` failed with "compilerOptions.freeCompilerArgs
+  doesn't have a configured value". kapt's stub task now takes HotSwan's compiler flags from its
+  compile task, as kapt intends.
+- **An anonymous object with a suspend function in a property initializer no longer fails D8.**
+  `private val store = object : Store { override suspend fun ... }` (also in an `init` block or a
+  constructor default) failed the build with "Multiple annotations of type DebugMetadata". From Kotlin
+  2.4, such an object calling `launch { }` or holding a function reference built, but threw
+  `NoClassDefFoundError` on a device when that code ran. HotSwan cannot copy such an object for its
+  constructor helpers, so the class that creates it stays a regular compiled class: it runs as usual,
+  and edits to it need a rebuild. Declaring the object as a named nested class keeps the class
+  hot-reloadable. The IDE names such a class when you edit it.
 
 ## 2.4.0
 
