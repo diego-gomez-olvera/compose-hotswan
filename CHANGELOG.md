@@ -67,6 +67,14 @@
   `hotswan_build_and_install` did not launch the app and `hotswan_run_preview` failed. The ID now
   comes from the built APK's `output-metadata.json` (with the variant's suffix), and the tools that
   still cannot find it say how to set it.
+- **An edit inside a declaration HotSwan does not hot reload is no longer reported as applied.** A
+  generic function, for example, stays a regular compiled function; an edit inside one compiled, the
+  rest of the reload applied, and `hotswan reload` answered `APPLIED` while the app kept running the
+  old code. It now answers `NOT_RELOADABLE` (exit 4) and lists each such `declaration` with its
+  `reason` under `notReloadable`; `hotswan reload --restart` rebuilds and relaunches. Later reloads
+  that do not touch it apply as usual and warn that it still runs its installed code until
+  `hotswan run`. An edit above or below such a declaration no longer counts as one inside it, and
+  the IDE names only the declarations the edit changed, not every one in the file.
 - **A `@JvmStatic` function on an `object` no longer crashes the app at start.** Interpreted code
   calling one (`Flags.enabled()` inside `Analytics.init()`) failed with
   `ArrayIndexOutOfBoundsException: length=0; index=0` in `loadArgsIntoLocals`, so
