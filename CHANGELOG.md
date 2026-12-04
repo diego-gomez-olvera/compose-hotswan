@@ -67,6 +67,22 @@
   `hotswan_build_and_install` did not launch the app and `hotswan_run_preview` failed. The ID now
   comes from the built APK's `output-metadata.json` (with the variant's suffix), and the tools that
   still cannot find it say how to set it.
+- **A `@JvmStatic` function on an `object` no longer crashes the app at start.** Interpreted code
+  calling one (`Flags.enabled()` inside `Analytics.init()`) failed with
+  `ArrayIndexOutOfBoundsException: length=0; index=0` in `loadArgsIntoLocals`, so
+  `instrumentObjects.set(false)` was needed. HotSwan's copy of the function now has the static shape
+  the Kotlin compiler gives the original.
+- **An anonymous object stored in a field typed with an interface no longer crashes.**
+  `callback = object : ComponentCallbacks { ... }` failed with "field ... has type
+  android.content.ComponentCallbacks, got ...InterpreterInstance". The object now crosses into the
+  field as an implementation of the interface, as it already did when passed as an argument, so the
+  framework can call it back.
+- **A class calling `protected` functions inherited from a superclass in another package builds in
+  the Kotlin daemon.** The daemon failed with "Dispatch receiver type ..._INTERP is not a subtype of
+  ..." and the build fell back to a slower compile outside it (or failed with
+  `kotlin.daemon.useFallbackStrategy=false`). Those calls now compile in HotSwan's copy as they do in
+  the class itself. A function that takes a reference to such a member (`this::protectedValue`) stays
+  compiled as it is, and the IDE names it with the remedy.
 
 ## 2.4.0
 

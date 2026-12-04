@@ -24,6 +24,7 @@ import org.jetbrains.kotlin.ir.expressions.IrGetValue
 import org.jetbrains.kotlin.ir.expressions.IrReturn
 import org.jetbrains.kotlin.ir.expressions.IrSetValue
 import org.jetbrains.kotlin.ir.expressions.IrTypeOperator
+import org.jetbrains.kotlin.ir.expressions.impl.IrGetObjectValueImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrGetValueImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrReturnImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrSetValueImpl
@@ -31,6 +32,7 @@ import org.jetbrains.kotlin.ir.expressions.impl.IrTypeOperatorCallImpl
 import org.jetbrains.kotlin.ir.symbols.IrValueSymbol
 import org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI
 import org.jetbrains.kotlin.ir.types.IrType
+import org.jetbrains.kotlin.ir.types.classOrNull
 import org.jetbrains.kotlin.ir.visitors.IrTransformer
 
 /**
@@ -75,6 +77,17 @@ internal class SiblingBodyRetargeter(
    * field initializers.
    */
   private val srcClassType: IrType? = null,
+  /**
+   * The source receiver of an object's `@JvmStatic` member, whose copy is static: its reads become the
+   * object itself, the rewrite kotlinc makes in the original ([JvmDescriptors.isJvmStaticInObject]).
+   */
+  private val objectReceiver: IrValueParameter? = null,
+  /**
+   * An inherited callee the sibling cannot reach on its own receiver (a `protected` member of a superclass in another
+   * package): its call gets the same cast back to [srcClassType], so the backend's accessor lands in the user class,
+   * which can reach it (#50).
+   */
+  private val reachedThroughUserClass: ((IrSimpleFunction) -> Boolean)? = null,
 ) : IrTransformer<Nothing?>() {
 
   @OptIn(UnsafeDuringIrConstructionAPI::class)
@@ -97,7 +110,7 @@ internal class SiblingBodyRetargeter(
           .firstOrNull { it.kind == IrParameterKind.DispatchReceiver }?.type
         // Inherited `Any` members take `Any` as their receiver, which `Foo_INTERP` already is; a
         // cast would only emit a useless `CHECKCAST Object`.
-        if (calleeDispatchType == srcClassType) {
+        if (calleeDispatchType == srcClassType || reachedThroughUserClass?.invoke(retargeted.symbol.owner) == true) {
           retargeted.dispatchReceiver = IrTypeOperatorCallImpl(
             startOffset = recv.startOffset,
             endOffset = recv.endOffset,
@@ -128,6 +141,10 @@ internal class SiblingBodyRetargeter(
 
   override fun visitGetValue(expression: IrGetValue, data: Nothing?): IrExpression {
     val sym = expression.symbol
+    if (objectReceiver != null && sym == objectReceiver.symbol) {
+      val objectClass = objectReceiver.type.classOrNull!!
+      return IrGetObjectValueImpl(expression.startOffset, expression.endOffset, objectReceiver.type, objectClass)
+    }
     if (srcThisReceiver != null && dstThisReceiver != null && sym == srcThisReceiver.symbol) {
       return IrGetValueImpl(
         startOffset = expression.startOffset,

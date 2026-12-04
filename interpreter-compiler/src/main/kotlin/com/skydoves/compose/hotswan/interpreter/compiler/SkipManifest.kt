@@ -221,6 +221,9 @@ internal object SkipManifest {
     // (`SkipManifestTest` pins it) and a trailing clause would be truncated.
     SkipReasonCode.HELPER_SUPER_CTOR_COROUTINE_ANALYSED ->
       "move its coroutine out of the field initializer — with a superclass, Kotlin rejects the pair"
+    // Names a method; the remedy leads, inside the `JLabel` budget.
+    SkipReasonCode.PROTECTED_ACROSS_PACKAGE ->
+      "make the protected member it references internal or public, or put both classes in one package"
     // The user can fix it in their own source; the remedy leads, inside the `JLabel` budget.
     SkipReasonCode.UNCOPYABLE_LOCAL_CLASS ->
       "declare the object its constructor creates as a named nested class to hot-reload it"

@@ -397,10 +397,17 @@ internal class DispatchBodyBuilder(
 
   /**
    * Packs every parameter of [fn], in declaration order, into one `Array<Any?>` via
-   * `kotlin.arrayOf(...)`.
+   * `kotlin.arrayOf(...)`. Not the receiver of a [JvmDescriptors.isJvmStaticInObject] member: its sibling copy is
+   * static, like the method kotlinc emits, so a receiver here would land in the copy's first parameter.
    */
-  private fun buildArgsArray(fn: IrSimpleFunction): IrExpression =
-    buildArrayOf(fn.parameters.map { param -> DeclarationIrBuilder(pluginContext, fn.symbol).irGet(param) })
+  private fun buildArgsArray(fn: IrSimpleFunction): IrExpression {
+    val staticInObject = JvmDescriptors.isJvmStaticInObject(fn)
+    return buildArrayOf(
+      fn.parameters
+        .filterNot { staticInObject && it.kind == IrParameterKind.DispatchReceiver }
+        .map { param -> DeclarationIrBuilder(pluginContext, fn.symbol).irGet(param) },
+    )
+  }
 
   /** `kotlin.arrayOf<Any?>(<elements...>)`. */
   private fun buildArrayOf(elements: List<IrExpression>): IrExpression {

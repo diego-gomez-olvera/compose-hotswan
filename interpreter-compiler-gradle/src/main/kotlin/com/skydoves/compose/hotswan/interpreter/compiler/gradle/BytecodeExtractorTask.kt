@@ -310,6 +310,7 @@ public abstract class BytecodeExtractorTask : DefaultTask() {
           currentShapes[userInternalName] = ShapeFingerprint.Shape(
             superName = ClassFileAsmUtils.readSuperName(originalUserBytes) ?: "java/lang/Object",
             interfaces = originalInterfaces,
+            objectMethods = ClassFileAsmUtils.readObjectMethodStatics(originalUserBytes),
           )
           // Merge order (see [ClassFileAsmUtils.mergeSiblingWithOriginal]):
           //  1. `<clinit>`, static fields and their accessors, first, so later field checks see them;

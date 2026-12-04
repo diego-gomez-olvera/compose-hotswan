@@ -16,7 +16,9 @@
 package com.skydoves.compose.hotswan.interpreter.compiler
 
 import org.jetbrains.kotlin.backend.jvm.ir.getJvmNameFromAnnotation
+import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
+import org.jetbrains.kotlin.ir.declarations.IrAnnotationContainer
 import org.jetbrains.kotlin.ir.declarations.IrClass
 import org.jetbrains.kotlin.ir.declarations.IrParameterKind
 import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
@@ -24,6 +26,7 @@ import org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI
 import org.jetbrains.kotlin.ir.types.IrSimpleType
 import org.jetbrains.kotlin.ir.types.IrType
 import org.jetbrains.kotlin.ir.types.IrTypeProjection
+import org.jetbrains.kotlin.ir.types.classFqName
 import org.jetbrains.kotlin.ir.types.classOrNull
 import org.jetbrains.kotlin.ir.types.isArray
 import org.jetbrains.kotlin.ir.types.isBoolean
@@ -148,7 +151,7 @@ internal object JvmDescriptors {
    * The method name plus JVM descriptor (`bar(I)V`) for [fn] with the IR name. Parameters
    * contribute in [IrSimpleFunction.parameters] order, except the dispatch receiver, which is the
    * implicit `this` and never in a descriptor, even though [DispatchBodyBuilder.buildArgsArray]
-   * packs it into `args[0]`.
+   * packs it into `args[0]` (except for [isJvmStaticInObject], which has none).
    *
    * @return `nameAndDesc` such as `"bar(I)V"` or `"helper(Ljava/lang/String;)Ljava/lang/String;"`.
    */
@@ -165,6 +168,22 @@ internal object JvmDescriptors {
     sb.append(returnDescriptorOf(fn.returnType))
     return sb.toString()
   }
+
+  /**
+   * Whether kotlinc compiles [fn] as a static method with no instance twin: a `@JvmStatic` member of a non-companion
+   * object, the annotation on the function or on its property (kotlinc's `isJvmStaticInObject`). Its body reads `this`
+   * as the object's `INSTANCE`, and every call, the dispatch stub's included, passes no receiver (#48).
+   * Test-only A/B: `-Dhotswan.test.jvmStaticInObject=false` copies such a member as an instance method again.
+   */
+  fun isJvmStaticInObject(fn: IrSimpleFunction): Boolean {
+    if (System.getProperty("hotswan.test.jvmStaticInObject") == "false") return false
+    val owner = fn.parent as? IrClass ?: return false
+    if (owner.kind != ClassKind.OBJECT || owner.isCompanion) return false
+    fun IrAnnotationContainer.jvmStatic() = annotationsCompat.any { it.type.classFqName?.asString() == JVM_STATIC_FQN }
+    return fn.jvmStatic() || fn.correspondingPropertySymbol?.owner?.jvmStatic() == true
+  }
+
+  private const val JVM_STATIC_FQN: String = "kotlin.jvm.JvmStatic"
 
   /**
    * `true` if a `super#...#${jvmNameAndDescOf(fn)}` key resolves at runtime, on the interpreted

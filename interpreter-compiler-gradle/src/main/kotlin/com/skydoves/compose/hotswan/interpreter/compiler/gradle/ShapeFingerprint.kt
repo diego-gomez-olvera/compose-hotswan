@@ -30,15 +30,25 @@ package com.skydoves.compose.hotswan.interpreter.compiler.gradle
  * never restarts):
  *  - superclass changed: vtable / field-offset corruption or `ClassCastException` in-process;
  *  - an interface was removed: `ClassCastException` / dispatch breakage in-process;
- *  - an interface was added: uncertain, so conservatively also a restart.
+ *  - an interface was added: uncertain, so conservatively also a restart;
+ *  - a method of an `object` kept its key but turned static or instance (`@JvmStatic` added or removed): the installed
+ *    stub passes its argument list without or with the receiver, and the reloaded copy expects the other.
  *
- * Body, `@Composable` add/remove, `<clinit>` and literal edits do not change a class's original superclass
- * or interface list, so they never trigger this detector.
+ * Body, `@Composable` add/remove, `<clinit>` and literal edits do not change a class's original superclass,
+ * interface list or a kept method's static flag, so they never trigger this detector. A method that is new or removed
+ * is not a flip either.
  */
 internal object ShapeFingerprint {
 
-  /** The original (pre-`_INTERP`-normalization) shape of one instrumented class. */
-  data class Shape(val superName: String, val interfaces: List<String>) {
+  /**
+   * The original (pre-`_INTERP`-normalization) shape of one instrumented class. [objectMethods] is set for an `object`
+   * only: each method's `name + desc` to whether it is static.
+   */
+  data class Shape(
+    val superName: String,
+    val interfaces: List<String>,
+    val objectMethods: Map<String, Boolean> = emptyMap(),
+  ) {
     /** Interfaces are order-insensitive; sorted for stable persistence and comparison. */
     val sortedInterfaces: List<String> get() = interfaces.sorted()
   }
@@ -55,7 +65,11 @@ internal object ShapeFingerprint {
       append(name).append('\t')
         .append(shape.superName).append('\t')
         .append(shape.sortedInterfaces.joinToString(","))
-        .append('\n')
+      // An optional fourth column, which a plugin that predates it ignores: `s:<key>` or `i:<key>` per method.
+      if (shape.objectMethods.isNotEmpty()) {
+        append('\t').append(shape.objectMethods.entries.sortedBy { it.key }.joinToString(",") { (if (it.value) "s:" else "i:") + it.key })
+      }
+      append('\n')
     }
   }
 
@@ -80,7 +94,12 @@ internal object ShapeFingerprint {
       } else {
         emptyList()
       }
-      out[name] = Shape(superName, ifaces)
+      val objectMethods = if (parts.size >= 4 && parts[3].isNotEmpty()) {
+        parts[3].split(',').filter { it.length > 2 && it[1] == ':' }.associate { it.substring(2) to (it[0] == 's') }
+      } else {
+        emptyMap()
+      }
+      out[name] = Shape(superName, ifaces, objectMethods)
     }
     return out
   }
@@ -115,7 +134,14 @@ internal object ShapeFingerprint {
       val nowIfaces = now.sortedInterfaces.toSet()
       val removed = beforeIfaces - nowIfaces
       val added = nowIfaces - beforeIfaces
+      // A method an installed stub calls with or without the receiver, while the reloaded copy expects the other.
+      val flipped = now.objectMethods.filter { (key, static) -> before.objectMethods[key]?.let { it != static } == true }.keys
       when {
+        flipped.isNotEmpty() -> findings += RestartFinding(
+          name,
+          "method(s) of object '${name.replace('/', '.')}' changed between static and instance (`@JvmStatic` added or " +
+            "removed): ${flipped.sorted().joinToString(",")} (installed callers pass the other argument list)",
+        )
         removed.isNotEmpty() -> findings += RestartFinding(
           name,
           "interface(s) removed from existing instrumented class " +

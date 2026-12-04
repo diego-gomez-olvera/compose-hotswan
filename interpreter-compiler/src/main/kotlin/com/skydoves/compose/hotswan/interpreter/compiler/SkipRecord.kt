@@ -113,6 +113,15 @@ internal enum class SkipReasonCode(val code: String, val reportedToUser: Boolean
   VIEW_RECEIVER_SUBTYPE("VIEW_RECEIVER_SUBTYPE", reportedToUser = true),
 
   /**
+   * The same backend assertion with only user supertypes: a method or accessor references (`::member`) or reads the
+   * field of a `protected` member declared on a superclass in another package. The sibling shares the subclass's
+   * package but not its supertypes, so the member is not accessible to it ([ClassSplitter.protectedSuperMemberAcrossPackage],
+   * #50). A plain call is cast and stays hot-reloadable; only such a method stays native. Reported: an
+   * `internal` or `public` member, or both classes in one package, makes it hot-reloadable.
+   */
+  PROTECTED_ACROSS_PACKAGE("PROTECTED_ACROSS_PACKAGE", reportedToUser = true),
+
+  /**
    * Copying a property accessor whose body lifts a local or anonymous class
    * (`val x get() = object : AbstractList<...>() { ... }`) would make the backend name the lifted
    * class `<File>Kt_INTERP$<get-x>$1`, and `<` `>` are invalid in a class name (`ClassCodegen`

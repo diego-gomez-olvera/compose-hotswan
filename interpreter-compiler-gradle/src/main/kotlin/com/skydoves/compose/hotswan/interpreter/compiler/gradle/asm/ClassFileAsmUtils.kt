@@ -65,6 +65,22 @@ internal object ClassFileAsmUtils {
     ClassReader(bytes).interfaces?.toList() ?: emptyList()
 
   /**
+   * For a Kotlin `object` (a static `INSTANCE` field of its own type), each declared method's `name + desc` to whether
+   * it is static; empty for any other class. `@JvmStatic` decides that per member, so it is the one place a member of a
+   * class keeps its key and flips between static and instance across two builds (#48).
+   */
+  fun readObjectMethodStatics(bytes: ByteArray): Map<String, Boolean> {
+    val node = org.objectweb.asm.tree.ClassNode()
+    ClassReader(bytes).accept(node, ClassReader.SKIP_CODE or ClassReader.SKIP_DEBUG or ClassReader.SKIP_FRAMES)
+    val isObject = node.fields.any {
+      it.name == "INSTANCE" && it.desc == "L${node.name};" && it.access and org.objectweb.asm.Opcodes.ACC_STATIC != 0
+    }
+    if (!isObject) return emptyMap()
+    return node.methods.filterNot { it.name.startsWith("<") }
+      .associate { it.name + it.desc to (it.access and org.objectweb.asm.Opcodes.ACC_STATIC != 0) }
+  }
+
+  /**
    * Restores the source-level interfaces onto the renamed (`Foo_INTERP` to `Foo`) top-level sibling.
    *
    * `ClassSplitter.buildInterpShell` builds the sibling with `superTypes = listOf(anyType)`, dropping
