@@ -20,8 +20,9 @@ import com.skydoves.compose.hotswan.protocol.BaselineFileName
 /**
  * Platform-agnostic source of the interpreter baseline `.class` bytes.
  *
- * The baseline is the compiler-emitted bytecode the runtime registers at launch so an instrumented
- * app runs (every `Interpreter.dispatch(...)` stub resolves). On Android it ships in the APK under
+ * The baseline is the compiler-emitted bytecode the runtime registers so an instrumented app runs
+ * (every `Interpreter.dispatch(...)` stub resolves): on Android each class when the app first runs it,
+ * on desktop all of them at launch. On Android it ships in the APK under
  * `assets/[BaselineClassNaming.CLASSES_DIR]/` and is read through `AssetManager`
  * ([AssetManagerBytesSource]); on desktop it ships as classpath resources under the same relative path
  * ([ClasspathBytesSource]). This interface keeps the bootstrap code free of platform APIs.
@@ -35,7 +36,7 @@ public interface ClassBytesSource {
 
   /**
    * One baseline class by JVM internal name (for example `com/skydoves/FooKt$Bar$1`), or null if
-   * absent. Used to register a single class on demand before the background fill reaches it.
+   * absent. Used to register a single class on demand.
    */
   public fun loadOne(internalName: String): ByteArray?
 

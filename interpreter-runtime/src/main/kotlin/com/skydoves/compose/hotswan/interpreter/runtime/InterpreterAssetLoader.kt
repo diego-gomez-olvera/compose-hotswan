@@ -36,7 +36,7 @@ internal object InterpreterAssetLoader {
       .map { name -> assets.open("$CLASSES_DIR/$name").use { it.readBytes() } }
   }
 
-  /** Reads one entry by JVM internal name, or null if absent; used to register a class before the fill reaches it. */
+  /** Reads one entry by JVM internal name, or null if absent; used to register a class the first time the app needs it. */
   fun loadOne(assets: AssetManager, internalName: String): ByteArray? {
     val path = "$CLASSES_DIR/" + BaselineClassNaming.internalNameToFileName(internalName)
     return try {
