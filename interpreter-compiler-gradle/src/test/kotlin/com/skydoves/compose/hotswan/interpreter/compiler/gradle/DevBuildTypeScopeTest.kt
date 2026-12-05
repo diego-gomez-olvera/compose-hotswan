@@ -70,6 +70,9 @@ class DevBuildTypeScopeTest {
   private val rows = listOf(
     Row("debug", app, "debug", true),
     Row("freeDebug", app, "debug", true),
+    // A flavor whose name holds "test" (`latest`): matched anywhere, it read as a test compilation and was skipped
+    // while the wiring gate still wired it, so `assembleLatestDebug` failed on a missing task.
+    Row("latestDebug", app, "debug", true),
     Row("staging", app, "staging", false),
     Row("benchmark", app, "benchmark", false),
     Row("release", app, "release", false),
@@ -112,7 +115,7 @@ class DevBuildTypeScopeTest {
   @Test
   fun `the wiring gate agrees with instrumentation and the minSdk floor contains it`() {
     val resolved = rows.filter { it.buildType != null }
-    assertEquals(12, resolved.size)
+    assertEquals(13, resolved.size)
     assertEquals(3, resolved.count { it.buildTypes.getValue(it.buildType!!) == null })
     val flooredOnly = mutableListOf<String>()
     for (row in resolved) {
@@ -178,6 +181,21 @@ class DevBuildTypeScopeTest {
     assertFalse(instruments("debugUnitTest", app))
     assertFalse(instruments("debugAndroidTest", app))
     assertFalse(instruments("freeDebugUnitTest", app))
+    assertFalse(instruments("latestDebugUnitTest", app))
+    assertFalse(instruments("latestDebugAndroidTest", app))
+    assertFalse(instruments("debugTestFixtures", app))
+    assertFalse("a KMP target's test compilation", instruments("test", app))
+    assertFalse("an AGP-KMP library's host tests", instruments("hostTest", app))
+    assertFalse("an AGP-KMP library's device tests", instruments("deviceTest", app))
+  }
+
+  @Test
+  fun `a name with test inside it is a variant, not a test compilation`() {
+    assertTrue(instruments("latestDebug", app))
+    assertTrue(instruments("contestDebug", app))
+    assertTrue("without debugOnly a `latest` release is instrumented like any other", instruments("latestRelease", app, debugOnly = false))
+    // A build type whose own name ends in `test` resolves, so it is a variant's compilation, not a test one.
+    assertTrue(instruments("betaTest", app + ("betaTest" to true), debugOnly = false))
   }
 
   @Test

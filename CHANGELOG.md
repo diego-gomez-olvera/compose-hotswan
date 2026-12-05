@@ -4,6 +4,10 @@
 
 ### Fixed
 
+- **A product flavor with "test" in its name builds again.** With a flavor such as `latest`,
+  `assembleLatestDebug` failed with "Task with name 'extractLatestDebugInterpClasses' not found":
+  HotSwan took `latestDebug` for a test compilation and left it out, while still wiring the variant.
+  Test compilations are now recognised by how their name ends.
 - **A custom build type other than `debug` builds again.** With a build type such as `staging` or
   `qa` (`create("staging") { initWith(getByName("debug")) }`), `assembleStaging` failed with "Task
   with name 'rewriteStagingSuspendLambdaShims' not found", and a library that declares such a build

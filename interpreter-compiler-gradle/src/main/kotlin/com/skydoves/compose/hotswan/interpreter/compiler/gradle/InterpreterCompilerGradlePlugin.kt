@@ -2699,6 +2699,15 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
      *  - `native` / `js` / `wasm` / `common`: never (the injected `Interpreter.dispatch(...)` resolves only on
      *    ART and the JVM desktop runtime).
      */
+    /**
+     * A unit, instrumented or fixture test compilation ([compilationName] lowercased): its name ENDS with `test` or
+     * `testfixtures`. Matching "test" anywhere skipped a flavor such as `latest` (`latestdebug`), which the variant
+     * wiring still wired, and its build failed on a task that was never registered. A name that resolved to one of
+     * the module's build types ([buildTypeVerdict] not null) is a variant's own compilation whatever it ends with.
+     */
+    internal fun isTestCompilation(compilationName: String, buildTypeVerdict: Boolean?): Boolean =
+      buildTypeVerdict == null && (compilationName.endsWith("test") || compilationName.endsWith("testfixtures"))
+
     internal fun shouldInstrumentPlatform(
       platformType: KotlinPlatformType,
       compilationName: String,
@@ -2710,7 +2719,7 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
       profileableBuild: Boolean,
       buildTypeVerdict: Boolean?,
     ): Boolean {
-      if (compilationName.contains("test") || compilationName.contains("androidtest")) return false
+      if (isTestCompilation(compilationName, buildTypeVerdict)) return false
       return when (platformType) {
         KotlinPlatformType.jvm -> instrumentsDesktop && compilationName == "main"
         KotlinPlatformType.androidJvm ->
