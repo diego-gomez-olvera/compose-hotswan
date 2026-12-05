@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased
+## 2.4.1
+
+2.4.1 adds `hotswan setup`, which applies the HotSwan Gradle plugin to your project for you, and a
+Claude Code skill and plugin that set HotSwan up. It also fixes the build failures, crashes and wrong
+reload results reported on 2.4.0.
+
+### Upgrading
+
+- **Update the IDE plugin and the Gradle plugin together, then run your app once before your first
+  save.** With Gradle isolated projects, update the settings plugin to the same version too. As since
+  2.2.0, a structural save into an app another HotSwan version built is refused before anything is
+  applied, with a message saying to run the app once. Run the CLI installer again
+  (`curl -fsSL https://hotswan.dev/install.sh | sh`) to get `hotswan setup`.
 
 ### New
 
@@ -59,14 +71,6 @@
   or `hotswan reload --restart`, which rebuilds and reinstalls; a file you name that HotSwan does not
   reload is named too. A project checked out under a directory called `res` no longer treats every
   XML file as a resource.
-- **The IDE's save watchdog no longer warns after a successful reload on Windows.** Every save
-  ended in "save watchdog (never-admitted)" about 15 seconds after it reloaded, because the same file
-  was recorded with `/` and admitted with `\`.
-- **The IDE finds the application ID when the build computes it.** `applicationId = appId.get()`
-  from a Gradle property, or any value that is not a quoted literal, left it empty, so
-  `hotswan_build_and_install` did not launch the app and `hotswan_run_preview` failed. The ID now
-  comes from the built APK's `output-metadata.json` (with the variant's suffix), and the tools that
-  still cannot find it say how to set it.
 - **An Android KMP library compiles with `debugOnly = false` when another plugin gave it an
   `implementation` configuration.** `compileAndroidMain` failed with "Interpreter.dispatch not found":
   HotSwan added its runtime to the first configuration name it found, there `implementation`, which
@@ -96,6 +100,17 @@
   `kotlin.daemon.useFallbackStrategy=false`). Those calls now compile in HotSwan's copy as they do in
   the class itself. A function that takes a reference to such a member (`this::protectedValue`) stays
   compiled as it is, and the IDE names it with the remedy.
+
+### In the IDE
+
+- **The IDE's save watchdog no longer warns after a successful reload on Windows.** Every save
+  ended in "save watchdog (never-admitted)" about 15 seconds after it reloaded, because the same file
+  was recorded with `/` and admitted with `\`.
+- **The IDE finds the application ID when the build computes it.** `applicationId = appId.get()`
+  from a Gradle property, or any value that is not a quoted literal, left it empty, so
+  `hotswan_build_and_install` did not launch the app and `hotswan_run_preview` failed. The ID now
+  comes from the built APK's `output-metadata.json` (with the variant's suffix), and the tools that
+  still cannot find it say how to set it.
 
 ## 2.4.0
 

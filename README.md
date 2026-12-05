@@ -86,9 +86,9 @@ customizable Jetpack Compose SDKs that scale to billions of users.
 
 The `hotswan` CLI sets HotSwan up and drives it from a terminal, for you or for a coding agent. It applies
 the Gradle plugin to your project, launches the app, pushes each edit into the running app and tells you
-whether the edit reached the screen. It needs Java 17+ and adb. The CLI ships with 2.4.0; `hotswan setup`,
-the second skill and the Claude Code plugin below arrive in the release after it, so with 2.4.0 apply the
-plugin as shown in [Getting started](#getting-started).
+whether the edit reached the screen. It needs Java 17+ and adb. `hotswan setup` and the second skill
+`hotswan agent init` writes need CLI 2.4.1 or newer; with the 2.4.0 CLI, apply the plugin as shown in
+[Getting started](#getting-started).
 
 ```sh
 curl -fsSL https://hotswan.dev/install.sh | sh -s -- --add-to-path
@@ -128,7 +128,7 @@ Add the plugin to your version catalog:
 ```toml
 # gradle/libs.versions.toml
 [plugins]
-hotswan-compiler = { id = "com.github.skydoves.compose.hotswan.compiler", version = "2.4.0" }
+hotswan-compiler = { id = "com.github.skydoves.compose.hotswan.compiler", version = "2.4.1" }
 ```
 
 Register it in the root build script without applying it:
@@ -172,7 +172,7 @@ plugin:
 ```kotlin
 // settings.gradle.kts
 plugins {
-  id("com.github.skydoves.compose.hotswan.settings") version "2.4.0"
+  id("com.github.skydoves.compose.hotswan.settings") version "2.4.1"
 }
 ```
 
