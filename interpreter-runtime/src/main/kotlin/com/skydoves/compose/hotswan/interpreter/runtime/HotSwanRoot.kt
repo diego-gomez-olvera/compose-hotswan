@@ -21,6 +21,8 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.currentComposer
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Public entry surface of the Android interpreter runtime.
@@ -50,9 +52,11 @@ public object HotSwanRoot {
   @Volatile
   internal var baselineInstalled: Boolean = false
 
-  // Background baseline fill. Registering every baseline class on the main thread at startup can cause an
-  // ANR, so the fill runs on a daemon thread and a class needed earlier is registered on demand
-  // ([lazyRegisterBaseline]).
+  // Baseline registration. A baseline class is parsed into the interpreter when the app first runs it
+  // ([lazyRegisterBaseline], reached through `ClassTable.findInterpretedClass`). A parsed class holds about
+  // [PARSED_CLASS_FACTOR] times its bytes for the process lifetime, so parsing every class at startup held a
+  // copy of the whole app the app never runs: a 38 MB baseline went past a 192 MB heap limit (issue #63).
+  // The eager background fill remains only behind [lazyBaselineEnabled], to measure what it costs.
   @Volatile
   private var lazyBaselineSource: ClassBytesSource? = null
 
@@ -63,11 +67,114 @@ public object HotSwanRoot {
   @Volatile
   private var lazyBaselineNames: Set<String>? = null
 
-  /** True once the background fill has registered every baseline class. */
+  /** True once the eager fill ([lazyBaselineEnabled] off) has registered every baseline class. */
   @Volatile
   internal var baselineFillComplete: Boolean = false
 
-  /** Publishes the on-demand source so [lazyRegisterBaseline] can run before the fill ends. */
+  /** The baseline classes registered so far, for [baselineHeapWarning]. Replaceable so a test can set the heap limit. */
+  @Volatile
+  internal var baselineFootprint: BaselineFootprint = BaselineFootprint()
+
+  /**
+   * Whether a baseline class is registered when the app first runs it (the default). Kill switch:
+   * `adb shell setprop debug.hotswan.lazyBaseline false`, then restart the app (or `-Dhotswan.lazyBaseline=false`
+   * on a JVM), parses every baseline class at startup on a background thread instead.
+   */
+  internal fun lazyBaselineEnabled(): Boolean {
+    val android = runCatching {
+      val systemProperties = Class.forName("android.os.SystemProperties")
+      val get = systemProperties.getMethod("get", String::class.java, String::class.java)
+      get.invoke(null, "debug.hotswan.lazyBaseline", "true") as String
+    }.getOrNull()
+    val v = android ?: System.getProperty("hotswan.lazyBaseline", "true")
+    return v.lowercase() !in setOf("false", "0", "off", "no")
+  }
+
+  /**
+   * With [lazyBaselineEnabled] off, starts the background fill that registers every class of [source] and returns its
+   * thread; otherwise returns null and leaves each class to [lazyRegisterBaseline]. Call after
+   * [installLazyBaselineSource], so a class needed before the fill reaches it is still registered on demand.
+   */
+  internal fun startBaselineFill(source: ClassBytesSource, dispatcher: InterpreterDispatcher, classCount: Int): Thread? {
+    if (lazyBaselineEnabled()) {
+      log(
+        "interpreter baseline: $classCount class(es) in assets/${InterpreterAssetLoader.CLASSES_DIR}, each registered " +
+          "when the app first runs it",
+      )
+      return null
+    }
+    // Off the main thread: registering a large app's classes there can exceed the ANR threshold.
+    return Thread(
+      {
+        val baselineClasses = source.loadAll()
+        // install-if-absent: never swap a hot push back to the install-time baseline.
+        baselineClasses.forEach { bytes -> noteBaselineRegistered(dispatcher.registerBaseline(bytes), bytes.size) }
+        markBaselineFillComplete()
+        log(
+          "registered ${baselineClasses.size} interpreter baseline class(es) (background fill, " +
+            "debug.hotswan.lazyBaseline=false) from assets/${InterpreterAssetLoader.CLASSES_DIR}",
+        )
+      },
+      "hotswan-baseline-fill",
+    ).apply {
+      isDaemon = true
+      start()
+    }
+  }
+
+  private fun noteBaselineRegistered(registered: InterpretedClass, classBytes: Int) {
+    baselineFootprint.note(registered.internalName, classBytes)?.let { HotLog.w(TAG, it) }
+  }
+
+  /**
+   * The baseline classes registered so far, each counted once whichever path registered it, and the one
+   * [baselineHeapWarning] this process gives. [maxHeap] is ART's growth limit.
+   */
+  internal class BaselineFootprint(private val maxHeap: () -> Long = { Runtime.getRuntime().maxMemory() }) {
+    private val counted: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    private val bytes = AtomicLong()
+    private val warned = AtomicBoolean()
+
+    /** Classes counted so far. */
+    val classes: Int get() = counted.size
+
+    /** Counts [internalName] once; returns the warning only to the call that first reaches it. */
+    fun note(internalName: String, classBytes: Int): String? {
+      if (!counted.add(internalName)) return null
+      val total = bytes.addAndGet(classBytes.toLong())
+      val warning = baselineHeapWarning(counted.size, total, maxHeap()) ?: return null
+      return if (warned.compareAndSet(false, true)) warning else null
+    }
+  }
+
+  /**
+   * What to tell the user once the parsed copies of [count] registered baseline classes ([bytes] of class files, about
+   * [PARSED_CLASS_FACTOR] times that in heap) reach half of [maxHeap], ART's growth limit; null below that. Logged
+   * ahead of a possible `OutOfMemoryError`, because that error hits whichever thread allocates next and names neither
+   * HotSwan nor the remedy.
+   */
+  internal fun baselineHeapWarning(count: Int, bytes: Long, maxHeap: Long): String? {
+    val parsed = bytes * PARSED_CLASS_FACTOR
+    if (parsed * 2 < maxHeap) return null
+    return "HotSwan holds $count interpreted class(es) parsed for hot reload, about ${mb(parsed)} of this app's " +
+      "${mb(maxHeap)} Java heap limit, and keeps them for the life of the process. If the app runs out of memory, " +
+      "give it more heap (android:largeHeap=\"true\" on <application>)."
+  }
+
+  /** 201326592 is `"192.0 MB"`, the way ART reports a growth limit. */
+  private fun mb(bytes: Long): String {
+    val tenths = (bytes * 10 + 512L * 1024L) / (1024L * 1024L)
+    return "${tenths / 10}.${tenths % 10} MB"
+  }
+
+  /**
+   * Heap a parsed class takes per byte of its class file. Measured 5 to 6 on an API 34 emulator (issue #63): 3,154
+   * classes, 38.2 MB of class files, held 214 to 248 MB of Java heap parsed, against 25 to 37 MB with the 110 the first
+   * screen runs. The low end, so the warning never overstates what HotSwan holds; it fires at half the limit.
+   */
+  private const val PARSED_CLASS_FACTOR: Long = 5
+
+  /** Publishes the on-demand source [lazyRegisterBaseline] registers baseline classes from. */
   internal fun installLazyBaselineSource(
     source: ClassBytesSource,
     dispatcher: InterpreterDispatcher,
@@ -83,10 +190,10 @@ public object HotSwanRoot {
   }
 
   /**
-   * Registers one baseline class on demand when the background fill has not reached it yet; otherwise it
-   * would fall through to the ART bridge and fail with ClassNotFoundException (the class is not in the DEX).
-   * Returns null once the fill is complete, for a native class, or when the asset is absent. The race with
-   * the fill is idempotent (`installOrSwapFromBytecode` uses CHM `compute`) and not re-entrant.
+   * Registers one baseline class the first time the app needs it; otherwise it would fall through to the ART
+   * bridge and fail with ClassNotFoundException (the class is not in the DEX). Returns null once an eager fill
+   * is complete, for a native class, or when the asset is absent. A race with another caller or the fill is
+   * idempotent (`installIfAbsentFromBytecode` uses CHM `computeIfAbsent`) and not re-entrant.
    */
   internal fun lazyRegisterBaseline(internalName: String): InterpretedClass? {
     if (baselineFillComplete) return null
@@ -97,7 +204,7 @@ public object HotSwanRoot {
     val dispatcher = lazyBaselineDispatcher ?: return null
     val bytes = source.loadOne(internalName) ?: return null
     // install-if-absent: a hot push that raced us here wins over the baseline.
-    return dispatcher.registerBaseline(bytes)
+    return dispatcher.registerBaseline(bytes).also { noteBaselineRegistered(it, bytes.size) }
   }
 
   /** Process-singleton socket server, started lazily on first dispatcher creation. */
@@ -293,27 +400,15 @@ public fun Application.installInterpreterBaseline() {
   // Digest lookups for classes the APK ships no baseline bytes for; read on first use.
   dispatcher.classTable.setInstallDigestProbe(InstalledDigestIndex.probe(assets))
   dispatcher.classTable.setInstalledCodeDigestProbe(InstalledDigestIndex.codeProbe(assets))
-  // Publish the on-demand source before the background fill starts. The name set is a directory listing.
+  // Publish the on-demand source: each baseline class is registered when the app first runs it
+  // ([HotSwanRoot.lazyRegisterBaseline]). The name set is a directory listing.
   val baselineSource = AssetManagerBytesSource(assets)
   val baselineNames = baselineSource.listNames()
   HotSwanRoot.installLazyBaselineSource(baselineSource, dispatcher, baselineNames)
   // Flip the guard now so a racing manual call is a no-op.
   HotSwanRoot.baselineInstalled = true
-  // Load and register off the main thread (eagerly registering a large app's classes can exceed the ANR
-  // threshold); classes needed earlier are registered by [HotSwanRoot.lazyRegisterBaseline].
-  Thread(
-    {
-      val baselineClasses = baselineSource.loadAll()
-      // install-if-absent: never swap a hot push back to the install-time baseline.
-      baselineClasses.forEach { dispatcher.registerBaseline(it) }
-      HotSwanRoot.markBaselineFillComplete()
-      HotSwanRoot.log(
-        "registered ${baselineClasses.size} interpreter baseline class(es) (background fill) from " +
-          "assets/${InterpreterAssetLoader.CLASSES_DIR}",
-      )
-    },
-    "hotswan-baseline-fill",
-  ).apply { isDaemon = true }.start()
+  // Parses nothing by default; the eager fill only runs with the kill switch off.
+  HotSwanRoot.startBaselineFill(baselineSource, dispatcher, baselineNames.size)
 }
 
 /** Composable trampoline that forwards `userArgs + composer + 0 ($changed)` into the interpreter. */

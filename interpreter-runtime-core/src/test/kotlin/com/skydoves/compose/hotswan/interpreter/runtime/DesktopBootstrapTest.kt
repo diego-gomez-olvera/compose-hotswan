@@ -184,8 +184,8 @@ class DesktopBootstrapTest {
     val dispatcher = installInterpreterBaselineDesktop(cl, ImmediateMainThread(), startServer = false)
     dispatcher.classTable.unregister("com/example/Indexed")
     assertFalse(
-      "precondition: the table must no longer hold it (isInterpreterResident does not consult the probe)",
-      dispatcher.classTable.isInterpreterResident("com/example/Indexed"),
+      "precondition: the table must no longer hold it",
+      "com/example/Indexed" in dispatcher.classTable.listInternalNames(),
     )
     cl.classResourceReads = 0
 

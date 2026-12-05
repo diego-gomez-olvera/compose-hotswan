@@ -59,8 +59,10 @@ public class ClassTable {
   }
 
   /**
-   * Resolves a not-yet-registered class from the install-time baseline before the background fill
-   * reaches it. A callback wired by the platform shell (Android:
+   * Registers a not-yet-registered class from the install-time baseline. Android registers each
+   * baseline class when the app first needs it, so a baseline class nothing has used yet is absent
+   * from [classes]; every read that must see it goes through [findInterpretedClass] or
+   * [registeredOrBaseline]. A callback wired by the platform shell (Android:
    * `HotSwanRoot.lazyRegisterBaseline`), which keeps this class platform-neutral. Null means a
    * table miss stays a miss.
    */
@@ -248,25 +250,25 @@ public class ClassTable {
   }
 
   /**
-   * Installs as new if absent, otherwise swaps preserving static state. Uses `compute`, so
-   * concurrent reloads of the same class cannot race into [installNew]'s exception.
+   * Installs as new if absent, otherwise swaps preserving static state. Uses `computeIfAbsent`, so
+   * concurrent reloads of the same class cannot race into [installNew]'s exception; the swap runs
+   * outside it ([applyShapeAndMethodTable]).
    */
   public fun installOrSwapFromBytecode(classBytes: ByteArray): InterpretedClass {
     val newNode = parseClassNode(classBytes)
-    return classes.compute(newNode.name) { _, prior ->
-      if (prior == null) {
-        InterpretedClass(newNode)
-      } else {
-        applyShapeAndMethodTable(prior, newNode)
-        prior
-      }
-    }!!
+    var installed = false
+    val cls = classes.computeIfAbsent(newNode.name) {
+      installed = true
+      InterpretedClass(newNode)
+    }
+    if (!installed) applyShapeAndMethodTable(cls, newNode)
+    return cls
   }
 
   /**
-   * Installs if absent but never swaps. For baseline sources (the startup fill,
-   * [HotSwanRoot.lazyRegisterBaseline]): a reload push may land during the fill, and swapping that
-   * class back to the baseline would silently revert the user's edit.
+   * Installs if absent but never swaps. For baseline sources ([HotSwanRoot.lazyRegisterBaseline],
+   * an eager fill): a reload push may have registered the class first, and swapping it back to the
+   * baseline would silently revert the user's edit.
    */
   public fun installIfAbsentFromBytecode(classBytes: ByteArray): InterpretedClass {
     val newNode = parseClassNode(classBytes)
@@ -646,11 +648,12 @@ public class ClassTable {
    * The source file of a pushed class that re-shapes groups or slots the running composition built
    * ([requiresGroupReplace], or a method needing [MethodAdmission.RebuildGroup]), else `null`. The
    * batch caller holds back whole files, not classes: one `.kt` compiles to several classes, and
-   * holding back only some of them leaves the screen mixed. Read-only.
+   * holding back only some of them leaves the screen mixed. Read-only, apart from registering the
+   * class's baseline ([registeredOrBaseline]).
    */
   internal fun previewRestructuredSourceFile(internalName: String, classBytes: ByteArray): String? {
     val node = previewNode(classBytes) ?: return null
-    val prior = classes[internalName]
+    val prior = registeredOrBaseline(internalName, "preview")
     val renests = restructuresShared(prior, internalName, node, classBytes) ||
       // ...or a body whose own data slots must be rebuilt; see [admitMethod].
       node.methods.orEmpty().any { admitShared(prior, internalName, node, it, classBytes) is MethodAdmission.RebuildGroup }
@@ -671,11 +674,11 @@ public class ClassTable {
    * A key destroys all state inside its group, silently, so keys are collected only against proof:
    * an unconditional whole-class scan would also reset every untouched composable in the file.
    * Empty when nothing re-nests or no key is available; the caller then rebuilds the whole
-   * composition. Read-only.
+   * composition. Read-only, apart from registering the class's baseline ([registeredOrBaseline]).
    */
   internal fun previewRestructuredGroupKeys(internalName: String, classBytes: ByteArray): Set<Int> {
     val node = previewNode(classBytes) ?: return emptySet()
-    val prior = classes[internalName]
+    val prior = registeredOrBaseline(internalName, "preview")
     val baseline = baselineMethods(internalName)
     val out = LinkedHashSet<Int>()
     var renests = false
@@ -738,10 +741,10 @@ public class ClassTable {
    */
   internal class RestructureProof(val keys: Set<Int>, val provable: Boolean)
 
-  /** The [RestructureProof] for one pushed class. Read-only. */
+  /** The [RestructureProof] for one pushed class. Read-only, apart from [registeredOrBaseline]. */
   internal fun previewRestructureProof(internalName: String, classBytes: ByteArray): RestructureProof {
     val node = previewNode(classBytes) ?: return RestructureProof(emptySet(), provable = false)
-    val prior = classes[internalName]
+    val prior = registeredOrBaseline(internalName, "preview")
     val baseline = baselineMethods(internalName)
     val priorTable: Map<String, MethodNode> = prior?.methodTable.orEmpty()
     val priorFactory by lazy { priorTable.values.flatMapTo(HashSet()) { composableLambdaKeysOf(it) } }
@@ -789,8 +792,9 @@ public class ClassTable {
   }
 
   /**
-   * What [swapAndCollectComposableKeyDelta] would decline for these bytes, decided without mutating
-   * anything: method `name + desc` to remedy.
+   * What [swapAndCollectComposableKeyDelta] would decline for these bytes, decided without changing
+   * what runs ([registeredOrBaseline] may register the class's baseline): method `name + desc` to
+   * remedy.
    *
    * A composable and the lambda classes compiled out of it are one unit, so if the parent is
    * declined its new lambdas must be withheld too; that has to be known before anything is
@@ -802,7 +806,7 @@ public class ClassTable {
   ): Map<String, DeclineRemedy> {
     if (baselineMethods(internalName).isEmpty()) return emptyMap()
     val node = previewNode(classBytes) ?: return emptyMap()
-    val prior = classes[internalName]
+    val prior = registeredOrBaseline(internalName, "preview")
     val out = LinkedHashMap<String, DeclineRemedy>()
     for (m in node.methods.orEmpty()) {
       val admission = admitShared(prior, internalName, node, m, classBytes)
@@ -822,7 +826,7 @@ public class ClassTable {
   ): Set<String> {
     if (baselineMethods(internalName).isEmpty()) return emptySet()
     val node = previewNode(classBytes) ?: return emptySet()
-    val prior = classes[internalName]
+    val prior = registeredOrBaseline(internalName, "preview")
     val out = LinkedHashSet<String>()
     for (m in node.methods.orEmpty()) {
       val admission = admitShared(prior, internalName, node, m, classBytes)
@@ -852,10 +856,10 @@ public class ClassTable {
       .getOrNull()
     if (bytes == null) return classes.remove(internalName) != null
     val node = runCatching { parseClassNode(bytes) }.getOrNull() ?: return classes.remove(internalName) != null
-    return classes.computeIfPresent(internalName) { _, prior ->
-      applyShapeAndMethodTable(prior, node)
-      prior
-    } != null
+    // Outside a map update ([applyShapeAndMethodTable]); only the reload thread removes or swaps classes.
+    val prior = classes[internalName] ?: return false
+    applyShapeAndMethodTable(prior, node)
+    return true
   }
 
   public fun swapAndCollectComposableKeyDelta(classBytes: ByteArray): ComposableKeyDelta {
@@ -884,13 +888,9 @@ public class ClassTable {
     val overriddenBodies = LinkedHashMap<String, MethodNode>()
     // Whether any method body on this class moved; gates the lambda-class signal below.
     var anyBodyChangedOnThisClass = false
-    // Also resolve through the lazy baseline probe: during the startup fill a baseline class may
-    // not be registered yet and would wrongly take the brand-new-class path. An unreadable asset
-    // degrades to `prior == null` rather than aborting the batch.
-    val prior = classes[newNode.name]
-      ?: runCatching { lazyBaselineProbe?.invoke(newNode.name) }
-        .onFailure { HotLog.w(TAG, "lazyRegisterBaseline(${newNode.name}) failed during swap-diff: ${it.message}") }
-        .getOrNull()
+    // A baseline class nothing has used yet is not registered and would wrongly take the
+    // brand-new-class path; see [registeredOrBaseline].
+    val prior = registeredOrBaseline(newNode.name, "swap-diff")
     // A pushed class we never registered that ART can already load came from the install-time DEX.
     // Registering it would mint a second identity that ART `instanceof` checks reject, so it is
     // left to ART and an empty delta is returned. Exception: classes that can be shadow-registered
@@ -1206,19 +1206,20 @@ public class ClassTable {
     // `StackInterpreter.getStatic` keep serving ART's identity for never-reloaded statics while an
     // edited one's overlay value wins. See [InterpretedClass.staticInitReloaded].
     val clinitReloaded = clinitOverlayAuthoritative
-    classes.compute(newNode.name) { _, p ->
-      if (p == null) {
-        InterpretedClass(newNode).also { ic ->
-          shadowSelfInstanceField.remove(newNode.name)?.let { ic.suppressedSelfInstanceField = it }
-          if (clinitReloaded) ic.staticInitReloaded = true
-          if (deferInterpretedClinit) ic.clinitDeferredUntilArtMiss = true
-        }
-      } else {
-        applyShapeAndMethodTable(p, newNode, overriddenBodies)
-        shadowSelfInstanceField.remove(newNode.name)?.let { p.suppressedSelfInstanceField = it }
-        if (clinitReloaded) p.staticInitReloaded = true
-        p
+    var installedNew = false
+    val target = classes.computeIfAbsent(newNode.name) {
+      installedNew = true
+      InterpretedClass(newNode).also { ic ->
+        shadowSelfInstanceField.remove(newNode.name)?.let { ic.suppressedSelfInstanceField = it }
+        if (clinitReloaded) ic.staticInitReloaded = true
+        if (deferInterpretedClinit) ic.clinitDeferredUntilArtMiss = true
       }
+    }
+    if (!installedNew) {
+      // Outside the map update: see [applyShapeAndMethodTable].
+      applyShapeAndMethodTable(target, newNode, overriddenBodies)
+      shadowSelfInstanceField.remove(newNode.name)?.let { target.suppressedSelfInstanceField = it }
+      if (clinitReloaded) target.staticInitReloaded = true
     }
     analysis?.release(classBytes)
     // Record what the process now holds, so the next held-class query answers about the reload.
@@ -1252,18 +1253,43 @@ public class ClassTable {
 
   /**
    * The registered class for [internalName], or null. Falls back to the lazy baseline probe, so a
-   * baseline class touched before the startup fill reaches it is registered on demand.
+   * baseline class nothing has run yet is registered on demand.
    */
   public fun findInterpretedClass(internalName: String): InterpretedClass? =
     classes[internalName] ?: lazyBaselineProbe?.invoke(internalName)
 
-  /** Snapshot of all currently registered internal names, for diagnostics only. */
+  /**
+   * Snapshot of all currently registered internal names, for diagnostics only. A baseline class
+   * nothing has used yet is not registered, so it is not listed.
+   */
   public fun listInternalNames(): List<String> = classes.keys().toList()
 
-  /** True if this class (or any supertype reachable inside the table) is interpreter-resident. */
-  public fun isInterpreterResident(internalName: String): Boolean = classes.containsKey(internalName)
+  /**
+   * True if this class is interpreter-resident: registered, or a baseline class, which this call
+   * registers ([registeredOrBaseline]).
+   */
+  public fun isInterpreterResident(internalName: String): Boolean =
+    registeredOrBaseline(internalName, "residency check") != null
 
-  /** Drops a class, e.g. when the user removes a top-level declaration. */
+  /**
+   * [findInterpretedClass] for the readers that ask about the running class rather than run it: the
+   * reload previews and swap, and [isInterpreterResident]. A baseline class nothing has used yet is
+   * registered here, so each answers as it would with every baseline class registered, and a preview
+   * sees the same running class as the swap after it. Registering one stays read-only in effect: it
+   * holds the installed build's bytes, which the app already runs. An unreadable asset degrades to
+   * null rather than aborting the request.
+   */
+  private fun registeredOrBaseline(internalName: String, purpose: String): InterpretedClass? =
+    classes[internalName] ?: runCatching { lazyBaselineProbe?.invoke(internalName) }
+      .onFailure { HotLog.w(TAG, "lazyRegisterBaseline($internalName) failed during $purpose: ${it.message}") }
+      .getOrNull()
+
+  /**
+   * Drops a class, e.g. when the user removes a top-level declaration. A class the installed build
+   * holds comes back from the baseline the next time something needs it ([findInterpretedClass]):
+   * the code a rewritten method runs as compiled when its class is missing, and what
+   * [heldClassDigest] reports.
+   */
   public fun unregister(internalName: String) {
     classes.remove(internalName)
     // Not held at all any more, so no digest either.
@@ -3595,6 +3621,11 @@ public class ClassTable {
      * Applies a swap to an existing [InterpretedClass]: updates its shape, merges the method table
      * and adds new static fields with default values. A supertype or interface change is only
      * logged; no policy is enforced for it yet.
+     *
+     * Never call it inside an update of the class map (`compute` and kin): when `<clinit>` changed
+     * it waits for another thread's in-flight initialization ([ClinitGuard.resetAround]), and that
+     * thread may be registering a class in the same map bin, which blocks on the bin lock the update
+     * holds. Each class is registered on first use, so that can happen at any point of a session.
      */
     private fun applyShapeAndMethodTable(
       existing: InterpretedClass,

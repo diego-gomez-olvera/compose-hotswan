@@ -35,6 +35,18 @@
   class is still in no baseline, a function or method of it runs as compiled instead of returning a
   default value; coroutines and hoisted composable lambdas have no compiled code to fall back to.
   Off a device, the warning about such a class names the classpath rather than an APK.
+- **A large app no longer runs out of memory at launch.** At startup HotSwan parsed every class of
+  the app's interpreter baseline and kept the parsed copy, five to six times the size of the class
+  files, for the life of the process. An app with 37 MB of baseline classes crashed with an
+  `OutOfMemoryError` in `hotswan-baseline-fill` (or whichever thread allocated next) under a 192 MB
+  heap limit, and with `android:largeHeap` its Java heap was about four times larger than without
+  HotSwan. A class is now parsed when the app first runs it. On a test app with 38.2 MB of baseline
+  classes (3,154 classes), the first screen registers 110 of them and its Java heap is 25 to 37 MB
+  instead of 214 to 248 MB, and the launch that crashed every time under 192 MB now starts. Hot
+  reload is unchanged, including an edit to a class nothing has run yet. If the classes an app runs
+  still take half of its heap limit, HotSwan logs a warning that names the remedy
+  (`android:largeHeap="true"`) before memory runs out. `adb shell setprop debug.hotswan.lazyBaseline
+  false`, then a restart, parses every class at launch as before.
 
 ## 2.4.1
 
