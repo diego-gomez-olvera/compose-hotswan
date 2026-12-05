@@ -99,6 +99,17 @@ internal object CrossModuleArtifacts {
      * Android resources off), for the application to package with its own.
      */
     ANDROID_BASELINE("android-baseline"),
+
+    /**
+     * The interpreter baseline of an Android library, for the local unit tests (`test<Variant>UnitTest`) of every
+     * module that depends on it. Those tests load the library's instrumented classes, so they need its baseline as
+     * much as the app does (#64).
+     */
+    UNIT_TEST_BASELINE("unit-test-baseline"),
+    ;
+
+    /** A baseline is merged, never pushed under a project path, so a library of an included build counts too. */
+    val isBaseline: Boolean get() = this == ANDROID_BASELINE || this == UNIT_TEST_BASELINE
   }
 
   fun mirrorChannel(leg: CrossModuleLeg): Channel = when (leg) {
@@ -187,20 +198,50 @@ internal object CrossModuleArtifacts {
    * with Android resources off. Attributes are copied from the module's Android `RuntimeElements`, so the app's runtime
    * classpath selects it as it selects the library itself.
    */
-  fun publishAndroidBaseline(project: Project, variantName: String, packageTask: TaskProvider<PackageInterpAssetsTask>) {
-    val name = "hotswanAndroidBaseline" + variantName.capitalized()
+  fun publishAndroidBaseline(project: Project, variantName: String, packageTask: TaskProvider<PackageInterpAssetsTask>) =
+    publishBaseline(project, "hotswanAndroidBaseline", "for the application to package", variantName, packageTask, Channel.ANDROID_BASELINE)
+
+  /**
+   * Publishes an Android library variant's baseline directory for the unit tests of the modules that depend on it
+   * ([Channel.UNIT_TEST_BASELINE]), which merge it into their own ([PackageInterpAssetsTask.libraryBaselines]).
+   */
+  fun publishUnitTestBaseline(project: Project, variantName: String, packageTask: TaskProvider<PackageInterpAssetsTask>) =
+    publishBaseline(
+      project,
+      "hotswanUnitTestBaseline",
+      "for the unit tests of the modules that depend on this one",
+      variantName,
+      packageTask,
+      Channel.UNIT_TEST_BASELINE,
+    )
+
+  /**
+   * One variant's baseline on [channel]. The attributes come from `<variant>RuntimeElements` where it exists (a
+   * `com.android.library`, whose flavors and build types each have one), otherwise from the Android runtime elements
+   * (an AGP-KMP library, whose single variant is not named after them).
+   */
+  private fun publishBaseline(
+    project: Project,
+    configurationPrefix: String,
+    purpose: String,
+    variantName: String,
+    packageTask: TaskProvider<PackageInterpAssetsTask>,
+    channel: Channel,
+  ) {
+    val name = configurationPrefix + variantName.capitalized()
     if (project.configurations.findByName(name) != null) return
-    val source = project.configurations.firstOrNull { it.isCanBeConsumed && it.name.endsWith("RuntimeElements") && isAndroidJvm(it) }
+    val source = project.configurations.findByName("${variantName}RuntimeElements")?.takeIf { it.isCanBeConsumed }
+      ?: project.configurations.firstOrNull { it.isCanBeConsumed && it.name.endsWith("RuntimeElements") && isAndroidJvm(it) }
     project.configurations.create(name) { config ->
       config.isCanBeConsumed = true
       config.isCanBeResolved = false
-      config.description = "HotSwan's interpreter baseline of the $variantName variant, for the application to package"
+      config.description = "HotSwan's interpreter baseline of the $variantName variant, $purpose"
       config.outgoing.artifact(packageTask.flatMap { it.outputDir }) {
         it.builtBy(packageTask)
         it.type = ArtifactTypeDefinition.DIRECTORY_TYPE
       }
       source?.let { copyAttributes(it.attributes, config.attributes) }
-      requestHotSwan(project, config.attributes, Channel.ANDROID_BASELINE)
+      requestHotSwan(project, config.attributes, channel)
     }
   }
 
@@ -267,9 +308,15 @@ internal object CrossModuleArtifacts {
     val view = classpath.incoming.artifactView { v ->
       v.withVariantReselection()
       v.lenient(true)
-      // A baseline is merged, never pushed under a project path, so a library of an included build counts too; the
-      // other channels keep to this build, whose paths they key on.
-      v.componentFilter(if (channel == Channel.ANDROID_BASELINE) projectComponents() else localProjects(project))
+      // A baseline is merged, never pushed under a project path, so a library of an included build counts too
+      // ([Channel.isBaseline]); the other channels keep to this build, whose paths they key on.
+      val components = if (channel.isBaseline) projectComponents() else localProjects(project)
+      // A unit-test classpath holds the tested module itself, whose own baseline the consumer already packs.
+      val ownTreePath = if (channel == Channel.UNIT_TEST_BASELINE) runCatching { project.buildTreePath }.getOrNull() else null
+      v.componentFilter { id ->
+        components.isSatisfiedBy(id) &&
+          (ownTreePath == null || runCatching { (id as ProjectComponentIdentifier).buildTreePath }.getOrNull() != ownTreePath)
+      }
       v.attributes { attributes ->
         copyAttributes(classpath.attributes, attributes)
         requestHotSwan(project, attributes, channel)
@@ -387,8 +434,9 @@ internal object CrossModuleArtifacts {
    */
   internal fun reportingHead(channel: Channel): String = when (channel) {
     Channel.IOS_MANIFESTS -> IOS_DIAGNOSTIC_NOTE_HEAD
-    Channel.ANDROID_MIRROR, Channel.APPLICATION_ID, Channel.ANDROID_BASELINE, Channel.JVM_MIRROR, Channel.TEST_EDGES ->
-      HotReloadMarkers.NOTE
+    Channel.ANDROID_MIRROR, Channel.APPLICATION_ID, Channel.ANDROID_BASELINE, Channel.UNIT_TEST_BASELINE,
+    Channel.JVM_MIRROR, Channel.TEST_EDGES,
+    -> HotReloadMarkers.NOTE
   }
 
   /** What a module [reporting] cannot reach costs the user. */
@@ -396,6 +444,9 @@ internal object CrossModuleArtifacts {
     Channel.ANDROID_BASELINE ->
       "some libraries' interpreter baselines cannot reach the app through $what, so calls into their code return " +
         "default values instead of running"
+    Channel.UNIT_TEST_BASELINE ->
+      "some libraries' interpreter baselines cannot reach these unit tests through $what, so their coroutines and " +
+        "composable lambdas return default values instead of running"
     else -> "some modules' changes cannot reach a reload through $what, so edits in them may not appear"
   }
 
