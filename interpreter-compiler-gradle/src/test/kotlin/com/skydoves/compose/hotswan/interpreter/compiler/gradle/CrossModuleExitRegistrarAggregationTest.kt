@@ -17,6 +17,8 @@ package com.skydoves.compose.hotswan.interpreter.compiler.gradle
 
 import com.skydoves.compose.hotswan.interpreter.compiler.gradle.InterpreterCompilerGradlePlugin.Companion.aggregateCrossModuleExitRegistrars
 import com.skydoves.compose.hotswan.interpreter.compiler.gradle.InterpreterCompilerGradlePlugin.Companion.crossModuleExitRegistrarArgs
+import com.skydoves.compose.hotswan.interpreter.compiler.gradle.InterpreterCompilerGradlePlugin.Companion.iosCrossModuleExitRegistrarArgs
+import com.skydoves.compose.hotswan.interpreter.compiler.gradle.InterpreterCompilerGradlePlugin.Companion.iosCrossModuleExitRegistrarsTaskName
 import com.skydoves.compose.hotswan.interpreter.compiler.gradle.InterpreterCompilerGradlePlugin.Companion.parseExitRegistrarsJson
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.Assert.assertEquals
@@ -28,9 +30,10 @@ import org.junit.Test
  * compile: parse each dependency module's `exit-registrars.json`, merge, de-dup and sort the fqNames, and
  * carry them to the pre-plugin's `crossModuleExitRegistrars` CLI option. Also pins the transitive
  * project-dependency enumeration ([collectDependencyProjectPaths]). These are the pure seams extracted
- * from `registerIosCrossModuleExitAggregation`; the file-provider capture and `freeCompilerArgs` wiring
- * need a live KMP `KotlinNativeTarget` (the harness limitation `IosSimulatorReloadGateTest` documents),
- * so they are not covered here.
+ * from `registerIosCrossModuleExitAggregation`, plus the aggregation task and the args provider
+ * ([iosCrossModuleExitRegistrarArgs]); the `freeCompilerArgs` wiring itself needs a live KMP
+ * `KotlinNativeTarget` (the harness limitation `IosSimulatorReloadGateTest` documents), so it is not
+ * covered here.
  */
 class CrossModuleExitRegistrarAggregationTest {
 
@@ -131,17 +134,21 @@ class CrossModuleExitRegistrarAggregationTest {
   // compile classpath (`IosResolvedGraphModuleSetTest`): isolated projects forbids reading another project's
   // configurations, which is all the walk did.
 
-  // ---- 5. the aggregation rides a ValueSource, evaluated at query time ----
+  // ---- 5. the aggregation task writes a file, and the args are read from it at query time ----
   //
   // A plain `project.provider { … }` has no producer, so the configuration cache stores it as a fixed
   // value evaluated at store time: a clean-then-build would bake 0 registrars (the dep JSONs do not
-  // exist yet) and only the next build would inject them. The
-  // [CrossModuleExitRegistrarAggregationSource] ValueSource is serialized as source plus parameters and
-  // `obtain()`ed when queried. These tests pin the query-time read (files written after the provider is
-  // built must still be seen) and the tolerant/empty behaviours. The real CC store/reuse round-trip
-  // needs a full build (TestKit) and is not covered here.
+  // exist yet) and only the next build would inject them. [HotSwanIosCrossModuleExitRegistrarsTask] reads
+  // the dependency manifests when it runs, after the dependency compiles, and the
+  // [CrossModuleExitRegistrarAggregationSource] ValueSource renders its file when the compile queries its
+  // args. Reading the args resolves nothing ([IosCrossModuleExitRegistrarReadTest]). The real CC
+  // store/reuse round-trip needs a full build (TestKit) and is not covered here.
 
-  @Test fun `value source reads dep manifests at query time, not at provider-build time`() {
+  private fun aggregationTask(project: org.gradle.api.Project): HotSwanIosCrossModuleExitRegistrarsTask =
+    project.tasks.getByName(iosCrossModuleExitRegistrarsTaskName("iosSimulatorArm64"))
+      as HotSwanIosCrossModuleExitRegistrarsTask
+
+  @Test fun `args read what the aggregation wrote after the provider was built`() {
     val project = ProjectBuilder.builder().withName("entry").build()
     val coreJson = java.io.File(project.projectDir, "core/build/generated/hotswan-v2/exit-registrars.json")
     val uiJson = java.io.File(project.projectDir, "ui/build/generated/hotswan-v2/exit-registrars.json")
@@ -149,15 +156,18 @@ class CrossModuleExitRegistrarAggregationTest {
 
     // Build the provider before any manifest exists: the clean-build ordering a store-time-fixed
     // provider gets wrong (it would bake an empty list here).
-    val args = project.providers.of(CrossModuleExitRegistrarAggregationSource::class.java) { spec ->
-      spec.parameters.manifestFiles.from(coreJson, uiJson, absentJson)
-    }
+    val args = iosCrossModuleExitRegistrarArgs(
+      project,
+      "iosSimulatorArm64",
+      project.files(coreJson, uiJson, absentJson),
+    )
 
-    // The dep compiles "run" (write their manifests) after the provider was built…
+    // The dep compiles "run" (write their manifests) after the provider was built, then the aggregation…
     coreJson.parentFile.mkdirs()
     coreJson.writeText("""["com.z.registerZExits", "com.a.registerAExits"]""")
     uiJson.parentFile.mkdirs()
     uiJson.writeText("""["com.a.registerAExits", "com.m.registerMExits"]""")
+    aggregationTask(project).aggregate()
 
     // …and the query (the entry compile's input fingerprinting) still sees them: merged, de-duped, sorted.
     assertEquals(
@@ -170,18 +180,29 @@ class CrossModuleExitRegistrarAggregationTest {
     )
   }
 
-  @Test fun `value source yields no args when no dep manifest exists (byte-identical compile)`() {
+  @Test fun `no args when no dep manifest exists or the aggregation has not run (byte-identical compile)`() {
     val project = ProjectBuilder.builder().withName("entry2").build()
-    val args = project.providers.of(CrossModuleExitRegistrarAggregationSource::class.java) { spec ->
-      spec.parameters.manifestFiles.from(
+    val args = iosCrossModuleExitRegistrarArgs(
+      project,
+      "iosSimulatorArm64",
+      project.files(
         java.io.File(project.projectDir, "a/build/generated/hotswan-v2/exit-registrars.json"),
         java.io.File(project.projectDir, "b/build/generated/hotswan-v2/exit-registrars.json"),
-      )
-    }
-    assertEquals(emptyList<String>(), args.get())
+      ),
+    )
+    assertEquals("before the aggregation ever ran", emptyList<String>(), args.get())
+
+    val other = ProjectBuilder.builder().withName("entry2b").build()
+    val otherArgs = iosCrossModuleExitRegistrarArgs(
+      other,
+      "iosSimulatorArm64",
+      other.files(java.io.File(other.projectDir, "a/build/generated/hotswan-v2/exit-registrars.json")),
+    )
+    aggregationTask(other).aggregate()
+    assertEquals("after aggregating absent manifests", emptyList<String>(), otherArgs.get())
   }
 
-  @Test fun `value source tolerates a malformed dep manifest and keeps the healthy ones`() {
+  @Test fun `the aggregation tolerates a malformed dep manifest and keeps the healthy ones`() {
     val project = ProjectBuilder.builder().withName("entry3").build()
     val good = java.io.File(project.projectDir, "good/build/generated/hotswan-v2/exit-registrars.json")
     val bad = java.io.File(project.projectDir, "bad/build/generated/hotswan-v2/exit-registrars.json")
@@ -189,9 +210,8 @@ class CrossModuleExitRegistrarAggregationTest {
     good.writeText("""["com.a.reg"]""")
     bad.parentFile.mkdirs()
     bad.writeText("not json at all")
-    val args = project.providers.of(CrossModuleExitRegistrarAggregationSource::class.java) { spec ->
-      spec.parameters.manifestFiles.from(good, bad)
-    }
+    val args = iosCrossModuleExitRegistrarArgs(project, "iosSimulatorArm64", project.files(good, bad))
+    aggregationTask(project).aggregate()
     assertEquals(
       listOf(
         "-P",

@@ -554,8 +554,9 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
    * op-stream.
    *
    * The files arrive as artifacts the dependency modules publish ([iosDependencyManifests]), never through another
-   * project's model; a [CrossModuleExitRegistrarAggregationSource] reads them at execution, after the dependency
-   * compiles ran. Gated on [iosPromoteRememberEnabled], like the wrap pass it feeds.
+   * project's model. [HotSwanIosCrossModuleExitRegistrarsTask] reads them after the dependency compiles ran, and the
+   * compile's args come from the file it writes ([iosCrossModuleExitRegistrarArgs]). Gated on
+   * [iosPromoteRememberEnabled], like the wrap pass it feeds.
    */
   private fun registerIosCrossModuleExitAggregation(project: Project) {
     // Only a Kotlin Multiplatform consumer supplies the native DSL types iterated below.
@@ -566,24 +567,17 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
         if (!iosPromoteRememberEnabled(project)) return@whenEvaluated
         val targets = (project.extensions.findByName(KOTLIN_DSL_EXTENSION_NAME) as? KotlinTargetsContainer)
           ?.targets ?: return@whenEvaluated
-        // The dependency modules' registrar lists, resolved from this module's iOS compile classpath when the
-        // compile reads its arguments. None (a single-module app) yields no option, as before.
+        // The dependency modules' registrar lists, resolved from this module's iOS compile classpath by the
+        // aggregation task. None (a single-module app) yields no option, as before.
         val manifestFiles = iosDependencyManifests(project, EXIT_REGISTRARS_MANIFEST_RELATIVE_PATH) ?: return@whenEvaluated
-        // A `ValueSource`, not `project.provider { }`: the configuration cache stores a plain provider as a
-        // fixed value computed at store time, before any dependency compile has written its json, so a clean
-        // build would bake in zero registrars and only the next build would pick them up. A `ValueSource` is
-        // stored as its class plus parameters and runs when the entry compile fingerprints its
-        // `freeCompilerArgs`, after the dependency compiles; it is never a configuration input. Yields the
-        // `-P plugin:<pre>:crossModuleExitRegistrars=<csv>` tokens, or an empty list.
-        val crossModuleArgs: Provider<List<String>> =
-          project.providers.of(CrossModuleExitRegistrarAggregationSource::class.java) { spec ->
-            spec.parameters.manifestFiles.from(manifestFiles)
-          }
         targets.forEach { target ->
           if (!isIosSimulatorReloadTarget(target.platformType, target.name)) return@forEach
           val nativeTarget = target as? KotlinNativeTarget ?: return@forEach
+          val crossModuleArgs = iosCrossModuleExitRegistrarArgs(project, target.name, manifestFiles)
+          val aggregation = iosCrossModuleExitRegistrarsTaskName(target.name)
           nativeTarget.compilations.matching { it.name == "main" }.configureEach { compilation ->
             compilation.compileTaskProvider.configure { task ->
+              task.dependsOn(aggregation)
               (task as? org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>)
                 ?.compilerOptions?.freeCompilerArgs?.addAll(crossModuleArgs)
             }
@@ -1975,13 +1969,15 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
         try {
           appProject.evaluationDependsOn(sub.path)
         } catch (e: Exception) {
-          // An unconfigurable project must never break the consumer's build: that subproject's cross-module
-          // facade simply won't be wired, with one actionable warning.
+          // That subproject's cross-module facade is not wired, with one actionable warning. Catching does not
+          // undo a failure Gradle recorded on the subproject, so the warning says whether the build goes on
+          // ([forceConfigureFailureWarning]).
           appProject.logger.warn(
-            "[HotSwan v2] Could not force-configure ${sub.path} for cross-module " +
-              "hot-reload wiring (${e.javaClass.simpleName}: ${e.message}). A " +
-              "top-level `val`/facade edit in that module may not hot-reload " +
-              "until it is configured by another task. This is non-fatal.",
+            forceConfigureFailureWarning(
+              path = sub.path,
+              error = e,
+              configureOnDemand = appProject.gradle.startParameter.isConfigureOnDemand,
+            ),
           )
         }
       }
@@ -3899,6 +3895,57 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
       jsonContents.flatMap { parseExitRegistrarsJson(it) }.toSortedSet().toList()
 
     /**
+     * The cross-module exit registrar args for [targetName]'s `main` compile. Registers, once, the
+     * [iosCrossModuleExitRegistrarsTaskName] task that aggregates [manifestFiles] into a file, and returns the args
+     * read from that file; the compile must depend on the task.
+     *
+     * Reading the args never resolves [manifestFiles] (issue #62). KGP hands a compilation's `freeCompilerArgs` to
+     * every framework link task, and SKIE reads a link's args during configuration and appends to them from an
+     * `afterResolve` hook on the iOS compile classpath. When reading these args resolved that classpath, the hook
+     * appended to the list being read and configuration failed with a `ConcurrentModificationException`.
+     */
+    internal fun iosCrossModuleExitRegistrarArgs(
+      project: Project,
+      targetName: String,
+      manifestFiles: FileCollection,
+    ): Provider<List<String>> {
+      val registrarsFile = project.layout.buildDirectory.file("hotswan-v2/cross-module-exit-registrars/$targetName.txt")
+      val args = project.providers.of(CrossModuleExitRegistrarAggregationSource::class.java) { spec ->
+        spec.parameters.registrarsFile.set(registrarsFile)
+      }
+      val taskName = iosCrossModuleExitRegistrarsTaskName(targetName)
+      if (taskName !in project.tasks.names) {
+        project.tasks.register(taskName, HotSwanIosCrossModuleExitRegistrarsTask::class.java) { task ->
+          task.manifestFiles.from(manifestFiles)
+          task.registrarsFile.set(registrarsFile)
+          task.compileArgs.set(args)
+        }
+      }
+      return args
+    }
+
+    /**
+     * The warning for an entry compile that carries other cross-module exit registrars than its
+     * [HotSwanIosCrossModuleExitRegistrarsTask] just collected: another plugin (SKIE) read the compile's arguments
+     * during configuration, before the task ran, which fixes them for the build. `null` when they match.
+     */
+    internal fun staleCrossModuleExitRegistrarsWarning(
+      taskPath: String,
+      carried: List<String>,
+      expected: List<String>,
+    ): String? {
+      if (carried == expected) return null
+      return "[HotSwan v2] $taskPath: the iOS simulator compile of this build does not carry the dependency modules' " +
+        "current exit registrars, because another plugin read its compiler arguments during configuration, before " +
+        "they were collected (for example the first build after a clean). A reload that reaches into those modules " +
+        "may do nothing until the next build, which compiles with the registrars collected now."
+    }
+
+    /** The task [iosCrossModuleExitRegistrarArgs] registers for [targetName]. */
+    internal fun iosCrossModuleExitRegistrarsTaskName(targetName: String): String =
+      "hotswanIosCrossModuleExitRegistrars" + targetName.replaceFirstChar { it.uppercase() }
+
+    /**
      * Parse an `exit-registrars.json` document (a plain JSON array of fqName strings, the schema
      * `ExitRegistrarManifestWriter` writes) into the list of fqNames. Tolerant: a `null`/blank input yields
      * an empty list (never throws). Hand-rolled (no kotlinx.serialization on the plugin classpath), mirroring
@@ -4776,6 +4823,28 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
         .any { line ->
           line.contains(COMPILER_PLUGIN_ID) || HOTSWAN_PLUGIN_ALIAS_REGEX.containsMatchIn(line)
         }
+
+    /**
+     * The warning for a subproject [propagateToSubprojects] could not force-configure.
+     *
+     * It must not promise the build goes on. When the module's configuration failed
+     * ([org.gradle.api.ProjectConfigurationException], the type measured on 2.4.1), catching it does not undo the
+     * failure Gradle recorded on the module: without configure-on-demand Gradle configures every module, so the build fails with that error (issue
+     * #62 printed "This is non-fatal" right before failing); with it, the build fails only if a requested task needs
+     * the module. For any other error the module's fate is not known here, so nothing is said about the build.
+     */
+    internal fun forceConfigureFailureWarning(path: String, error: Exception, configureOnDemand: Boolean): String {
+      val head = "[HotSwan v2] Could not force-configure $path for cross-module hot-reload wiring " +
+        "(${error.javaClass.simpleName}: ${error.message}). A top-level `val`/facade edit in that module may not " +
+        "hot-reload until it is configured by another task."
+      if (error !is org.gradle.api.ProjectConfigurationException) return head
+      return head + if (configureOnDemand) {
+        " The module's configuration failed, so the build fails too if a task it runs needs that module."
+      } else {
+        " The module's configuration failed, and Gradle configures every module of this build, so the build " +
+          "fails with that error."
+      }
+    }
 
     /**
      * The warning for Android modules propagation had to leave out.
