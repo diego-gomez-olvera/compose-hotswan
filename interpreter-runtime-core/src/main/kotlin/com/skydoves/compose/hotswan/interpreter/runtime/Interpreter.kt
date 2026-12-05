@@ -80,14 +80,18 @@ public object Interpreter {
   }
 
   /**
-   * Whether [dispatch] can run, bootstrapping a dispatcher if none is published yet. A rewritten method asks
-   * this first and calls its compiled body (a private twin the compiler plugin keeps) when the answer is false.
+   * Whether [dispatch] can run a method of [internalName], bootstrapping a dispatcher if none is published yet. A
+   * rewritten method asks this first and calls its compiled body (a private twin the compiler plugin keeps) when
+   * the answer is false.
    *
-   * False only where nothing can publish a dispatcher: Android Studio's Compose Preview renders through
-   * layoutlib with no app and no baseline on its classpath (#30), and a plain JVM without the
-   * packaged baseline is the same case. The code then runs as compiled, which is what it would do without
-   * HotSwan. The failed bootstrap is remembered, so later calls cost one volatile read; a dispatcher published
-   * afterwards (`installInterpreterBaselineDesktop()`) still wins.
+   * False where nothing can publish a dispatcher: Android Studio's Compose Preview renders through layoutlib with
+   * no app and no baseline on its classpath (#30), and a plain JVM without the packaged baseline is
+   * the same case. The code then runs as compiled, which is what it would do without HotSwan. The failed bootstrap
+   * is remembered, so later calls cost one volatile read; a dispatcher published afterwards
+   * (`installInterpreterBaselineDesktop()`) still wins.
+   *
+   * Also false for a class the published dispatcher cannot serve ([InterpreterDispatcher.serves]), whose dispatch
+   * could only return a type default: a module's baseline that this process does not carry (#64).
    *
    * Where the process was built to hot reload, the bootstrap's error propagates as it always has, because
    * running compiled there would hide a broken setup behind an app that simply never reloads: on a device
@@ -98,23 +102,24 @@ public object Interpreter {
 
   /** [dispatchReady] with the runtime fixed by the caller, so a test on a desktop JVM can take the ART branch. */
   internal fun dispatchReadyOn(internalName: String, onArt: Boolean): Boolean {
-    if (active != null) return true
-    if (compiledBodiesOnly) return false
-    return try {
-      bootstrapDispatcher(internalName)
-      true
-    } catch (e: IllegalStateException) {
-      if (onArt || desktopBaselineVisible()) throw e
-      compiledBodiesOnly = true
-      HotLog.w(
-        TAG_LITERAL,
-        "no HotSwan dispatcher could start in this process (as in Compose Preview, which has no app and no " +
-          "baseline): instrumented code runs as compiled and does not hot-reload here. First seen at " +
-          "'$internalName'.",
-        e,
-      )
-      false
+    val dispatcher = active ?: run {
+      if (compiledBodiesOnly) return false
+      try {
+        bootstrapDispatcher(internalName)
+      } catch (e: IllegalStateException) {
+        if (onArt || desktopBaselineVisible()) throw e
+        compiledBodiesOnly = true
+        HotLog.w(
+          TAG_LITERAL,
+          "no HotSwan dispatcher could start in this process (as in Compose Preview, which has no app and no " +
+            "baseline): instrumented code runs as compiled and does not hot-reload here. First seen at " +
+            "'$internalName'.",
+          e,
+        )
+        return false
+      }
     }
+    return dispatcher.serves(internalName, onArt)
   }
 
   /**

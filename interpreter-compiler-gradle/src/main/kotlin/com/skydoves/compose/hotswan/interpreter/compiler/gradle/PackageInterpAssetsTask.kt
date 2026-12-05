@@ -95,8 +95,9 @@ public abstract class PackageInterpAssetsTask : DefaultTask() {
   public abstract val digestIndexName: Property<String>
 
   /**
-   * The baselines of the libraries on an application variant's runtime classpath that have no assets source to ship
-   * them in: each one this task's own output layout, merged into [outputDir]. Empty for a library variant.
+   * Other modules' baselines, each one this task's own output layout, merged into [outputDir]: for an application
+   * variant, those of the libraries on its runtime classpath that have no assets source to ship them in; for a
+   * variant's unit tests, those of every library on the test runtime classpath. Empty for a library's own assets.
    */
   @get:InputFiles
   @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -166,7 +167,7 @@ public abstract class PackageInterpAssetsTask : DefaultTask() {
     out.resolve(INDEX_RESOURCE_PATH).writeText(internalNames.joinToString("\n"))
     val digested = writeInstalledDigests(out)
     // No `project.*` access, for configuration-cache compatibility.
-    val fromLibraries = if (copied > ownCount) " (${copied - ownCount} from libraries with no assets of their own)" else ""
+    val fromLibraries = if (copied > ownCount) " (${copied - ownCount} from other modules' baselines)" else ""
     logger.lifecycle(
       "[HotSwan v2] packaged $copied interpreter baseline class(es)$fromLibraries → " +
         "${classesDir.absolutePath} (asset path: $ASSET_CLASSES_DIR/, + $INDEX_RESOURCE_PATH), " +

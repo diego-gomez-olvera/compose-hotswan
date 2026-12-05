@@ -26,6 +26,15 @@
   iOS simulator build after a clean compiles without them and says so; the next build includes them.
   HotSwan also said "This is non-fatal" about a module that failed to configure, right before the
   build failed. That warning now says whether the build fails.
+- **Local unit tests run the code of the libraries a module depends on.** In `testDebugUnitTest` of
+  a module that depends on another Android library, calls into that library returned default
+  values: `equals` returned `false`, `toString` failed with "null cannot be cast to non-null type
+  kotlin.String", and its coroutines failed with a `NullPointerException`. HotSwan put only the
+  module's own interpreter baseline on its test classpath, not those of its libraries. A module's
+  unit tests now get the baseline of every library on their classpath, as the app does. Where a
+  class is still in no baseline, a function or method of it runs as compiled instead of returning a
+  default value; coroutines and hoisted composable lambdas have no compiled code to fall back to.
+  Off a device, the warning about such a class names the classpath rather than an APK.
 
 ## 2.4.1
 

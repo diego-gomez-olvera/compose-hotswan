@@ -171,10 +171,8 @@ internal object AndroidVariantWiring {
       // APK, so each rewritten module contributes its slice. `addGeneratedSourceDirectory` assigns the task's
       // `outputDir` and wires it into the variant's asset merge. The string `dependsOn` is independent of plugin
       // callback order.
-      val packageAssetsTask = project.tasks.register(
-        "package${variantCap}InterpAssets",
-        PackageInterpAssetsTask::class.java,
-      ) { task ->
+      // This compilation's own baseline, shared by the APK's packaging and the unit tests' below.
+      val packsThisCompilation: (PackageInterpAssetsTask) -> Unit = { task ->
         task.interpClassDir.set(
           project.layout.buildDirectory.dir("hotswan-v2/interp/$compilationName"),
         )
@@ -190,6 +188,10 @@ internal object AndroidVariantWiring {
           "rewrite${compilationCap}SuspendLambdaShims",
         )
       }
+      val packageAssetsTask = project.tasks.register(
+        "package${variantCap}InterpAssets",
+        PackageInterpAssetsTask::class.java,
+      ) { packsThisCompilation(it) }
       val assets = variant.sources.assets
       if (assets != null) {
         assets.addGeneratedSourceDirectory(packageAssetsTask, PackageInterpAssetsTask::outputDir)
@@ -218,14 +220,32 @@ internal object AndroidVariantWiring {
         }
       }
       // Local JVM unit tests (`test<Variant>UnitTest`) run the instrumented debug classes on a plain host JVM, with no
-      // Android process and no APK assets. The same packaged baseline directory is shared with the unit-test
-      // component as generated java resources: AGP carries it onto the test runtime classpath through its own model,
-      // which is configuration-cache-safe and survives AGP's late classpath assignment (a config-time
-      // `Test.classpath +=` or an execution-time mutation is discarded under AGP 9 with the configuration cache). The
-      // directory holds `.bytes` entries (the java-res merge strips `.class` resources) plus the
-      // `hotswan-v2/classes.index` sidecar, so the runtime's host-JVM self-bootstrap works with no consumer setup.
-      (variant as? com.android.build.api.variant.HasUnitTest)?.unitTest?.sources?.resources
-        ?.addGeneratedSourceDirectory(packageAssetsTask, PackageInterpAssetsTask::outputDir)
+      // Android process and no APK assets. The baseline reaches them as generated java resources of the unit-test
+      // component: AGP carries it onto the test runtime classpath through its own model, which is
+      // configuration-cache-safe and survives AGP's late classpath assignment (a config-time `Test.classpath +=` or an
+      // execution-time mutation is discarded under AGP 9 with the configuration cache). The directory holds `.bytes`
+      // entries (the java-res merge strips `.class` resources) plus the `hotswan-v2/classes.index` sidecar, so the
+      // runtime's host-JVM self-bootstrap works with no consumer setup.
+      //
+      // The tests load the instrumented classes of every library this module depends on as well, so their baselines
+      // are merged in, as the app's APK merges them (#64). Without them a library's coroutines and
+      // hoisted composable lambdas, which have no compiled body to fall back to, ran as type defaults. One merged
+      // directory with one index, because the java-res merge keeps a single `hotswan-v2/classes.index`.
+      if (variant !is ApplicationVariant) {
+        CrossModuleArtifacts.publishUnitTestBaseline(project, variant.name, packageAssetsTask)
+      }
+      (variant as? com.android.build.api.variant.HasUnitTest)?.unitTest?.let { unitTest ->
+        val unitTestBaselineTask = project.tasks.register(
+          "package${variantCap}UnitTestInterpBaseline",
+          PackageInterpAssetsTask::class.java,
+        ) { task ->
+          packsThisCompilation(task)
+          task.libraryBaselines.from(
+            CrossModuleArtifacts.onClasspath(project, unitTest.runtimeConfiguration, CrossModuleArtifacts.Channel.UNIT_TEST_BASELINE),
+          )
+        }
+        unitTest.sources.resources?.addGeneratedSourceDirectory(unitTestBaselineTask, PackageInterpAssetsTask::outputDir)
+      }
     }
   }
 

@@ -80,13 +80,172 @@ class DispatchReadyTest {
     thread.contextClassLoader = savedCl
     Interpreter.active = savedActive
     Interpreter.resetCompiledBodiesOnlyForTest()
+    // A self-bootstrap here also starts the desktop reload server; release its port for the next class.
+    resetDesktopBootstrapForTest()
   }
 
-  @Test fun `a published dispatcher is ready`() {
+  /** The bytes of the class [baselineLoader] describes, for registering it directly. */
+  private fun classBytes(internalName: String, value: Int): ByteArray {
+    val path = BaselineClassNaming.CLASSES_DIR + "/" + BaselineClassNaming.internalNameToFileName(internalName)
+    return baselineLoader(internalName, value).getResourceAsStream(path)!!.use { it.readBytes() }
+  }
+
+  /** Collects what [HotLog] writes while [block] runs. */
+  private fun logsOf(block: () -> Unit): List<String> {
+    val lines = java.util.Collections.synchronizedList(ArrayList<String>())
+    val saved = HotLog.sink
+    HotLog.sink = HotLog.Sink { level, _, msg, _ -> lines += "$level $msg" }
+    try {
+      block()
+    } finally {
+      HotLog.sink = saved
+    }
+    return lines
+  }
+
+  @Test fun `a published dispatcher is ready for a class it holds`() {
+    val dispatcher = InterpreterDispatcher(ClassTable(), StubArtBridge())
+    dispatcher.registerBaseline(classBytes("com/example/Held", 3))
+    Interpreter.active = dispatcher
+    assertTrue(Interpreter.dispatchReady("com/example/Held"))
+    assertSame("asking must not replace the dispatcher", dispatcher, Interpreter.active)
+  }
+
+  @Test fun `a baseline class the lazy probe resolves is ready, as it is for dispatch`() {
+    val table = ClassTable()
+    val dispatcher = InterpreterDispatcher(table, StubArtBridge())
+    val asked = ArrayList<String>()
+    table.setLazyBaselineProbe { name ->
+      asked += name
+      if (name == "com/example/Lazy") dispatcher.registerBaseline(classBytes(name, 4)) else null
+    }
+    Interpreter.active = dispatcher
+    assertTrue(Interpreter.dispatchReady("com/example/Lazy"))
+    assertEquals(4, Interpreter.dispatch("com/example/Lazy", "answer()I", emptyArray()))
+    assertFalse(Interpreter.dispatchReady("com/example/Native"))
+    assertEquals("the probe decides membership, as for dispatch", listOf("com/example/Lazy", "com/example/Native"), asked)
+  }
+
+  // Issue #64: `:feature`'s unit tests self-bootstrap a dispatcher from `:feature`'s baseline, and a `:lib`
+  // class it cannot hold answered ready, so its `toString` returned null instead of running its compiled body.
+  @Test fun `a class in no baseline of the bootstrapped dispatcher is not ready, and its module's other classes are`() {
+    thread.contextClassLoader = baselineLoader("com/example/feature/Own", 9)
+    val logs = logsOf {
+      assertFalse(Interpreter.dispatchReadyOn("com/example/lib/ReproPlain", onArt = false))
+      assertFalse(Interpreter.dispatchReadyOn("com/example/lib/ReproPlain", onArt = false))
+    }
+    assertNotNull("the bootstrap still published the dispatcher", Interpreter.active)
+    assertTrue(Interpreter.dispatchReadyOn("com/example/feature/Own", onArt = false))
+    assertEquals(9, Interpreter.dispatch("com/example/feature/Own", "answer()I", emptyArray()))
+
+    val reported = logs.filter { it.contains("com/example/lib/ReproPlain") }
+    assertEquals("reported once, not on every call: $logs", 1, reported.size)
+    assertTrue(reported.single(), reported.single().startsWith("W "))
+    assertTrue(reported.single(), reported.single().contains("run as compiled"))
+    assertTrue("no APK off a device: ${reported.single()}", !reported.single().contains("APK"))
+  }
+
+  @Test fun `on ART a class in no baseline of the published dispatcher is not ready either, and does not throw`() {
+    Interpreter.active = InterpreterDispatcher(ClassTable(), StubArtBridge())
+    val logs = logsOf { assertFalse(Interpreter.dispatchReadyOn("com/example/Unpackaged", onArt = true)) }
+    assertTrue(logs.toString(), logs.single().contains("not packaged into this APK"))
+  }
+
+  /**
+   * A loaded class whose `toString` has the compiler's guarded shape (`DispatchBodyBuilder.buildGuardedBody`): the
+   * stub behind `Interpreter.dispatchReady`, then a private compiled twin that returns "compiled".
+   */
+  private fun loadGuardedClass(internalName: String): Class<*> {
+    val runtime = "com/skydoves/compose/hotswan/interpreter/runtime/Interpreter"
+    val cw = ClassWriter(ClassWriter.COMPUTE_MAXS or ClassWriter.COMPUTE_FRAMES)
+    cw.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC, internalName, null, "java/lang/Object", null)
+    cw.visitMethod(Opcodes.ACC_PUBLIC, "<init>", "()V", null, null).apply {
+      visitCode()
+      visitVarInsn(Opcodes.ALOAD, 0)
+      visitMethodInsn(Opcodes.INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false)
+      visitInsn(Opcodes.RETURN)
+      visitMaxs(0, 0)
+      visitEnd()
+    }
+    cw.visitMethod(Opcodes.ACC_PUBLIC, "toString", "()Ljava/lang/String;", null, null).apply {
+      val compiled = org.objectweb.asm.Label()
+      visitCode()
+      visitLdcInsn(internalName)
+      visitMethodInsn(Opcodes.INVOKESTATIC, runtime, "dispatchReady", "(Ljava/lang/String;)Z", false)
+      visitJumpInsn(Opcodes.IFEQ, compiled)
+      visitLdcInsn(internalName)
+      visitLdcInsn("toString()Ljava/lang/String;")
+      visitInsn(Opcodes.ICONST_1)
+      visitTypeInsn(Opcodes.ANEWARRAY, "java/lang/Object")
+      visitInsn(Opcodes.DUP)
+      visitInsn(Opcodes.ICONST_0)
+      visitVarInsn(Opcodes.ALOAD, 0)
+      visitInsn(Opcodes.AASTORE)
+      visitMethodInsn(
+        Opcodes.INVOKESTATIC,
+        runtime,
+        "dispatch",
+        "(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;",
+        false,
+      )
+      visitTypeInsn(Opcodes.CHECKCAST, "java/lang/String")
+      visitInsn(Opcodes.ARETURN)
+      visitLabel(compiled)
+      visitVarInsn(Opcodes.ALOAD, 0)
+      visitMethodInsn(Opcodes.INVOKESPECIAL, internalName, "toString\$hotswanCompiled", "()Ljava/lang/String;", false)
+      visitInsn(Opcodes.ARETURN)
+      visitMaxs(0, 0)
+      visitEnd()
+    }
+    cw.visitMethod(Opcodes.ACC_PRIVATE, "toString\$hotswanCompiled", "()Ljava/lang/String;", null, null).apply {
+      visitCode()
+      visitLdcInsn("compiled")
+      visitInsn(Opcodes.ARETURN)
+      visitMaxs(0, 0)
+      visitEnd()
+    }
+    cw.visitEnd()
+    val bytes = cw.toByteArray()
+    val loader = object : ClassLoader(DispatchReadyTest::class.java.classLoader) {
+      fun define(): Class<*> = defineClass(internalName.replace('/', '.'), bytes, 0, bytes.size)
+    }
+    return loader.define()
+  }
+
+  /** The baseline form of the guarded class: its `toString` returns "interpreted". */
+  private fun interpretedBaselineOf(internalName: String): ByteArray {
+    val cw = ClassWriter(ClassWriter.COMPUTE_MAXS)
+    cw.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC, internalName, null, "java/lang/Object", null)
+    cw.visitMethod(Opcodes.ACC_PUBLIC, "toString", "()Ljava/lang/String;", null, null).apply {
+      visitCode()
+      visitLdcInsn("interpreted")
+      visitInsn(Opcodes.ARETURN)
+      visitMaxs(0, 0)
+      visitEnd()
+    }
+    cw.visitEnd()
+    return cw.toByteArray()
+  }
+
+  // The seam #64 crossed: a guarded method of a class the published dispatcher cannot hold, run for real. It returned
+  // the type default (null, which the stub's cast turned into a crash) although its compiled body was right there.
+  @Test fun `a guarded method of a class no baseline holds runs its compiled body, and one the dispatcher holds dispatches`() {
     val dispatcher = InterpreterDispatcher(ClassTable(), StubArtBridge())
     Interpreter.active = dispatcher
-    assertTrue(Interpreter.dispatchReady("com/example/Any"))
-    assertSame("asking must not replace the dispatcher", dispatcher, Interpreter.active)
+    val unheld = loadGuardedClass("com/example/lib/Unheld").getDeclaredConstructor().newInstance()
+    logsOf { assertEquals("compiled", unheld.toString()) }
+
+    dispatcher.registerBaseline(interpretedBaselineOf("com/example/lib/Held"))
+    val held = loadGuardedClass("com/example/lib/Held").getDeclaredConstructor().newInstance()
+    assertEquals("positive control: a held class still dispatches", "interpreted", held.toString())
+  }
+
+  @Test fun `a class registered after a miss is ready from then on`() {
+    val dispatcher = InterpreterDispatcher(ClassTable(), StubArtBridge())
+    Interpreter.active = dispatcher
+    logsOf { assertFalse(Interpreter.dispatchReady("com/example/Pushed")) }
+    dispatcher.register(classBytes("com/example/Pushed", 6))
+    assertTrue("a miss is never cached as an answer", Interpreter.dispatchReady("com/example/Pushed"))
   }
 
   @Test fun `off a device with nothing to bootstrap the answer is false and stays false`() {
@@ -101,7 +260,9 @@ class DispatchReadyTest {
 
   @Test fun `a dispatcher published after a failed bootstrap still wins`() {
     assertFalse(Interpreter.dispatchReadyOn("com/example/Early", onArt = false))
-    Interpreter.active = InterpreterDispatcher(ClassTable(), StubArtBridge())
+    Interpreter.active = InterpreterDispatcher(ClassTable(), StubArtBridge()).apply {
+      registerBaseline(classBytes("com/example/Early", 1))
+    }
     assertTrue(Interpreter.dispatchReadyOn("com/example/Early", onArt = false))
   }
 
