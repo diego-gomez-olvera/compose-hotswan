@@ -16,6 +16,16 @@
   `matchingFallbacks` still carries that library's HotSwan code, so it keeps the `minSdk` 26 floor.
   In a library module only `debug` gets that floor, so a library's own `tv` no longer raises the
   `minSdk` of the app variant that uses it.
+- **A Kotlin Multiplatform module that uses SKIE configures again.** When HotSwan reached a module
+  that applies SKIE (`co.touchlab.skie`) and declares an iOS framework, configuration failed with
+  "Failed to query the value of property 'freeCompilerArgs'" caused by a
+  `ConcurrentModificationException`. Reading the module's iOS simulator compiler arguments resolved
+  its iOS compile classpath, and SKIE's hook on that resolution added to the arguments being read. A
+  separate task now collects what HotSwan needs from the dependency modules when it runs, so reading
+  the arguments resolves nothing. Because SKIE reads those arguments before that task runs, the first
+  iOS simulator build after a clean compiles without them and says so; the next build includes them.
+  HotSwan also said "This is non-fatal" about a module that failed to configure, right before the
+  build failed. That warning now says whether the build fails.
 - **Local unit tests run the code of the libraries a module depends on.** In `testDebugUnitTest` of
   a module that depends on another Android library, calls into that library returned default
   values: `equals` returned `false`, `toString` failed with "null cannot be cast to non-null type
