@@ -48,7 +48,8 @@ class InterpreterDesktopPlatformGateTest {
     kmpLib: Boolean = false,
     onlyDebugWork: Boolean = true,
     profileable: Boolean = false,
-  ) = shouldInstrumentPlatform(platform, name, targetName, debugOnly, instrumentsDesktop, kmpLib, onlyDebugWork, profileable)
+    buildTypeVerdict: Boolean? = null,
+  ) = shouldInstrumentPlatform(platform, name, targetName, debugOnly, instrumentsDesktop, kmpLib, onlyDebugWork, profileable, buildTypeVerdict)
 
   // ---- JVM desktop ----
 

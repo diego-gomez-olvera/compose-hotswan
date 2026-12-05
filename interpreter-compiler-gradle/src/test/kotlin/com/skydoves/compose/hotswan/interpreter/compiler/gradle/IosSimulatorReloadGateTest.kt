@@ -314,6 +314,7 @@ class IosSimulatorReloadGateTest {
         hasKmpAndroidLibraryPlugin = false,
         onlyDebugWorkRequested = true,
         profileableBuild = false,
+        buildTypeVerdict = null,
       ),
     )
     assertFalse(
@@ -326,6 +327,7 @@ class IosSimulatorReloadGateTest {
         hasKmpAndroidLibraryPlugin = false,
         onlyDebugWorkRequested = true,
         profileableBuild = false,
+        buildTypeVerdict = null,
       ),
     )
   }

@@ -112,10 +112,11 @@ internal object AndroidVariantWiring {
       // initializer loads), keeping the release APK clean, in addition to `isApplicable` (no `_INTERP` siblings for
       // release) and the `debugImplementation` runtime scope. With `debugOnly = false` every variant is wired.
       //
-      // `shouldFloorMinSdk` is reused as the debuggable predicate (null build type, i.e. an AGP-KMP library: only in a
-      // build asked for debug work alone; known `isDebuggable`: decisive; otherwise name != "release"), so this gate
-      // and the minSdk floor never disagree.
-      if (extension.debugOnly.get() && (profileable || !project.shouldFloorMinSdk(variant.buildType, commonExtension))) {
+      // The gate is `shouldWireVariant`, the predicate `isApplicable` uses ([compilationBuildTypeVerdict]), so a variant
+      // is wired exactly where its compilation is instrumented: a wired variant whose compilation was not fails the build
+      // on a missing `rewrite<V>SuspendLambdaShims`, as a debuggable `staging` did. In an application module the minSdk
+      // floor is wider on purpose ([floorMinSdkForInstrumentedVariants]), so it is not this gate.
+      if (extension.debugOnly.get() && (profileable || !project.shouldWireVariant(variant.buildType, commonExtension))) {
         return@onVariants
       }
       val variantCap = variant.name.replaceFirstChar { it.uppercase() }
@@ -278,8 +279,13 @@ internal object AndroidVariantWiring {
    * consumer must not need to know that, so it is raised for them, but only where the runtime lands.
    *
    * Applied in [AndroidComponentsExtension.beforeVariants] (the only variant callback with a mutable `minSdk`,
-   * [com.android.build.api.variant.VariantBuilder.setMinSdk]; `onVariants` is too late), and only to debuggable build
-   * types (`debug` by default plus any custom debuggable type):
+   * [com.android.build.api.variant.VariantBuilder.setMinSdk]; `onVariants` is too late). In an application module
+   * only to debuggable build types (`debug` by default plus any custom debuggable type), wider than the variants HotSwan
+   * instruments ([InterpreterCompilerGradlePlugin.shouldWireVariant]) on purpose: it is every variant that may carry the
+   * runtime, and a debuggable `staging` does when it takes a library's `debug` variant through `matchingFallbacks`, as
+   * does every variant with `debugOnly = false`. In a library module only to `debug`, the one variant its own runtime
+   * (`debugImplementation`) lands in: the app dexes a library at the app's `minSdk`, and a floored library variant
+   * raises the `minSdk` every consuming app variant must meet. Either way:
    *   1. HotSwan is dev-only; the runtime and its `MethodHandle` bridge are only exercised on a debuggable build.
    *   2. A `release` build is what a consumer ships, and silently raising its `minSdk` would change the app's device
    *      eligibility. A release build that still carries the runtime and targets `minSdk < 26` gets AGP's normal D8
@@ -316,17 +322,57 @@ internal object AndroidVariantWiring {
   }
 
   /**
+   * [InterpreterCompilerGradlePlugin.compilationBuildTypeVerdict] for the Android compilation [compilationName] of
+   * [project] (case kept), from the module's `android { }` build types and [debuggableFlag], the flag the variant
+   * wiring gate ([shouldWireVariant]) reads. `null` without that DSL. Asked by `isApplicable`, so a compilation is
+   * instrumented exactly where its variant is wired.
+   */
+  fun compilationBuildTypeVerdict(project: Project, compilationName: String): Boolean? {
+    val commonExtension =
+      project.extensions.findByType(com.android.build.api.dsl.CommonExtension::class.java) ?: return null
+    return InterpreterCompilerGradlePlugin.compilationBuildTypeVerdict(compilationName, commonExtension.buildTypes.names) {
+      debuggableFlag(commonExtension, it)
+    }
+  }
+
+  /**
+   * The `debuggable` flag of [buildTypeName] in an application module's `android { }` DSL, `null` in any other module
+   * (or when the build type is not found), where the build type's name decides. A library build type has a flag too
+   * (AGP 9.2.1's DSL `BuildType` implements both `ApplicationBuildType` and `LibraryBuildType`), but it is the library's,
+   * not the consuming app variant's: a library `tv` copied from `debug` reported `true`, was floored to 26, and its
+   * non-debuggable app `tv` at 24 then failed the manifest merge.
+   */
+  private fun debuggableFlag(
+    commonExtension: com.android.build.api.dsl.CommonExtension?,
+    buildTypeName: String?,
+  ): Boolean? {
+    if (commonExtension !is com.android.build.api.dsl.ApplicationExtension) return null
+    val resolved = buildTypeName?.let { commonExtension.buildTypes.findByName(it) }
+    return (resolved as? com.android.build.api.dsl.ApplicationBuildType)?.isDebuggable
+  }
+
+  /**
+   * The variant wiring gate under `debugOnly`: [InterpreterCompilerGradlePlugin.shouldWireVariant] with the flag
+   * [debuggableFlag] reads, and for an AGP-KMP library variant (no build type) the build's one decision for it.
+   */
+  private fun Project.shouldWireVariant(
+    buildTypeName: String?,
+    commonExtension: com.android.build.api.dsl.CommonExtension?,
+  ): Boolean = InterpreterCompilerGradlePlugin.shouldWireVariant(
+    buildTypeName,
+    debuggableFlag(commonExtension, buildTypeName),
+    InterpreterCompilerGradlePlugin.instrumentsBuildTypeAgnosticLibraries(this),
+  )
+
+  /**
    * Resolves the AGP DSL types for a variant's build type and delegates to the pure
-   * [InterpreterCompilerGradlePlugin.shouldFloorMinSdk]. Only application build types
-   * ([com.android.build.api.dsl.ApplicationBuildType]) expose a `debuggable` flag; a library build type resolves to
-   * `isDebuggable = null` (unknown) and the name convention decides.
+   * [InterpreterCompilerGradlePlugin.shouldFloorMinSdk], with the flag [debuggableFlag] reads.
    */
   private fun Project.shouldFloorMinSdk(
     buildTypeName: String?,
     commonExtension: com.android.build.api.dsl.CommonExtension?,
   ): Boolean {
-    val resolved = buildTypeName?.let { commonExtension?.buildTypes?.findByName(it) }
-    val isDebuggable = (resolved as? com.android.build.api.dsl.ApplicationBuildType)?.isDebuggable
+    val isDebuggable = debuggableFlag(commonExtension, buildTypeName)
     // Without `debugOnly` an AGP-KMP library is instrumented, with the runtime, in every build.
     val debugOnly = extensions.getByType(InterpreterExtension::class.java).debugOnly.get()
     return InterpreterCompilerGradlePlugin.shouldFloorMinSdk(

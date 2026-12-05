@@ -50,7 +50,10 @@ class InterpreterMinSdkFloorTest {
   @Test
   fun customDebuggableBuildType_floored() {
     // e.g. `buildTypes { create("staging") { isDebuggable = true } }`: covered by the
-    // flag, not just the literal name "debug".
+    // flag, not just the literal name "debug". Floored although HotSwan does not instrument or
+    // wire it (`shouldWireVariant`): it still carries the runtime when it takes a library's
+    // `debug` variant through `matchingFallbacks`, or with `debugOnly = false`, and D8 then
+    // needs min-api 26.
     assertTrue(
       InterpreterCompilerGradlePlugin.shouldFloorMinSdk("staging", isDebuggable = true, agnosticLibraryInstrumented = false),
     )
@@ -65,11 +68,12 @@ class InterpreterMinSdkFloorTest {
     )
   }
 
-  // --- Library modules / unresolved: no `debuggable` flag → non-`release` convention. ---
+  // --- Library modules: the flag is not read (isDebuggable == null), only `debug` is floored. ---
 
   @Test
   fun libraryDebugBuildType_unknownFlag_flooredByConvention() {
-    // LibraryBuildType has no `debuggable` flag → isDebuggable == null → name convention.
+    // A library build type has a flag (AGP's DSL `BuildType` implements `ApplicationBuildType` too), but it is the
+    // library's, not the consuming app variant's, so it is not read: isDebuggable == null → name convention.
     assertTrue(
       "a library 'debug' build type must be floored via the name convention",
       InterpreterCompilerGradlePlugin.shouldFloorMinSdk("debug", isDebuggable = null, agnosticLibraryInstrumented = false),
@@ -85,8 +89,10 @@ class InterpreterMinSdkFloorTest {
   }
 
   @Test
-  fun unresolvedNonReleaseBuildType_floored() {
-    assertTrue(
+  fun libraryNonDebugBuildType_notFloored() {
+    // A library's own `tv` (or `internal`) gets no runtime of its own (`debugImplementation`). Floored to 26, it raised
+    // the `minSdk` its consumer must meet, and a non-debuggable app `tv` at 24 failed the manifest merge.
+    assertFalse(
       InterpreterCompilerGradlePlugin.shouldFloorMinSdk("internal", isDebuggable = null, agnosticLibraryInstrumented = false),
     )
   }
