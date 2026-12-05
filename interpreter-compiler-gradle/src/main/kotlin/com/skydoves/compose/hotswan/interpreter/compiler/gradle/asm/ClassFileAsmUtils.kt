@@ -142,9 +142,9 @@ internal object ClassFileAsmUtils {
   /**
    * `true` for a class generated inside a compiled twin: an anonymous object, suspend lambda, function
    * reference or `$$inlined$` copy of a rewritten method's kept body, named after the twin
-   * ([COMPILED_FALLBACK_MARK]). On a device the method always dispatches and such a class never loads, so it is
-   * kept out of the push, the baseline and the coroutine shim: pushed, a changed one would be swapped in or
-   * refused as if it were live code.
+   * ([COMPILED_FALLBACK_MARK]). On a device the method dispatches whenever the installed baseline holds its class,
+   * so such a class is never the code a reload changes and is kept out of the push, the baseline and the coroutine
+   * shim: pushed, a changed one would be swapped in or refused as if it were live code.
    */
   fun isCompiledFallbackClass(internalName: String): Boolean =
     COMPILED_FALLBACK_MARK.containsMatchIn(internalName.substringAfterLast('/'))

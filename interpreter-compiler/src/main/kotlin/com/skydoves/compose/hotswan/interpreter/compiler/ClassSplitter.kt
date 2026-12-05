@@ -361,9 +361,9 @@ internal class ClassSplitter(
    *
    * Why a twin and not the statements in place: every class the backend generates from the body (anonymous
    * objects, suspend lambdas, function references, `$$inlined$` copies) is named after the enclosing function,
-   * so the twin's carry the suffix. On a device the guard always dispatches and those classes never load; the
-   * suffix is how the build tells them apart and keeps them out of the push, the baseline and the coroutine
-   * shim (`ClassFileAsmUtils.isCompiledFallbackClass`). Pushed, a changed one was registered or refused as if
+   * so the twin's carry the suffix. On a device the guard dispatches for every class the installed baseline holds,
+   * so those classes are never the code a reload changes; the suffix is how the build tells them apart and keeps
+   * them out of the push, the baseline and the coroutine shim (`ClassFileAsmUtils.isCompiledFallbackClass`). Pushed, a changed one was registered or refused as if
    * it were live code.
    *
    * Must run after [emitInterpSiblings], which deep-copies the originals into the siblings. A method whose stub

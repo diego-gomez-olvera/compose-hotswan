@@ -16,6 +16,15 @@
   `matchingFallbacks` still carries that library's HotSwan code, so it keeps the `minSdk` 26 floor.
   In a library module only `debug` gets that floor, so a library's own `tv` no longer raises the
   `minSdk` of the app variant that uses it.
+- **Local unit tests run the code of the libraries a module depends on.** In `testDebugUnitTest` of
+  a module that depends on another Android library, calls into that library returned default
+  values: `equals` returned `false`, `toString` failed with "null cannot be cast to non-null type
+  kotlin.String", and its coroutines failed with a `NullPointerException`. HotSwan put only the
+  module's own interpreter baseline on its test classpath, not those of its libraries. A module's
+  unit tests now get the baseline of every library on their classpath, as the app does. Where a
+  class is still in no baseline, a function or method of it runs as compiled instead of returning a
+  default value; coroutines and hoisted composable lambdas have no compiled code to fall back to.
+  Off a device, the warning about such a class names the classpath rather than an APK.
 
 ## 2.4.1
 

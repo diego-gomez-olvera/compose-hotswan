@@ -137,15 +137,43 @@ public class InterpreterDispatcher(
   }
 
   /**
+   * Whether [dispatch] can run a method of [internalName]: the class is registered, or a baseline this dispatcher
+   * registers from on demand holds it. The same lookup [dispatch] makes, so the two cannot disagree, and O(1) with
+   * no allocation on the steady path, since [Interpreter.dispatchReady] asks it on every rewritten call.
+   *
+   * False means [dispatch] would reach [missingClassFallback] and return a type default, which is never the method's
+   * result; [Interpreter.dispatchReady] then runs the method's compiled body instead. That body is the module's own
+   * code, so the call is correct but does not hot-reload, which the first miss of each class reports. [onArt] picks
+   * the wording: on a device the missing baseline is a broken install; on a host JVM (a local unit test, a desktop
+   * app) it is a baseline this classpath does not carry.
+   */
+  internal fun serves(internalName: String, onArt: Boolean): Boolean {
+    if (classTable.findInterpretedClass(internalName) != null) return true
+    // `contains` first: on the steady path it is a lock-free read, where `add` of a present key may lock a bin.
+    if (!unservedClasses.contains(internalName) && unservedClasses.add(internalName)) {
+      HotLog.w(
+        TAG,
+        "InterpreterDispatcher: class '$internalName' is in no interpreter baseline of ${baselineHome(onArt)}, so " +
+          "its methods run as compiled and do not hot-reload. " + missingBaselineRemedy(onArt),
+      )
+    }
+    return false
+  }
+
+  /** The classes [serves] has reported, so each is reported once rather than on every call. */
+  private val unservedClasses: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+  /**
    * Fallback for a dispatch whose owner class is not in the [ClassTable]. Rather than failing every
    * screen that touches the class, it first tries the DEX-resident `_INTERP` sibling
    * ([tryNativeInterpSibling]) and otherwise logs a warning and returns the type default for the
    * descriptor, so the call site paints nothing for this frame (for a hoisted Compose lambda the
    * return type is `Unit`, so the caller finishes normally).
    *
-   * A class can be missing when the build rewrote a body into a dispatch stub but did not package the
-   * class's bytes (for example a `ComposableSingletons$<File>Kt` facade, or any mismatch between the
-   * compiler rewrite and bytecode extraction).
+   * Only a stub with no compiled body to fall back to gets here: a rewritten method asks [Interpreter.dispatchReady]
+   * first ([serves]), but a hoisted `ComposableSingletons$<File>Kt` lambda and a coroutine shim dispatch
+   * unconditionally. A class can be missing when the build rewrote a body into a dispatch stub but did not package
+   * the class's bytes, or when a module's baseline is not in this process.
    */
   private fun missingClassFallback(internalName: String, nameAndDesc: String, args: Array<Any?>): Any? {
     // Generated and bootstrap code (Koin KSP, Dagger/Hilt, Circuit, androidx-startup) gets a dispatch
@@ -155,15 +183,28 @@ public class InterpreterDispatcher(
     val native = tryNativeInterpSibling(internalName, nameAndDesc, args)
     if (native !== SIBLING_UNRESOLVED) return interpreter.coerceForArtBoundary(native)
 
+    val onArt = ArtBridgePlatform.runsOnArt
     HotLog.w(
       TAG,
-      "InterpreterDispatcher: class '$internalName' is in no interpreter baseline of this app, so " +
-        "'$nameAndDesc' did NOT run and returned a type default. Its module was compiled by HotSwan but its " +
-        "baseline was not packaged into this APK (HotSwan 2.3.0 and older skipped Android KMP libraries with " +
-        "Android resources off), or it is a ComposableSingletons lambda whose file has no top-level " +
-        "@Composable. Rebuild and reinstall the app with every module on the same HotSwan version.",
+      "InterpreterDispatcher: class '$internalName' is in no interpreter baseline of ${baselineHome(onArt)}, so " +
+        "'$nameAndDesc' did NOT run and returned a type default (a coroutine or a hoisted composable lambda has no " +
+        "compiled body to fall back to). " + missingBaselineRemedy(onArt),
     )
     return defaultForReturnType(nameAndDesc)
+  }
+
+  /** Where the baseline of a running class would have to be: the installed app on a device, the classpath elsewhere. */
+  private fun baselineHome(onArt: Boolean): String = if (onArt) "this app" else "this classpath"
+
+  /** Why a class compiled by HotSwan has no baseline here, and what restores it. */
+  private fun missingBaselineRemedy(onArt: Boolean): String = if (onArt) {
+    "Its module was compiled by HotSwan but its baseline was not packaged into this APK (HotSwan 2.3.0 and older " +
+      "skipped Android KMP libraries with Android resources off). Rebuild and reinstall the app with every module " +
+      "on the same HotSwan version."
+  } else {
+    "Its module was compiled by HotSwan but no ${BaselineClassNaming.INDEX_RESOURCE_PATH} on this classpath lists " +
+      "it (HotSwan 2.4.1 and older put a library's baseline on its own local unit tests only, not on those of the " +
+      "modules that depend on it). Rebuild with every module on the same HotSwan version."
   }
 
   /**

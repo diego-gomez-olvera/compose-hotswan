@@ -122,8 +122,9 @@ internal class DispatchBodyBuilder(
    * if (Interpreter.dispatchReady("com/example/Foo")) { return <stub> }
    * return bar$hotswanCompiled(<every parameter>)
    * ```
-   * On a device the dispatcher is always ready, so every call dispatches as before. Where no dispatcher can exist
-   * (Android Studio's Compose Preview, #30) the method runs as compiled instead of throwing.
+   * On a device the dispatcher holds every class of the installed baseline, so those calls dispatch as before. Where
+   * no dispatcher can exist (Android Studio's Compose Preview, #30), or the one there holds no baseline
+   * of the class (#64), the method runs as compiled instead of throwing or returning a type default.
    *
    * `null` when the runtime has no `dispatchReady` (an older `interpreter-runtime`) or [stub] is not a block
    * body; the caller then keeps the stub alone.
