@@ -29,10 +29,10 @@ import org.junit.Test
  *  1. The `hotSwanCompiler` extension exposes `debugOnly`, defaulting to `true` (and the
  *     `-Photswan.debugOnly` Gradle property seeds it), applied as a convention in
  *     [InterpreterCompilerGradlePlugin.apply].
- *  2. The very same predicate the `release`-skip reuses ([InterpreterCompilerGradlePlugin.
- *     shouldFloorMinSdk]) excludes `release` while admitting `debug` / debuggable / null-
- *     buildType (AGP-KMP library). This is what `wireClassTransform`'s `onVariants` gate and
- *     `isApplicable` (via its `name.contains("debug")` branch) lean on to keep release clean.
+ *  2. The release-skip predicate of `wireClassTransform`'s `onVariants` gate
+ *     ([InterpreterCompilerGradlePlugin.shouldWireVariant], the one `isApplicable` uses through
+ *     [InterpreterCompilerGradlePlugin.isDevBuildType]) excludes `release` while admitting `debug` /
+ *     null-buildType (AGP-KMP library), and stays inside the minSdk floor.
  *
  * The extension is instantiated directly via `objects.newInstance(...)` (it imports only Gradle
  * types, no AGP). The full plugin's `apply()` cannot run in this module's unit-test JVM because AGP
@@ -66,13 +66,13 @@ class InterpreterDebugOnlyTest {
     assertFalse("a consumer `debugOnly.set(false)` must win over the convention", ext.debugOnly.get())
   }
 
-  // --- The reused release-skip predicate (shared with the minSdk floor). ---
+  // --- The release-skip predicate (the wiring gate, inside the minSdk floor). ---
 
   @Test
   fun releaseVariant_notInstrumented() {
     assertFalse(
       "a non-debuggable `release` application variant must be skipped by the debug-gate",
-      InterpreterCompilerGradlePlugin.shouldFloorMinSdk("release", isDebuggable = false, agnosticLibraryInstrumented = false),
+      InterpreterCompilerGradlePlugin.shouldWireVariant("release", isDebuggable = false, agnosticLibraryInstrumented = false),
     )
   }
 
@@ -80,7 +80,7 @@ class InterpreterDebugOnlyTest {
   fun debugVariant_instrumented() {
     assertTrue(
       "a debuggable `debug` application variant must pass the debug-gate",
-      InterpreterCompilerGradlePlugin.shouldFloorMinSdk("debug", isDebuggable = true, agnosticLibraryInstrumented = false),
+      InterpreterCompilerGradlePlugin.shouldWireVariant("debug", isDebuggable = true, agnosticLibraryInstrumented = false),
     )
   }
 
@@ -90,20 +90,26 @@ class InterpreterDebugOnlyTest {
     // instrumented one crashes a release build at launch on its first dispatch. The build decides:
     // debug work only, or plain.
     assertTrue(
-      InterpreterCompilerGradlePlugin.shouldFloorMinSdk(buildTypeName = null, isDebuggable = null, agnosticLibraryInstrumented = true),
+      InterpreterCompilerGradlePlugin.shouldWireVariant(buildTypeName = null, isDebuggable = null, agnosticLibraryInstrumented = true),
     )
     assertFalse(
-      InterpreterCompilerGradlePlugin.shouldFloorMinSdk(buildTypeName = null, isDebuggable = null, agnosticLibraryInstrumented = false),
+      InterpreterCompilerGradlePlugin.shouldWireVariant(buildTypeName = null, isDebuggable = null, agnosticLibraryInstrumented = false),
     )
   }
 
   @Test
-  fun debugGateMatchesMinSdkFloorScoping() {
-    // The debug-gate and the minSdk-26 floor must share scoping so they never disagree (both
-    // are `shouldFloorMinSdk`). Spot-check the four corners.
-    assertEquals(false, InterpreterCompilerGradlePlugin.shouldFloorMinSdk("release", isDebuggable = false, agnosticLibraryInstrumented = false))
-    assertEquals(true, InterpreterCompilerGradlePlugin.shouldFloorMinSdk("debug", isDebuggable = true, agnosticLibraryInstrumented = false))
-    assertEquals(true, InterpreterCompilerGradlePlugin.shouldFloorMinSdk("staging", isDebuggable = true, agnosticLibraryInstrumented = false))
-    assertEquals(false, InterpreterCompilerGradlePlugin.shouldFloorMinSdk("benchmark", isDebuggable = false, agnosticLibraryInstrumented = false))
+  fun debugGateStaysInsideMinSdkFloor() {
+    // Every variant the debug-gate wires is floored; the floor is wider on purpose. A debuggable
+    // `staging` is floored but not wired: HotSwan does not instrument it (no runtime of its own),
+    // yet it can carry the runtime through a library's `debug` variant (`matchingFallbacks`).
+    val corners = listOf("release" to false, "debug" to true, "staging" to true, "benchmark" to false)
+    val wired = corners.map { (name, debuggable) ->
+      InterpreterCompilerGradlePlugin.shouldWireVariant(name, isDebuggable = debuggable, agnosticLibraryInstrumented = false)
+    }
+    val floored = corners.map { (name, debuggable) ->
+      InterpreterCompilerGradlePlugin.shouldFloorMinSdk(name, isDebuggable = debuggable, agnosticLibraryInstrumented = false)
+    }
+    assertEquals(listOf(false, true, false, false), wired)
+    assertEquals(listOf(false, true, true, false), floored)
   }
 }

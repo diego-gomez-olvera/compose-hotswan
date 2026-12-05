@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **A custom build type other than `debug` builds again.** With a build type such as `staging` or
+  `qa` (`create("staging") { initWith(getByName("debug")) }`), `assembleStaging` failed with "Task
+  with name 'rewriteStagingSuspendLambdaShims' not found", and a library that declares such a build
+  type failed the same way on `transform<BuildType>HotswanClasses`. Those build types now build
+  without HotSwan, which stays on `debug`. A variant that takes a library's `debug` variant through
+  `matchingFallbacks` still carries that library's HotSwan code, so it keeps the `minSdk` 26 floor.
+  In a library module only `debug` gets that floor, so a library's own `tv` no longer raises the
+  `minSdk` of the app variant that uses it.
+
 ## 2.4.1
 
 2.4.1 adds `hotswan setup`, which applies the HotSwan Gradle plugin to your project for you, and a

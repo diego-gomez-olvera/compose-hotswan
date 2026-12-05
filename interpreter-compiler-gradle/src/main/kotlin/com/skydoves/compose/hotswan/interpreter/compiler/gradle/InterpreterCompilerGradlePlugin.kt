@@ -83,7 +83,7 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
           .orElse(true),
       )
       // Instrument debug variants only, default on. When on, the IR rewrite (`isApplicable`), the per-variant
-      // tasks (`wireClassTransform`) and the runtime auto-add are gated to debuggable variants, so a `release`
+      // tasks (`wireClassTransform`) and the runtime auto-add are gated to the `debug` build type, so a `release`
       // build carries no HotSwan code. Beyond size, this keeps out the `HotSwanV2Initializer` startup provider,
       // whose `installInterpreterBaseline()` would `Class.forName` the R8-renamed `Composer` and crash at
       // launch. `-Photswan.debugOnly=false` instruments every variant.
@@ -2615,7 +2615,24 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
         .hasPlugin(ANDROID_KMP_LIBRARY_PLUGIN_ID),
       onlyDebugWorkRequested = instrumentsBuildTypeAgnosticLibraries(kotlinCompilation.target.project),
       profileableBuild = profileableBuild(kotlinCompilation.target.project),
+      buildTypeVerdict = androidBuildTypeVerdict(kotlinCompilation),
     )
+  }
+
+  /**
+   * The verdict the variant wiring gate ([shouldWireVariant]) reaches for [kotlinCompilation]'s build type, so a variant
+   * is instrumented exactly where it is wired; `null` when there is none to resolve. Only a module with AGP's build types
+   * (`com.android.base`) has one, and AGP is loaded there. An AGP-KMP library has no build types.
+   */
+  private fun androidBuildTypeVerdict(kotlinCompilation: KotlinCompilation<*>): Boolean? {
+    val project = kotlinCompilation.target.project
+    if (kotlinCompilation.target.platformType != KotlinPlatformType.androidJvm ||
+      !project.plugins.hasPlugin(ANDROID_BASE_PLUGIN_ID) ||
+      project.plugins.hasPlugin(ANDROID_KMP_LIBRARY_PLUGIN_ID)
+    ) {
+      return null
+    }
+    return AndroidVariantWiring.compilationBuildTypeVerdict(project, kotlinCompilation.compilationName)
   }
 
   internal companion object {
@@ -2673,11 +2690,12 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
      *  - any `test` / `androidTest` compilation: never;
      *  - `jvm` (Compose Desktop): the production `main` compilation when [instrumentsDesktop]; a `jvm()` target
      *    has no debug/release split, so [debugOnly] does not gate it and the requested work does instead;
-     *  - `androidJvm`: everything when [debugOnly] is off. Otherwise `*debug*` variants plus the
-     *    build-type-agnostic AGP-KMP library `main` (`targetName == "android"` and [hasKmpAndroidLibraryPlugin]),
-     *    the latter only when [onlyDebugWorkRequested], because every consumer variant (release included) gets
-     *    its classes and a release process refuses to start the runtime. Nothing at all in a [profileableBuild],
-     *    whose debug variant AGP packages non-debuggable;
+     *  - `androidJvm`: everything when [debugOnly] is off. Otherwise the variants whose build type is a dev build
+     *    type ([buildTypeVerdict], see [isDevBuildType]; when it is `null` the build type is unresolved and a
+     *    `*debug*` name decides), plus the build-type-agnostic AGP-KMP library `main` (`targetName == "android"`
+     *    and [hasKmpAndroidLibraryPlugin]), the latter only when [onlyDebugWorkRequested], because every consumer
+     *    variant (release included) gets its classes and a release process refuses to start the runtime. Nothing
+     *    at all in a [profileableBuild], whose debug variant AGP packages non-debuggable;
      *  - `native` / `js` / `wasm` / `common`: never (the injected `Interpreter.dispatch(...)` resolves only on
      *    ART and the JVM desktop runtime).
      */
@@ -2690,6 +2708,7 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
       hasKmpAndroidLibraryPlugin: Boolean,
       onlyDebugWorkRequested: Boolean,
       profileableBuild: Boolean,
+      buildTypeVerdict: Boolean?,
     ): Boolean {
       if (compilationName.contains("test") || compilationName.contains("androidtest")) return false
       return when (platformType) {
@@ -2702,7 +2721,7 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
             // (`android.profilingMode=profileable`), and a non-debuggable process never starts the runtime.
             false
           } else {
-            compilationName.contains("debug") ||
+            (buildTypeVerdict ?: compilationName.contains("debug")) ||
               (
                 compilationName == "main" && targetName == "android" && hasKmpAndroidLibraryPlugin &&
                   onlyDebugWorkRequested
@@ -5176,14 +5195,18 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
 
     /**
      * Pure scoping decision for the minSdk auto-floor: does a variant with build type [buildTypeName] and debuggable flag
-     * [isDebuggable] receive the floor?
+     * [isDebuggable] receive the floor? In an application module wider than [shouldWireVariant] on purpose: it answers
+     * whether the variant may carry the runtime, and a debuggable `staging` does when it takes a library's `debug`
+     * variant through `matchingFallbacks`, as does every variant with `debugOnly = false`. In a library module equal to
+     * it: only `debug`, where the library's own runtime lands.
      *
      * @param buildTypeName the variant's build type, or `null` for an AGP-KMP Android library variant (no build types),
      *   floored exactly when it is instrumented in this build ([agnosticLibraryInstrumented]), because that one variant
      *   is what every consumer variant gets, release included.
-     * @param isDebuggable the build type's `debuggable` flag when known (application modules expose it), or `null` when
-     *   unknown (library build types have none). When known it decides (floors `debug` and any custom debuggable type,
-     *   excludes `release`); when unknown, every build type except `release` is floored.
+     * @param isDebuggable the build type's `debuggable` flag in an application module, or `null` in a library module,
+     *   whose own flag describes the library and not the consuming app variant (AndroidVariantWiring.debuggableFlag).
+     *   When known it decides (floors `debug` and any custom debuggable type, excludes `release`); otherwise only
+     *   `debug` is floored, because a floored library variant raises the `minSdk` of every app variant consuming it.
      */
     internal fun shouldFloorMinSdk(
       buildTypeName: String?,
@@ -5193,8 +5216,52 @@ internal class InterpreterCompilerGradlePlugin : KotlinCompilerPluginSupportPlug
       when {
         buildTypeName == null -> agnosticLibraryInstrumented
         isDebuggable != null -> isDebuggable
-        else -> buildTypeName != "release"
+        else -> buildTypeName == "debug"
       }
+
+    /**
+     * The variant wiring gate under `debugOnly` (`transform<V>HotswanClasses`, `package<V>InterpAssets`): the same
+     * predicate as instrumentation, so a variant is wired exactly where its compilation is instrumented. [buildTypeName]
+     * is `null` for an AGP-KMP Android library variant, wired when it is instrumented in this build
+     * ([agnosticLibraryInstrumented]); otherwise [isDevBuildType] decides.
+     */
+    internal fun shouldWireVariant(
+      buildTypeName: String?,
+      isDebuggable: Boolean?,
+      agnosticLibraryInstrumented: Boolean,
+    ): Boolean =
+      if (buildTypeName == null) agnosticLibraryInstrumented else isDevBuildType(buildTypeName, isDebuggable)
+
+    /**
+     * **Whether HotSwan applies to an Android build type** with `debugOnly`: its compilation is instrumented
+     * (`isApplicable`) and its variant wired ([shouldWireVariant]). Only `debug`, and not when the consumer made it
+     * non-debuggable ([isDebuggable] is `null` in a library module, see [shouldFloorMinSdk]). It matches where the app's
+     * own runtime lands, `debugImplementation`: a custom type such as `staging` has no runtime of its own, and wiring it
+     * by its `debuggable` flag broke its build.
+     */
+    internal fun isDevBuildType(buildTypeName: String, isDebuggable: Boolean?): Boolean =
+      buildTypeName == "debug" && isDebuggable != false
+
+    /**
+     * The build type of the Android compilation [compilationName] (case kept): the longest of [buildTypeNames] it equals
+     * or ends with, capitalized (`freeDebug` is `debug`). `null` when none matches. The case matters: lowercased, flavor
+     * `a` plus build type `tv` (`aTv`) reads as a build type `atv`.
+     */
+    internal fun buildTypeOfCompilation(compilationName: String, buildTypeNames: Collection<String>): String? =
+      buildTypeNames
+        .filter { compilationName == it || compilationName.endsWith(it.replaceFirstChar { c -> c.uppercaseChar() }) }
+        .maxByOrNull { it.length }
+
+    /**
+     * [isDevBuildType] for the Android compilation [compilationName], given the module's [buildTypeNames] and each one's
+     * `debuggable` flag ([isDebuggableOf]), or `null` when its build type cannot be resolved. `isApplicable` asks this
+     * through [AndroidVariantWiring.compilationBuildTypeVerdict], which reads the flag the way the wiring does.
+     */
+    internal fun compilationBuildTypeVerdict(
+      compilationName: String,
+      buildTypeNames: Collection<String>,
+      isDebuggableOf: (String) -> Boolean?,
+    ): Boolean? = buildTypeOfCompilation(compilationName, buildTypeNames)?.let { isDevBuildType(it, isDebuggableOf(it)) }
 
     /**
      * The published version, generated from the root `gradle.properties` `VERSION_NAME` at build time (see

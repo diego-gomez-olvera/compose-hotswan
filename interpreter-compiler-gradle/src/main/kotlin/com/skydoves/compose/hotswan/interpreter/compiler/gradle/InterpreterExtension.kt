@@ -165,9 +165,9 @@ public abstract class InterpreterExtension @Inject constructor(objects: ObjectFa
    * Applies HotSwan's instrumentation only to debug build variants. Default: `true`.
    *
    * When `true`, the plugin:
-   *  - rewrites method bodies and emits `_INTERP` siblings only for debug compilations (`isApplicable` returns `false`
-   *    for `release`);
-   *  - registers the per-variant `transform<V>HotswanClasses` / `package<V>InterpAssets` tasks only for debuggable
+   *  - rewrites method bodies and emits `_INTERP` siblings only for the `debug` build type (`isApplicable` returns
+   *    `false` for `release` and for a custom build type such as `staging`, which has no runtime of its own);
+   *  - registers the per-variant `transform<V>HotswanClasses` / `package<V>InterpAssets` tasks only for the same
    *    variants;
    *  - adds `:interpreter-runtime` via `debugImplementation` (an Android KMP library, which has one main Android
    *    compilation for every variant, via `androidMainImplementation` in a build that asked for debug work only), so
