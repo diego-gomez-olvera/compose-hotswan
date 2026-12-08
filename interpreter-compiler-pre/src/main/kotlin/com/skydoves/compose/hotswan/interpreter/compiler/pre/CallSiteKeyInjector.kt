@@ -287,6 +287,7 @@ public class CallSiteKeyInjector(
     val keyCall = IrCallImpl.fromSymbolOwner(
       keyCallOffset,
       keyCallOffset,
+      call.type,
       keySymbol,
     ).apply {
       // Type argument: T = call's return type
