@@ -31,6 +31,7 @@ import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
+import org.objectweb.asm.Opcodes
 import java.io.BufferedOutputStream
 import java.util.jar.JarEntry
 import java.util.jar.JarFile
@@ -107,6 +108,10 @@ public abstract class HotswanClassTransformTask : DefaultTask() {
     // Every class/resource entry across all inputs, keyed by entry path. Last writer wins on a collision
     // (not expected for project classes); the final entry set is sorted before writing.
     val collected = LinkedHashMap<String, ByteArray>()
+    // For the owner stubs added after pass 2: each user class's `_INTERP` sibling methods (name + desc to access
+    // flags), and the static methods of that user class the kept `_INTERP`-nested classes call.
+    val siblingMethods = HashMap<String, Map<String, Int>>()
+    val ownerStaticCalls = HashMap<String, MutableSet<String>>()
 
     // Two passes: collect all entry paths first so the `_INTERP` strip can be a genuine-sibling check, then
     // materialize bytes.
@@ -136,6 +141,7 @@ public abstract class HotswanClassTransformTask : DefaultTask() {
           // `SuspendLambda`, `PropertyReference`, …) stay on the strip path; they have no meaningful real-instance
           // form.
           val bytes = readBytes()
+          if (internalName.endsWith(INTERP_SUFFIX)) siblingMethods[userEq] = ClassFileAsmUtils.declaredMethodAccess(bytes)
           val supername = ClassFileAsmUtils.readSuperName(bytes)
           if (supername != null && supername !in CARRIER_ELIGIBLE_ART_SUPERS) {
             // Rename mapping: `Foo_INTERP` to `Foo` (the top-level prefix).
@@ -152,6 +158,7 @@ public abstract class HotswanClassTransformTask : DefaultTask() {
             // fires only for a user class named that way; warn rather than drop it silently.
             if (outPath !in allEntryPaths && !collected.containsKey(outPath)) {
               collected[outPath] = renamed
+              ownerStaticCalls.getOrPut(userPrefix) { LinkedHashSet() } += ClassFileAsmUtils.staticCallsOnto(renamed, userPrefix)
             } else {
               logger.warn(
                 "[HotSwan v2] not keeping '{}' in the DEX as '{}': the build already holds a class of that name",
@@ -227,6 +234,24 @@ public abstract class HotswanClassTransformTask : DefaultTask() {
       root.walkTopDown().filter { it.isFile }.forEach { f ->
         consider(f.relativeTo(root).path) { f.readBytes() }
       }
+    }
+
+    // A kept class runs its own bytecode when ART code calls it (an SDK listener, a `TimerTask`), and the rename
+    // points its calls into the sibling at the user class. Static methods only the sibling declares (the accessor
+    // of a local function, `access$load$deliver`) are missing there: the user class has the twin's
+    // `access$load_hotswanCompiled$deliver` instead. Give the user class a dispatch stub for each, so the call runs
+    // the baseline's method.
+    for ((owner, calls) in ownerStaticCalls) {
+      val ownerPath = "$owner.class"
+      val ownerBytes = collected[ownerPath] ?: continue
+      val sibling = siblingMethods[owner] ?: continue
+      val declared = ClassFileAsmUtils.declaredMethodAccess(ownerBytes).keys
+      val stubs = calls.filter { it !in declared }.mapNotNull { call ->
+        sibling[call]?.takeIf { it and Opcodes.ACC_STATIC != 0 }?.let { call to it }
+      }.toMap()
+      if (stubs.isEmpty()) continue
+      collected[ownerPath] = ClassFileAsmUtils.addStaticDispatchStubs(ownerBytes, stubs)
+      logger.info("[HotSwan v2] added dispatch stubs to '{}' for its kept `_INTERP` classes: {}", owner, stubs.keys)
     }
 
     JarOutputStream(BufferedOutputStream(out.outputStream())).use { jos ->

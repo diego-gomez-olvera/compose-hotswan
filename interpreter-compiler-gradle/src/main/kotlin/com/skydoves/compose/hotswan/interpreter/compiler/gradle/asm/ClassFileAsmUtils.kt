@@ -1185,88 +1185,154 @@ internal object ClassFileAsmUtils {
     val internalName = cn.name
     var rewroteAny = false
     for (mn in cn.methods) {
-      val nameAndDesc = mn.name + mn.desc
-      if (nameAndDesc !in targetMethods) continue
-      val isStatic = (mn.access and Opcodes.ACC_STATIC) != 0
-      val argTypes = Type.getArgumentTypes(mn.desc)
-      val returnType = Type.getReturnType(mn.desc)
-
-      // Build the new body.
-      val il = InsnList()
-      // ldc <internalName>
-      il.add(LdcInsnNode(internalName))
-      // ldc <nameAndDesc>
-      il.add(LdcInsnNode(nameAndDesc))
-      // Compute the args-array length: this (if instance) + all declared params.
-      val argCount = (if (isStatic) 0 else 1) + argTypes.size
-      il.add(pushInt(argCount))
-      il.add(TypeInsnNode(Opcodes.ANEWARRAY, "java/lang/Object"))
-      // Pack each arg.
-      var slot = 0
-      var idx = 0
-      if (!isStatic) {
-        // dup; iconst_0; aload_0; aastore
-        il.add(InsnNode(Opcodes.DUP))
-        il.add(pushInt(idx))
-        il.add(VarInsnNode(Opcodes.ALOAD, 0))
-        il.add(InsnNode(Opcodes.AASTORE))
-        slot = 1
-        idx = 1
-      }
-      for (t in argTypes) {
-        il.add(InsnNode(Opcodes.DUP))
-        il.add(pushInt(idx))
-        // load + box
-        il.add(VarInsnNode(t.getOpcode(Opcodes.ILOAD), slot))
-        boxIfPrimitive(t)?.let { il.add(it) }
-        il.add(InsnNode(Opcodes.AASTORE))
-        slot += t.size
-        idx += 1
-      }
-      // invokestatic Interpreter.dispatch
-      il.add(
-        MethodInsnNode(
-          Opcodes.INVOKESTATIC,
-          INTERPRETER_OWNER,
-          "dispatch",
-          DISPATCH_DESC,
-          false,
-        ),
-      )
-      // Return-type handling.
-      var maxStack = 6 + argTypes.size // generous; recomputed by COMPUTE_MAXS anyway
-      when (returnType.sort) {
-        Type.VOID -> {
-          il.add(InsnNode(Opcodes.POP))
-          il.add(InsnNode(Opcodes.RETURN))
-        }
-        Type.OBJECT, Type.ARRAY -> {
-          il.add(TypeInsnNode(Opcodes.CHECKCAST, returnType.internalName))
-          il.add(InsnNode(Opcodes.ARETURN))
-        }
-        else -> {
-          // primitive: checkcast to boxed wrapper, unbox, primitive return
-          val boxed = boxedInternalName(returnType)
-          val (unboxName, unboxDesc) = unboxAccessor(returnType)
-          il.add(TypeInsnNode(Opcodes.CHECKCAST, boxed))
-          il.add(MethodInsnNode(Opcodes.INVOKEVIRTUAL, boxed, unboxName, unboxDesc, false))
-          il.add(InsnNode(returnType.getOpcode(Opcodes.IRETURN)))
-        }
-      }
-      mn.instructions = il
-      mn.tryCatchBlocks?.clear()
-      mn.localVariables?.clear()
-      // Local-variable type annotations (JSR-308) hold `start`/`end` labels into the old instruction list,
-      // which ClassWriter cannot serialize once `instructions` is replaced, so clear them too.
-      mn.visibleLocalVariableAnnotations = null
-      mn.invisibleLocalVariableAnnotations = null
-      // The new list has no LabelNode/LineNumberNode/FrameNode, so nothing else needs stripping.
-      mn.maxStack = maxStack
-      // maxLocals: slot count of the parameters (this + args). COMPUTE_MAXS recomputes it; this is a floor.
-      mn.maxLocals = slot
+      if (mn.name + mn.desc !in targetMethods) continue
+      setDispatchBody(mn, internalName)
       rewroteAny = true
     }
     if (!rewroteAny) return bytes
+    val cw = ClassWriter(ClassWriter.COMPUTE_MAXS)
+    cn.accept(cw)
+    return cw.toByteArray()
+  }
+
+  /** Replaces [mn]'s body with the `Interpreter.dispatch` call [rewriteMethodBodiesToDispatch] describes. */
+  private fun setDispatchBody(mn: org.objectweb.asm.tree.MethodNode, internalName: String) {
+    val nameAndDesc = mn.name + mn.desc
+    val isStatic = (mn.access and Opcodes.ACC_STATIC) != 0
+    val argTypes = Type.getArgumentTypes(mn.desc)
+    val returnType = Type.getReturnType(mn.desc)
+
+    // Build the new body.
+    val il = InsnList()
+    // ldc <internalName>
+    il.add(LdcInsnNode(internalName))
+    // ldc <nameAndDesc>
+    il.add(LdcInsnNode(nameAndDesc))
+    // Compute the args-array length: this (if instance) + all declared params.
+    val argCount = (if (isStatic) 0 else 1) + argTypes.size
+    il.add(pushInt(argCount))
+    il.add(TypeInsnNode(Opcodes.ANEWARRAY, "java/lang/Object"))
+    // Pack each arg.
+    var slot = 0
+    var idx = 0
+    if (!isStatic) {
+      // dup; iconst_0; aload_0; aastore
+      il.add(InsnNode(Opcodes.DUP))
+      il.add(pushInt(idx))
+      il.add(VarInsnNode(Opcodes.ALOAD, 0))
+      il.add(InsnNode(Opcodes.AASTORE))
+      slot = 1
+      idx = 1
+    }
+    for (t in argTypes) {
+      il.add(InsnNode(Opcodes.DUP))
+      il.add(pushInt(idx))
+      // load + box
+      il.add(VarInsnNode(t.getOpcode(Opcodes.ILOAD), slot))
+      boxIfPrimitive(t)?.let { il.add(it) }
+      il.add(InsnNode(Opcodes.AASTORE))
+      slot += t.size
+      idx += 1
+    }
+    // invokestatic Interpreter.dispatch
+    il.add(
+      MethodInsnNode(
+        Opcodes.INVOKESTATIC,
+        INTERPRETER_OWNER,
+        "dispatch",
+        DISPATCH_DESC,
+        false,
+      ),
+    )
+    // Return-type handling.
+    var maxStack = 6 + argTypes.size // generous; recomputed by COMPUTE_MAXS anyway
+    when (returnType.sort) {
+      Type.VOID -> {
+        il.add(InsnNode(Opcodes.POP))
+        il.add(InsnNode(Opcodes.RETURN))
+      }
+      Type.OBJECT, Type.ARRAY -> {
+        il.add(TypeInsnNode(Opcodes.CHECKCAST, returnType.internalName))
+        il.add(InsnNode(Opcodes.ARETURN))
+      }
+      else -> {
+        // primitive: checkcast to boxed wrapper, unbox, primitive return
+        val boxed = boxedInternalName(returnType)
+        val (unboxName, unboxDesc) = unboxAccessor(returnType)
+        il.add(TypeInsnNode(Opcodes.CHECKCAST, boxed))
+        il.add(MethodInsnNode(Opcodes.INVOKEVIRTUAL, boxed, unboxName, unboxDesc, false))
+        il.add(InsnNode(returnType.getOpcode(Opcodes.IRETURN)))
+      }
+    }
+    mn.instructions = il
+    mn.tryCatchBlocks?.clear()
+    mn.localVariables?.clear()
+    // Local-variable type annotations (JSR-308) hold `start`/`end` labels into the old instruction list,
+    // which ClassWriter cannot serialize once `instructions` is replaced, so clear them too.
+    mn.visibleLocalVariableAnnotations = null
+    mn.invisibleLocalVariableAnnotations = null
+    // The new list has no LabelNode/LineNumberNode/FrameNode, so nothing else needs stripping.
+    mn.maxStack = maxStack
+    // maxLocals: slot count of the parameters (this + args). COMPUTE_MAXS recomputes it; this is a floor.
+    mn.maxLocals = slot
+  }
+
+  /**
+   * The static methods of [owner] that the class in [bytes] calls, as `name + desc`: `INVOKESTATIC` targets and the
+   * `H_INVOKESTATIC` handles an `invokedynamic` passes (a lambda or method reference bound to one).
+   */
+  fun staticCallsOnto(bytes: ByteArray, owner: String): Set<String> {
+    val cn = ClassNode().also { ClassReader(bytes).accept(it, ClassReader.SKIP_DEBUG or ClassReader.SKIP_FRAMES) }
+    val out = LinkedHashSet<String>()
+    for (mn in cn.methods) {
+      for (insn in mn.instructions) {
+        when (insn) {
+          is MethodInsnNode ->
+            if (insn.opcode == Opcodes.INVOKESTATIC && insn.owner == owner) out += insn.name + insn.desc
+          is org.objectweb.asm.tree.InvokeDynamicInsnNode ->
+            for (arg in insn.bsmArgs) {
+              if (arg is org.objectweb.asm.Handle && arg.tag == Opcodes.H_INVOKESTATIC && arg.owner == owner) {
+                out += arg.name + arg.desc
+              }
+            }
+        }
+      }
+    }
+    return out
+  }
+
+  /** Every method the class in [bytes] declares, as `name + desc` to its access flags. */
+  fun declaredMethodAccess(bytes: ByteArray): Map<String, Int> {
+    val cn = ClassNode().also { ClassReader(bytes).accept(it, ClassReader.SKIP_CODE) }
+    return cn.methods.associate { it.name + it.desc to it.access }
+  }
+
+  /**
+   * Adds a static method to the class in [bytes] for each entry of [methods] (`name + desc` to access flags), its
+   * body the `Interpreter.dispatch` call [rewriteMethodBodiesToDispatch] writes, so the interpreter runs the
+   * baseline's method of that name. A method the class already declares is left alone.
+   */
+  fun addStaticDispatchStubs(bytes: ByteArray, methods: Map<String, Int>): ByteArray {
+    val cn = ClassNode()
+    ClassReader(bytes).accept(cn, 0)
+    val declared = cn.methods.mapTo(HashSet()) { it.name + it.desc }
+    var added = false
+    for ((nameAndDesc, access) in methods) {
+      if (nameAndDesc in declared) continue
+      val paren = nameAndDesc.indexOf('(')
+      val stubAccess = (access or Opcodes.ACC_STATIC) and (Opcodes.ACC_ABSTRACT or Opcodes.ACC_NATIVE).inv()
+      val mn = org.objectweb.asm.tree.MethodNode(
+        stubAccess,
+        nameAndDesc.substring(0, paren),
+        nameAndDesc.substring(paren),
+        null,
+        null,
+      )
+      setDispatchBody(mn, cn.name)
+      cn.methods.add(mn)
+      added = true
+    }
+    if (!added) return bytes
     val cw = ClassWriter(ClassWriter.COMPUTE_MAXS)
     cn.accept(cw)
     return cw.toByteArray()
