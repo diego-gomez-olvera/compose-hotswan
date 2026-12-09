@@ -104,6 +104,7 @@ public object Interpreter {
   internal fun dispatchReadyOn(internalName: String, onArt: Boolean): Boolean {
     val dispatcher = active ?: run {
       if (compiledBodiesOnly) return false
+      if (onArt && !applicationPublished()) return false
       try {
         bootstrapDispatcher(internalName)
       } catch (e: IllegalStateException) {
@@ -132,6 +133,18 @@ public object Interpreter {
 
   /** Set once [dispatchReady]'s bootstrap failed off a device. */
   @Volatile private var compiledBodiesOnly: Boolean = false
+
+  /**
+   * Whether `ActivityThread.currentApplication()` returns the app yet. It does not while the Application's
+   * constructor and `attachBaseContext` run, so no dispatcher can start there. True off Android.
+   */
+  internal var applicationPublished: () -> Boolean = {
+    currentApplicationMethod?.let { method -> runCatching { method.invoke(null) != null }.getOrDefault(true) } ?: true
+  }
+
+  private val currentApplicationMethod: java.lang.reflect.Method? by lazy {
+    runCatching { Class.forName("android.app.ActivityThread").getMethod("currentApplication") }.getOrNull()
+  }
 
   /** Clears [compiledBodiesOnly] for tests that bootstrap in sequence. */
   internal fun resetCompiledBodiesOnlyForTest() {

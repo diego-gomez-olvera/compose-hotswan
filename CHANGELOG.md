@@ -4,6 +4,10 @@
 
 ### Fixed
 
+- **An app whose Application constructor or `attachBaseContext` calls app code starts again.** The
+  app crashed at launch with "Interpreter.dispatch called before the runtime was initialized": the
+  call reached an instrumented class before Android publishes the Application, so HotSwan could not
+  start yet. Code that runs that early now runs as compiled, and HotSwan starts as usual afterwards.
 - **A product flavor with "test" in its name builds again.** With a flavor such as `latest`,
   `assembleLatestDebug` failed with "Task with name 'extractLatestDebugInterpClasses' not found":
   HotSwan took `latestDebug` for a test compilation and left it out, while still wiring the variant.
