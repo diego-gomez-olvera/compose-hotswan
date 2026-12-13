@@ -48,6 +48,7 @@ import org.jetbrains.kotlin.ir.expressions.IrCall
 import org.jetbrains.kotlin.ir.expressions.IrConst
 import org.jetbrains.kotlin.ir.expressions.IrExpression
 import org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI
+import org.jetbrains.kotlin.ir.util.render
 import org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -372,11 +373,66 @@ class CallSiteKeyOffsetStabilityTest {
 
   // ── Harness ───────────────────────────────────────────────────────────────
 
+  /** One injected `key(...)` call: its own type, and the type argument it was given. */
+  private data class InjectedKeyType(val callType: String, val typeArgument: String)
+
+  private fun arrayResultSource(): String =
+    """
+    package probe
+
+    import androidx.compose.runtime.Composable
+
+    @Composable fun Child(text: String) { println(text) }
+    @Composable fun labels(): Array<String> = arrayOf("first", "second")
+
+    @Composable
+    fun Screen(index: Int) {
+      Child(labels()[index])
+    }
+    """.trimIndent()
+
+  @Test
+  fun `injected key call is typed as the call it wraps, not as key's type parameter`() {
+    val injected = runInjector(arrayResultSource(), ::collectInjectedKeyTypes)
+    assertTrue(
+      "the array-returning call must be wrapped, otherwise this gate is vacuous",
+      injected.any { it.typeArgument == "kotlin.Array<kotlin.String>" },
+    )
+    for (k in injected) {
+      assertEquals(
+        "an injected key(...) call must be typed as the call it wraps, not as key's type parameter",
+        k.typeArgument,
+        k.callType,
+      )
+    }
+  }
+
+  private fun collectInjectedKeyTypes(module: IrModuleFragment): List<InjectedKeyType> {
+    val out = mutableListOf<InjectedKeyType>()
+    module.transform(
+      object : IrElementTransformerVoid() {
+        override fun visitCall(expression: IrCall): IrExpression {
+          if (expression.symbol.owner.name.asString() == "key") {
+            out += InjectedKeyType(
+              callType = expression.type.render(),
+              typeArgument = expression.typeArguments.first()?.render().orEmpty(),
+            )
+          }
+          return super.visitCall(expression)
+        }
+      },
+      null,
+    )
+    return out
+  }
+
+  private fun injectedKeysFor(source: String): List<InjectedKey> = runInjector(source, ::collectInjectedKeys)
+
   /**
    * Compile [source] in-process with K2 and run the real [CallSiteKeyInjector] over the module,
-   * then report every `androidx.compose.runtime.key(...)` call the injector left behind.
+   * then pass the transformed module to [inspect].
    */
-  private fun injectedKeysFor(source: String): List<InjectedKey> {
+  private fun <T> runInjector(source: String, inspect: (IrModuleFragment) -> List<T>): List<T> {
     val workDir = tmp.newFolder()
     val srcDir = File(workDir, "src").apply { mkdirs() }
     val outDir = File(workDir, "classes").apply { mkdirs() }
@@ -395,7 +451,7 @@ class CallSiteKeyOffsetStabilityTest {
       }
     }
 
-    val collected = mutableListOf<InjectedKey>()
+    val collected = mutableListOf<T>()
     // Kotlin 2.4: both of these are mandatory; see InProcessKotlinCompiler for the full derivation
     // (extensions moved onto the CompilerConfiguration; the diagnostics collector getter throws when
     // unset, and the throw surfaces as 'produced nothing').
@@ -414,7 +470,7 @@ class CallSiteKeyOffsetStabilityTest {
             override fun generate(moduleFragment: IrModuleFragment, pluginContext: IrPluginContext) {
               // The production entry point, verbatim (CallSiteKeyInjectionExtension.generate).
               moduleFragment.transform(CallSiteKeyInjector(pluginContext), null)
-              collected += collectInjectedKeys(moduleFragment)
+              collected += inspect(moduleFragment)
             }
           },
         )

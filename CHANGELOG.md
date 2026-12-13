@@ -10,6 +10,11 @@
   as an unsupported bootstrap method. `StackInterpreter` now evaluates `SwitchBootstraps.typeSwitch`
   for ART and interpreted types, array types, `String`/`Int` constant labels, `null`, and
   `restartIndex` restarts.
+- **Indexing the result of a composable call compiles again.** A function such as
+  `stringArrayResource(R.array.names)[index]` failed the build with an `AssertionError` in the Kotlin
+  compiler's array access (`correctElementType`). HotSwan wraps each composable call in `key(...)`, and
+  the wrapper took the bare type parameter `T` of `key` as its type instead of the type of the call it
+  wraps, so the array access saw no array. The wrapper now has the type of the wrapped call.
 - **A product flavor with "test" in its name builds again.** With a flavor such as `latest`,
   `assembleLatestDebug` failed with "Task with name 'extractLatestDebugInterpClasses' not found":
   HotSwan took `latestDebug` for a test compilation and left it out, while still wiring the variant.
