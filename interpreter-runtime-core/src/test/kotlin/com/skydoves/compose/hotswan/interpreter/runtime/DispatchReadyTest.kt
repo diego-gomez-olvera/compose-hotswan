@@ -67,6 +67,7 @@ class DispatchReadyTest {
   private val thread = Thread.currentThread()
   private var savedActive: InterpreterDispatcher? = null
   private var savedCl: ClassLoader? = null
+  private val savedApplicationPublished = Interpreter.applicationPublished
 
   @Before fun isolate() {
     savedActive = Interpreter.active
@@ -79,6 +80,7 @@ class DispatchReadyTest {
   @After fun restore() {
     thread.contextClassLoader = savedCl
     Interpreter.active = savedActive
+    Interpreter.applicationPublished = savedApplicationPublished
     Interpreter.resetCompiledBodiesOnlyForTest()
     // A self-bootstrap here also starts the desktop reload server; release its port for the next class.
     resetDesktopBootstrapForTest()
@@ -281,6 +283,23 @@ class DispatchReadyTest {
       } catch (e: IllegalStateException) {
         assertTrue(e.message.orEmpty().contains("com/example/Device"))
       }
+    }
+  }
+
+  // An Application's constructor and attachBaseContext run before ActivityThread publishes it, so nothing can
+  // bootstrap there yet. Instrumented code they call runs as compiled; once the app is published, a missing
+  // dispatcher is a broken install again.
+  @Test fun `on ART before the Application is published the answer is false, and is not remembered`() {
+    Interpreter.applicationPublished = { false }
+    repeat(2) { assertFalse(Interpreter.dispatchReadyOn("com/example/AppInit", onArt = true)) }
+    assertNull(Interpreter.active)
+
+    Interpreter.applicationPublished = { true }
+    try {
+      Interpreter.dispatchReadyOn("com/example/AppInit", onArt = true)
+      fail("once the Application is published, a device without a dispatcher must fail loudly")
+    } catch (e: IllegalStateException) {
+      assertTrue(e.message.orEmpty().contains("com/example/AppInit"))
     }
   }
 
