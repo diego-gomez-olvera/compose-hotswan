@@ -33,6 +33,7 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 import org.objectweb.asm.Opcodes
 import java.io.BufferedOutputStream
+import java.util.TreeSet
 import java.util.jar.JarEntry
 import java.util.jar.JarFile
 import java.util.jar.JarOutputStream
@@ -109,9 +110,10 @@ public abstract class HotswanClassTransformTask : DefaultTask() {
     // (not expected for project classes); the final entry set is sorted before writing.
     val collected = LinkedHashMap<String, ByteArray>()
     // For the owner stubs added after pass 2: each user class's `_INTERP` sibling methods (name + desc to access
-    // flags), and the static methods of that user class the kept `_INTERP`-nested classes call.
+    // flags), and the static methods of that user class the kept `_INTERP`-nested classes call. Sorted, so the stubs'
+    // order in the user class does not follow the order the inputs list the kept classes in.
     val siblingMethods = HashMap<String, Map<String, Int>>()
-    val ownerStaticCalls = HashMap<String, MutableSet<String>>()
+    val ownerStaticCalls = HashMap<String, TreeSet<String>>()
 
     // Two passes: collect all entry paths first so the `_INTERP` strip can be a genuine-sibling check, then
     // materialize bytes.
@@ -158,7 +160,7 @@ public abstract class HotswanClassTransformTask : DefaultTask() {
             // fires only for a user class named that way; warn rather than drop it silently.
             if (outPath !in allEntryPaths && !collected.containsKey(outPath)) {
               collected[outPath] = renamed
-              ownerStaticCalls.getOrPut(userPrefix) { LinkedHashSet() } += ClassFileAsmUtils.staticCallsOnto(renamed, userPrefix)
+              ownerStaticCalls.getOrPut(userPrefix) { TreeSet() } += ClassFileAsmUtils.staticCallsOnto(renamed, userPrefix)
             } else {
               logger.warn(
                 "[HotSwan v2] not keeping '{}' in the DEX as '{}': the build already holds a class of that name",

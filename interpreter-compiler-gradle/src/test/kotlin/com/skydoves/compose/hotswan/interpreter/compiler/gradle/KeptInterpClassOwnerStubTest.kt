@@ -17,6 +17,7 @@ package com.skydoves.compose.hotswan.interpreter.compiler.gradle
 
 import com.skydoves.compose.hotswan.interpreter.compiler.gradle.asm.ClassFileAsmUtils
 import org.gradle.testfixtures.ProjectBuilder
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -34,7 +35,9 @@ import org.objectweb.asm.tree.MethodInsnNode
 import org.objectweb.asm.tree.MethodNode
 import org.objectweb.asm.tree.VarInsnNode
 import java.io.File
+import java.util.jar.JarEntry
 import java.util.jar.JarFile
+import java.util.jar.JarOutputStream
 
 /**
  * A kept `_INTERP`-nested class (one extending a library class, kept in the DEX by [HotswanClassTransformTask]) runs
@@ -174,5 +177,47 @@ class KeptInterpClassOwnerStubTest {
   @Test fun `a call the sibling does not declare as static gets no stub`() {
     val out = transform(loaderShapes(siblingAccessorAccess = Opcodes.ACC_PUBLIC or Opcodes.ACC_FINAL))
     assertEquals(null, out.getValue(OWNER).method(ACCESSOR))
+  }
+
+  /** The output jar's raw entry bytes for [classes] packed into one input jar in the map's iteration order. */
+  private fun transformJar(classes: Map<String, ByteArray>): Map<String, ByteArray> {
+    val dir = tmp.newFolder()
+    val input = dir.resolve("in.jar")
+    JarOutputStream(input.outputStream()).use { jos ->
+      for ((name, bytes) in classes) {
+        jos.putNextEntry(JarEntry("$name.class"))
+        jos.write(bytes)
+        jos.closeEntry()
+      }
+    }
+    val project = ProjectBuilder.builder().withProjectDir(dir.resolve("project").apply { mkdirs() }).build()
+    val out = dir.resolve("out.jar")
+    val task = project.tasks.register("transformDebugHotswanClasses", HotswanClassTransformTask::class.java).get()
+    task.inputJars.add(project.layout.file(project.provider { input }))
+    task.inputDirs.set(emptyList())
+    task.dispatchRewriteEnabled.set(true)
+    task.outputJar.set(out)
+    task.transform()
+    return JarFile(out).use { jar ->
+      jar.entries().toList().associate { it.name.removeSuffix(".class") to jar.getInputStream(it).readBytes() }
+    }
+  }
+
+  @Test fun `the stubs do not depend on the order the inputs list the kept classes in`() {
+    val other = "access\$load\$other$DELIVER_DESC"
+    val otherNested = "$PKG/Loader_INTERP\$load\$2"
+    val classes = mapOf(
+      OWNER to classBytes(OWNER, "java/lang/Object", constructor("java/lang/Object"), staticMethod(TWIN_ACCESSOR)),
+      SIBLING to classBytes(SIBLING, "java/lang/Object", staticMethod(ACCESSOR), staticMethod(other)),
+      NESTED to classBytes(NESTED, BASE, constructor(BASE), runCalling(SIBLING, ACCESSOR)),
+      otherNested to classBytes(otherNested, BASE, constructor(BASE), runCalling(SIBLING, other)),
+    )
+    fun ownerBytes(order: List<String>) = transformJar(order.associateWith { classes.getValue(it) }).getValue(OWNER)
+
+    val first = ownerBytes(listOf(OWNER, SIBLING, NESTED, otherNested))
+    val owner = ClassNode().also { ClassReader(first).accept(it, 0) }
+    assertNotNull("the stub for the first kept class's call", owner.method(ACCESSOR))
+    assertNotNull("the stub for the second kept class's call", owner.method(other))
+    assertArrayEquals(first, ownerBytes(listOf(OWNER, SIBLING, otherNested, NESTED)))
   }
 }
