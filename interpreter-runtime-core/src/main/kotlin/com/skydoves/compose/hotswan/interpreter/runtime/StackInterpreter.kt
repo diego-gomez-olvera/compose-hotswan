@@ -2557,6 +2557,8 @@ internal class StackInterpreter(
    *    [lambdaImplDispatcher].
    *  - `StringConcatFactory.makeConcatWithConstants` / `makeConcat`: string templates and
    *    concatenation, assembled from the recipe.
+   *  - `SwitchBootstraps.typeSwitch`: Kotlin 2.4+ / JDK 21+ `when` type switches, matching the
+   *    selector against the bootstrap labels from `restartIndex`.
    *  - Anything else fails with a diagnostic naming the bootstrap method.
    */
   private fun invokeDynamic(node: InvokeDynamicInsnNode, frame: Frame) {
@@ -2604,8 +2606,61 @@ internal class StackInterpreter(
         for (a in dynamicArgs) sb.append(java.lang.String.valueOf(a))
         frame.pushRef(sb.toString())
       }
+      owner == "java/lang/runtime/SwitchBootstraps" && name == "typeSwitch" -> {
+        val paramDescs = Descriptors.parseParameterDescriptors(node.desc)
+        if (paramDescs.size != 2 || paramDescs[1] != "I") {
+          internalError("INVOKEDYNAMIC $identity: expected (T, I)I descriptor, got ${node.desc}")
+        }
+        val args = popArgsBoxed(paramDescs, frame)
+        val restartIndex = (args[1] as? Number)?.toInt()
+          ?: internalError("INVOKEDYNAMIC $identity: restartIndex must be an int")
+        val labels: Array<Any?> = node.bsmArgs ?: emptyArray()
+        frame.pushInt(evaluateTypeSwitch(args[0], restartIndex, labels, identity))
+      }
       else -> notImplemented("INVOKEDYNAMIC", "unknown BSM ($identity); not in the supported set")
     }
+  }
+
+  /**
+   * Evaluates `java.lang.runtime.SwitchBootstraps.typeSwitch`: checks [restartIndex] in
+   * `0..labels.size`, returns `-1` for a `null` [target], or the first index `>= restartIndex`
+   * whose label matches [target] (`Type`, `String`, or `Int`), else `labels.size`.
+   */
+  private fun evaluateTypeSwitch(
+    target: Any?,
+    restartIndex: Int,
+    labels: Array<Any?>,
+    identity: String,
+  ): Int {
+    if (restartIndex < 0 || restartIndex > labels.size) {
+      throw IndexOutOfBoundsException("Index $restartIndex out of bounds for length ${labels.size + 1}")
+    }
+    if (target == null) return -1
+    val coerced = InterpreterInstance.resolveInstance(target) ?: target
+    for (i in restartIndex until labels.size) {
+      val matched = when (val label = labels[i]) {
+        is Type -> {
+          val targetDesc = when (label.sort) {
+            Type.OBJECT -> label.internalName
+            Type.ARRAY -> label.descriptor
+            else -> internalError("INVOKEDYNAMIC $identity: unsupported typeSwitch Type label $label")
+          }
+          isInstanceOfDescriptor(coerced, targetDesc)
+        }
+        is String -> coerced is String && coerced == label
+        // As in the JDK, any Number compares by intValue(), not only Byte, Short and Integer.
+        is Int -> when (coerced) {
+          is Number -> coerced.toInt() == label
+          is Char -> coerced.code == label
+          else -> false
+        }
+        else -> internalError(
+          "INVOKEDYNAMIC $identity: unsupported typeSwitch label ${label?.javaClass?.name ?: "null"}",
+        )
+      }
+      if (matched) return i
+    }
+    return labels.size
   }
 
   /**
