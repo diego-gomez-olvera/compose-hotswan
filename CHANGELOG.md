@@ -4,6 +4,12 @@
 
 ### Fixed
 
+- **`when` type checks compiled with Kotlin 2.4+ and JDK 21 no longer crash in the interpreter.**
+  With `jvmTarget` 21, Kotlin 2.4 compiles `when` type checks to `INVOKEDYNAMIC` calls against
+  `java.lang.runtime.SwitchBootstraps.typeSwitch`, which `StackInterpreter.invokeDynamic` rejected
+  as an unsupported bootstrap method. `StackInterpreter` now evaluates `SwitchBootstraps.typeSwitch`
+  for ART and interpreted types, array types, `String`/`Int` constant labels, `null`, and
+  `restartIndex` restarts.
 - **Indexing the result of a composable call compiles again.** A function such as
   `stringArrayResource(R.array.names)[index]` failed the build with an `AssertionError` in the Kotlin
   compiler's array access (`correctElementType`). HotSwan wraps each composable call in `key(...)`, and
