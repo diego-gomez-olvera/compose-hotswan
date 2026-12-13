@@ -206,6 +206,9 @@ class SwitchBootstrapsTypeSwitchTest {
     assertEquals(1, runSwitch(42.toShort(), 0, labels))
     assertEquals(1, runSwitch(42.toChar(), 0, labels))
     assertEquals(3, runSwitch(99, 0, labels))
-    assertEquals(3, runSwitch(42L, 0, labels))
+    // JDK 21's `SwitchBootstraps.typeSwitch` returns 1 for both: an Integer label matches any
+    // Number by intValue().
+    assertEquals(1, runSwitch(42L, 0, labels))
+    assertEquals(1, runSwitch(42.9, 0, labels))
   }
 }

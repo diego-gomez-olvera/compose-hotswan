@@ -2648,8 +2648,9 @@ internal class StackInterpreter(
           isInstanceOfDescriptor(coerced, targetDesc)
         }
         is String -> coerced is String && coerced == label
+        // As in the JDK, any Number compares by intValue(), not only Byte, Short and Integer.
         is Int -> when (coerced) {
-          is Byte, is Short, is Int -> (coerced as Number).toInt() == label
+          is Number -> coerced.toInt() == label
           is Char -> coerced.code == label
           else -> false
         }
