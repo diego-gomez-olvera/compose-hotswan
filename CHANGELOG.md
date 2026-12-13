@@ -8,6 +8,17 @@
   app crashed at launch with "Interpreter.dispatch called before the runtime was initialized": the
   call reached an instrumented class before Android publishes the Application, so HotSwan could not
   start yet. Code that runs that early now runs as compiled, and HotSwan starts as usual afterwards.
+- **`when` type checks compiled with Kotlin 2.4+ and JDK 21 no longer crash in the interpreter.**
+  With `jvmTarget` 21, Kotlin 2.4 compiles `when` type checks to `INVOKEDYNAMIC` calls against
+  `java.lang.runtime.SwitchBootstraps.typeSwitch`, which `StackInterpreter.invokeDynamic` rejected
+  as an unsupported bootstrap method. `StackInterpreter` now evaluates `SwitchBootstraps.typeSwitch`
+  for ART and interpreted types, array types, `String`/`Int` constant labels, `null`, and
+  `restartIndex` restarts.
+- **Indexing the result of a composable call compiles again.** A function such as
+  `stringArrayResource(R.array.names)[index]` failed the build with an `AssertionError` in the Kotlin
+  compiler's array access (`correctElementType`). HotSwan wraps each composable call in `key(...)`, and
+  the wrapper took the bare type parameter `T` of `key` as its type instead of the type of the call it
+  wraps, so the array access saw no array. The wrapper now has the type of the wrapped call.
 - **A product flavor with "test" in its name builds again.** With a flavor such as `latest`,
   `assembleLatestDebug` failed with "Task with name 'extractLatestDebugInterpClasses' not found":
   HotSwan took `latestDebug` for a test compilation and left it out, while still wiring the variant.
