@@ -93,9 +93,13 @@ public object Interpreter {
    * Also false for a class the published dispatcher cannot serve ([InterpreterDispatcher.serves]), whose dispatch
    * could only return a type default: a module's baseline that this process does not carry (#64).
    *
+   * Also false on a device before Android publishes the Application, while its constructor and `attachBaseContext`
+   * run ([applicationPublished]): nothing can start a dispatcher there yet, so no bootstrap is tried and nothing is
+   * remembered (#75). A coroutine shim does not ask this, so a coroutine written in the Application still fails there.
+   *
    * Where the process was built to hot reload, the bootstrap's error propagates as it always has, because
    * running compiled there would hide a broken setup behind an app that simply never reloads: on a device
-   * (ART), and on a desktop JVM that can see a packaged baseline index.
+   * (ART) once the Application is published, and on a desktop JVM that can see a packaged baseline index.
    */
   @JvmStatic
   public fun dispatchReady(internalName: String): Boolean = dispatchReadyOn(internalName, ArtBridgePlatform.runsOnArt)

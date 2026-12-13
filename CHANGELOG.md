@@ -7,7 +7,9 @@
 - **An app whose Application constructor or `attachBaseContext` calls app code starts again.** The
   app crashed at launch with "Interpreter.dispatch called before the runtime was initialized": the
   call reached an instrumented class before Android publishes the Application, so HotSwan could not
-  start yet. Code that runs that early now runs as compiled, and HotSwan starts as usual afterwards.
+  start yet. A function or method that runs that early now runs as compiled, and HotSwan starts as
+  usual afterwards. A coroutine written in the Application class itself has no compiled code to fall
+  back to, so starting it there still fails this way; start it from `onCreate`.
 - **`when` type checks compiled with Kotlin 2.4+ and JDK 21 no longer crash in the interpreter.**
   With `jvmTarget` 21, Kotlin 2.4 compiles `when` type checks to `INVOKEDYNAMIC` calls against
   `java.lang.runtime.SwitchBootstraps.typeSwitch`, which `StackInterpreter.invokeDynamic` rejected
