@@ -284,6 +284,8 @@ public class CallSiteKeyInjector(
     // the function's position in the file. The enclosing function is the innermost one, lambdas included, because that is
     // what `ComposableFunctionBodyTransformer.sourceKey()` measures against.
     val keyCallOffset = enclosingFn.startOffset.takeIf { it >= 0 } ?: SYNTHETIC_OFFSET
+    // Typed as the wrapped call, not as `key`'s bare `T` (the overload without a type): Compose gives the movable group
+    // this type, and the JVM backend's array get/set fails on a `T` receiver (#71).
     val keyCall = IrCallImpl.fromSymbolOwner(
       keyCallOffset,
       keyCallOffset,
